@@ -1,6 +1,6 @@
 **Subject:** Signit AI PM Assignment — Live prototype + 2 sample contracts for testing
 
-**Attachments:** `Signit-AI-PM-Assignment-v4.pdf`, `Thamd-Insurance-Managed-Cloud-Agreement.pdf`, `Arid-DataCenters-Hosting-Agreement.pdf` (the two samples are in `app/public/samples/`)
+**Attachments:** `Signit-AI-PM-Assignment.pdf`, `Thamd-Insurance-Managed-Cloud-Agreement.pdf`, `Arid-DataCenters-Hosting-Agreement.pdf` (the two samples are in `app/public/samples/`)
 
 ---
 
