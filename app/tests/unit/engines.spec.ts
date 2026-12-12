@@ -6,6 +6,9 @@ import { computeHonestRenewalSavings, computeOutageStressTest, computeUptimePct 
 import { evaluateNoticeReadiness } from "@/engines/noticeReadiness";
 import { suggestLinksForContract } from "@/engines/linkMatcher";
 import { deterministicQueryToChips, runClauseSearch } from "@/engines/clauseSearch";
+import { extractionToContract, noticeCutoff } from "@/engines/uploadMapper";
+import { numberInText, quoteInText } from "@/ai/harness";
+import type { ExtractOutput } from "@/ai/types";
 
 describe("Phase 1 — 6 Deterministic Engines Unit Suite", () => {
   it("1. dateCalendar: exact Hijri Umm al-Qura & 32-day naive Gregorian drift on CNT-07", () => {
@@ -115,5 +118,48 @@ describe("Phase 1 — 6 Deterministic Engines Unit Suite", () => {
     const parsed = deterministicQueryToChips("عقود الاستضافة اللي بتخزّن بيانات برّه السعودية");
     expect(parsed.some((c) => c.field === "category" && c.value === "hosting")).toBe(true);
     expect(parsed.some((c) => c.field === "dataResidency" && c.value === "outside_ksa")).toBe(true);
+  });
+
+  it("7. clauseSearch: the assignment brief's own two questions resolve to real filters", () => {
+    const ids = (q: string) => runClauseSearch(INITIAL_CONTRACTS, deterministicQueryToChips(q)).hits.map((h) => h.contract.id).sort();
+    // $1M = SAR 3.75M; vendor = expense direction
+    expect(ids("Which of our vendor contracts have a liability cap below $1M?")).toEqual(["CNT-01", "CNT-05"]);
+    // Notice cutoff within 90 days of TODAY (2026-12-10); passed cutoffs (CNT-05/06, 15 Nov) are excluded
+    expect(ids("What contracts are up for renewal in the next 90 days that we should renegotiate?")).toEqual([
+      "CNT-01", "CNT-07", "CNT-09", "CNT-11", "CNT-14", "CNT-16",
+    ]);
+  });
+
+  it("8. upload chain: two uploaded PDFs link in either order, with deterministic gaps and cutoff", () => {
+    const base = { status: "extracted", governingLang: "ar", precedenceClause: "Clause 14.1", commitmentsCount: 6, autoVerifiedCount: 5, flaggedForLegalCount: 1, flaggedReasons: [] as string[] } as const;
+    // Values exactly as the live model returned them for the two sample PDFs
+    const thamd: ExtractOutput = { ...base, titleEn: "Managed Cloud Agreement", titleAr: "اتفاقية", counterpartyEn: "Thamd Cooperative Insurance Co.", counterpartyAr: "شركة ثمد", category: "customer_managed_it", direction: "revenue", annualSar: 2_100_000, startDate: "2026-01-01", endDate: "2027-12-31", dataResidency: "ksa_only", breachNoticeHours: 4, slaUptimePct: 99.95, noticeDaysGoverning: 60, liabilityCapSar: 4_000_000, relatedParties: ["Arid Cloud Data Centers Co."], clauses: [] };
+    const arid: ExtractOutput = { ...base, titleEn: "Colocation Agreement", titleAr: "اتفاقية", counterpartyEn: "Arid Cloud Data Centers Co.", counterpartyAr: "شركة العارض", category: "hosting", direction: "expense", annualSar: 780_000, startDate: "2025-05-01", endDate: "2027-04-30", dataResidency: "outside_ksa", breachNoticeHours: 72, slaUptimePct: 99.5, noticeDaysGoverning: 90, noticeDaysAlternate: 60, liabilityCapSar: 1_000_000, autoRenewYears: 2, autoRenewUpliftPct: 6, deliveryMethod: "registered_mail", relatedParties: ["Thamd Cooperative Insurance Co."], clauses: [{ topic: "notice", clauseNumber: "2.3", quoteEn: "x", quoteAr: "y", quoteVerified: true }] };
+    const cust = extractionToContract(thamd, "UPL-001");
+    const vend = extractionToContract(arid, "UPL-002");
+
+    // Binding cutoff = end date minus the GOVERNING (Arabic, 90-day) notice period
+    expect(vend.noticeCutoffDate).toBe("2027-01-30");
+    expect(noticeCutoff("2027-04-30", 60)).toBe("2027-03-01"); // what the English 60 days would wrongly give
+    expect(vend.clauses[0].hasArEnMismatch).toBe(true);
+
+    const types = (ls: ReturnType<typeof suggestLinksForContract>) => ls.flatMap((l) => l.gaps.map((g) => g.type)).sort();
+    const expected = ["breach_notice_gap", "liability_gap", "residency_mismatch", "sla_gap"];
+    // Customer uploaded second, vendor first
+    const a = suggestLinksForContract(cust, [vend, ...INITIAL_CONTRACTS], []);
+    expect(a).toHaveLength(1);
+    expect(a[0].upstreamContractId).toBe("UPL-002");
+    expect(types(a)).toEqual(expected);
+    // Vendor uploaded second, customer first (worked in one direction only before)
+    const b = suggestLinksForContract(vend, [cust, ...INITIAL_CONTRACTS], []);
+    expect(b).toHaveLength(1);
+    expect(types(b)).toEqual(expected);
+    // Uploaded contracts never link to the seeded WadiGrid vendor by category
+    expect(suggestLinksForContract(cust, INITIAL_CONTRACTS, [])).toHaveLength(0);
+    // Verifier: a figure or quote that is not in the document is rejected
+    expect(numberInText(780_000, "annual fee of SAR 780,000 (seven")).toBe(780_000);
+    expect(numberInText(900_000, "annual fee of SAR 780,000")).toBeNull();
+    expect(quoteInText("The Supplier guarantees monthly availability", "x The Supplier guarantees monthly  availability of 99.5%")).toBe(true);
+    expect(quoteInText("The Supplier guarantees 100% uptime forever", "The Supplier guarantees monthly availability of 99.5%")).toBe(false);
   });
 });

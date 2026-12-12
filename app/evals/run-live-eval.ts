@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
+import { extractText, getDocumentProxy } from "unpdf";
 import { runCustomWhatIfWorkflow, runExtractWorkflow, runSearchWorkflow } from "../src/ai/harness";
 import { INITIAL_CONTRACTS, VAULT_IMPORT_ITEMS } from "../src/data/contracts";
+import { runClauseSearch } from "../src/engines/clauseSearch";
 import { getCostLedgerSummary } from "../src/ai/costLedger";
 
 // Load .env.local manually for tsx CLI execution
@@ -43,7 +45,8 @@ async function main() {
 
   // 2. Live Search Eval: Arabic AR/EN Notice Mismatch
   const s2 = await runSearchWorkflow("عقود فيها فرق بين النص العربي والإنجليزي في مهلة الإخطار");
-  const s2Pass = s2.data.chips.some((c) => c.field === "hasArEnMismatch" && c.value === true);
+  // Same comparison the filter engine applies (clauseSearch.evaluateChip): LLMs may return "true" as a string.
+  const s2Pass = s2.data.chips.some((c) => c.field === "hasArEnMismatch" && String(c.value) === "true");
   results.push({
     id: "EVAL-SEARCH-02",
     task: "Arabic NL Search -> AR/EN Mismatch Chip",
@@ -53,6 +56,29 @@ async function main() {
     latencyMs: s2.meta.latencyMs,
     detail: `Parsed ${s2.data.chips.length} chip(s)`,
   });
+
+  // 2b. The assignment brief's own two example questions, graded on the final answer (contract IDs), not chip shape.
+  const briefQs: Array<[string, string, string[]]> = [
+    ["EVAL-BRIEF-01", "Which of our vendor contracts have a liability cap below $1M?", ["CNT-01", "CNT-05"]],
+    [
+      "EVAL-BRIEF-02",
+      "What contracts are up for renewal in the next 90 days that we should renegotiate?",
+      ["CNT-01", "CNT-07", "CNT-09", "CNT-11", "CNT-14", "CNT-16"],
+    ],
+  ];
+  for (const [id, q, expected] of briefQs) {
+    const r = await runSearchWorkflow(q);
+    const got = runClauseSearch(INITIAL_CONTRACTS, r.data.chips).hits.map((h) => h.contract.id).sort();
+    results.push({
+      id,
+      task: `Brief question -> answer: "${q}"`,
+      passed: r.data.chips.length > 0 && JSON.stringify(got) === JSON.stringify(expected),
+      provider: r.meta.provider,
+      model: r.meta.model,
+      latencyMs: r.meta.latencyMs,
+      detail: `got ${got.join(",") || "none"}; expected ${expected.join(",")}`,
+    });
+  }
 
   // 3. Live Extraction Eval: IMP-01 SAMA Addendum
   const imp01 = VAULT_IMPORT_ITEMS.find((v) => v.id === "IMP-01")!;
@@ -71,6 +97,52 @@ async function main() {
     latencyMs: e1.meta.latencyMs,
     detail: `gov=${e1.data.governingLang}, res=${e1.data.dataResidency}, breach=${e1.data.breachNoticeHours}h`,
   });
+
+  // 3b. Upload path: the two sample PDFs, read the way /api/ai/extract reads an upload.
+  // Expected values are the ones printed in the PDFs (English text; Arabic prevails in both).
+  const uploadCases = [
+    {
+      id: "EVAL-UPL-01",
+      file: "Thamd-Insurance-Managed-Cloud-Agreement.pdf",
+      party: /arid/i,
+      expect: {
+        direction: "revenue", annualSar: 2100000, slaUptimePct: 99.95, dataResidency: "ksa_only", breachNoticeHours: 4,
+        liabilityCapSar: 4000000, governingLang: "ar", noticeDaysGoverning: 60, endDate: "2027-12-31",
+      },
+    },
+    {
+      id: "EVAL-UPL-02",
+      file: "Arid-DataCenters-Hosting-Agreement.pdf",
+      party: /thamd/i,
+      expect: {
+        direction: "expense", annualSar: 780000, slaUptimePct: 99.5, dataResidency: "outside_ksa", breachNoticeHours: 72,
+        liabilityCapSar: 1000000, governingLang: "ar", noticeDaysGoverning: 90, noticeDaysAlternate: 60, endDate: "2027-04-30",
+        deliveryMethod: "registered_mail",
+      },
+    },
+  ];
+  for (const u of uploadCases) {
+    const buf = fs.readFileSync(path.resolve(process.cwd(), "public/samples", u.file));
+    const { text } = await extractText(await getDocumentProxy(new Uint8Array(buf)), { mergePages: true });
+    const r = await runExtractWorkflow(text.normalize("NFKC"), 0.96, undefined, { pdfBase64: buf.toString("base64") });
+    const got = r.data as unknown as Record<string, unknown>;
+    const misses = Object.entries(u.expect)
+      .filter(([k, v]) => got[k] !== v)
+      .map(([k, v]) => `${k}: got ${JSON.stringify(got[k])}, want ${JSON.stringify(v)}`);
+    if (!(r.data.relatedParties ?? []).some((p) => u.party.test(p))) {
+      misses.push(`relatedParties: got ${JSON.stringify(r.data.relatedParties)}, want a name matching ${u.party}`);
+    }
+    if (r.meta.provider === "deterministic") misses.push("AI unavailable (deterministic fallback)");
+    results.push({
+      id: u.id,
+      task: `Upload extraction: ${u.file}`,
+      passed: misses.length === 0,
+      provider: r.meta.provider,
+      model: r.meta.model,
+      latencyMs: r.meta.latencyMs,
+      detail: misses.length ? misses.join("; ") : `${Object.keys(u.expect).length} fields + named partner all match the PDF`,
+    });
+  }
 
   // 4. Stage-0 Abstention Eval: IMP-02 Unreadable Scan
   const imp02 = VAULT_IMPORT_ITEMS.find((v) => v.id === "IMP-02")!;

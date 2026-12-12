@@ -151,6 +151,8 @@ export interface Contract {
   };
   amendsContractId?: string;
   liabilityCapSar?: number | null;
+  /** Other companies this contract names (subcontractor / end customer). Only set for uploaded contracts. */
+  relatedParties?: string[];
   clauses: BilingualClause[];
   obligations: Obligation[];
 }
@@ -164,7 +166,7 @@ export interface ContractLink {
   matchReason: BilingualText;
   confidence: number;
   gaps: Array<{
-    type: "sla_gap" | "residency_mismatch" | "breach_notice_gap";
+    type: "sla_gap" | "residency_mismatch" | "breach_notice_gap" | "liability_gap";
     severity: "high" | "medium";
     summary: BilingualText;
     downstreamClause: string;
@@ -180,6 +182,8 @@ export type FilterField =
   | "hasArEnMismatch"
   | "annualSar"
   | "noticeDaysGoverning"
+  | "liabilityCapSar"
+  | "daysToNoticeCutoff" // derived: days from TODAY_ISO to noticeCutoffDate; passed cutoffs never match
   | "verificationState"
   | "direction";
 

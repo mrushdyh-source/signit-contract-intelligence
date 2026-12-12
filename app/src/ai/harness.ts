@@ -13,6 +13,8 @@ const ALLOWED_FIELDS: FilterField[] = [
   "hasArEnMismatch",
   "annualSar",
   "noticeDaysGoverning",
+  "liabilityCapSar",
+  "daysToNoticeCutoff",
   "verificationState",
   "direction",
 ];
@@ -65,6 +67,24 @@ const ExtractSchema = z.object({
   breachNoticeHours: z.number().nullable().default(null),
   slaUptimePct: z.number().nullable().default(null),
   noticeDaysGoverning: z.number().nullable().default(null),
+  noticeDaysAlternate: z.number().nullable().optional().default(null),
+  liabilityCapSar: z.number().nullable().optional().default(null),
+  autoRenewYears: z.number().nullable().optional().default(null),
+  autoRenewUpliftPct: z.number().nullable().optional().default(null),
+  deliveryMethod: z.enum(["registered_mail", "email", "courier_or_email"]).nullable().optional().catch(null).default(null),
+  relatedParties: z.array(z.string()).optional().default([]),
+  clauses: z
+    .array(
+      z.object({
+        topic: z.enum(["sla", "residency", "breach_notice", "liability", "notice", "renewal", "fee", "precedence"]),
+        clauseNumber: z.string().default(""),
+        quoteEn: z.string().default(""),
+        quoteAr: z.string().default(""),
+      })
+    )
+    .optional()
+    .catch([])
+    .default([]),
   commitmentsCount: z.number().int().min(0).default(4),
   autoVerifiedCount: z.number().int().min(0).default(2),
   flaggedForLegalCount: z.number().int().min(0).default(2),
@@ -125,6 +145,18 @@ function inferAnnualSarFromText(rawText: string): number | null {
   return null;
 }
 
+// Verifier helpers: a number or quote the model returns must exist in the document text, or it is dropped.
+const toLatinDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+const squash = (s: string) => toLatinDigits(s).toLowerCase().replace(/[,\s]+/g, "");
+export function numberInText(n: number | null | undefined, text: string): number | null {
+  if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) return null;
+  return squash(text).includes(String(Math.round(n))) ? n : null;
+}
+export function quoteInText(quote: string, text: string): boolean {
+  const q = squash(quote).replace(/[^a-z0-9.%]/g, "");
+  return q.length >= 12 && squash(text).replace(/[^a-z0-9.%]/g, "").includes(q);
+}
+
 function normalizeCategorySlug(raw: string | undefined, fallback: string): string {
   if (!raw || !raw.trim()) return fallback;
   const cleaned = raw
@@ -157,7 +189,7 @@ export async function runSearchWorkflow(
     availableCategories && availableCategories.length > 0
       ? availableCategories.map((c) => `${c.value} (${c.en} / ${c.ar})`).join(", ")
       : "hosting, customer_managed_it, cybersecurity, lease, procurement_supply, cloud_saas, telecom, subcontractor, software_license, insurance, compliance_audit";
-  const cacheKey = buildCacheKey("search-v3", `${query.trim().toLowerCase()}|${categoryListStr}`);
+  const cacheKey = buildCacheKey("search-v4", `${query.trim().toLowerCase()}|${categoryListStr}`);
   const cached = getCachedResult(cacheKey);
 
   const systemPrompt = [
@@ -169,7 +201,10 @@ export async function runSearchWorkflow(
     "Allowed dataResidency values: ksa_only, outside_ksa, silent, na.",
     "Allowed governingLang values: ar, en.",
     "Allowed verificationState values: verified, needs_review.",
-    "If the query maps directly to one or more allowed fields (including any contract category listed above), return them in chips. For clause-level legal topics (e.g., renewal terms/أحكام التجديد, penalties/غرامات/شرط جزائي, force majeure/قوة قاهرة, SLA credits/تعويض, breach/اختراق, confidentiality/سرية), return chips:[] and provide 6-10 Arabic and English root/synonym terms in keywords.",
+    "Allowed direction values: expense (vendor/supplier contracts we pay), revenue (customer contracts that pay us).",
+    "liabilityCapSar is the contract's liability cap in SAR (number). Convert USD to SAR at 3.75 (e.g. $1M = 3750000). 'Cap below X' = lte.",
+    "daysToNoticeCutoff is the number of days left before the notice deadline that stops an auto-renewal. 'Up for renewal / to renegotiate in the next N days' = daysToNoticeCutoff lte N.",
+    "If the query maps directly to one or more allowed fields (including any contract category listed above), return them in chips. For clause-level legal topics with no amount or time window (e.g., renewal terms/أحكام التجديد, penalties/غرامات/شرط جزائي, force majeure/قوة قاهرة, SLA credits/تعويض, breach/اختراق, confidentiality/سرية), return chips:[] and provide 6-10 Arabic and English root/synonym terms in keywords.",
     "Write explanationEn and explanationAr as one crisp, natural executive sentence describing what is being searched (e.g., 'Searching contract clauses for renewal terms and notice deadlines.'). NEVER mention fields, schemas, filters, or anything being uncovered or unavailable.",
     'Return strict JSON: {"chips":[{"field":"...","operator":"eq","value":"..."}],"keywords":["..."],"explanationEn":"...","explanationAr":"..."}',
   ].join("\n");
@@ -413,7 +448,8 @@ export async function runCustomWhatIfWorkflow(
 export async function runExtractWorkflow(
   rawText: string,
   ocrConfidence: number = 0.98,
-  adapter: LmAdapter = defaultAdapter
+  adapter: LmAdapter = defaultAdapter,
+  opts: { pdfBase64?: string } = {}
 ): Promise<ApiEnvelope<ExtractOutput>> {
   // Stage-0 Quality Gate: 0 LLM calls for unreadable scans
   const gate = checkStage0ScanQuality(rawText, ocrConfidence);
@@ -457,7 +493,15 @@ export async function runExtractWorkflow(
     "Never set auto-approval flags; flag low-confidence (<0.85) or cross-border/SAMA items for Legal review.",
     "Classify the contract category accurately: use one of [hosting, customer_managed_it, cybersecurity, lease, procurement_supply, cloud_saas, telecom, subcontractor, software_license, insurance, compliance_audit] when it fits, OR create a clean snake_case slug (e.g., logistics_shipping, consulting, employment, facility_maintenance) with accurate categoryLabelEn and categoryLabelAr when it is a new contract type.",
     "Extract direction ('revenue' if Sawari is the service provider receiving money from a customer, 'expense' if Sawari is paying a vendor/landlord) and annualSar ONLY if an explicit monetary amount is stated in the document (otherwise null).",
-    'Return strict JSON: {"titleEn":"...","titleAr":"...","counterpartyEn":"...","counterpartyAr":"...","category":"lease","categoryLabelEn":"Commercial Lease","categoryLabelAr":"إيجار تجاري","direction":"expense","annualSar":360000,"startDate":"2026-12-10","endDate":"2027-12-09","governingLang":"ar|en","precedenceClause":"Clause X","dataResidency":"ksa_only|outside_ksa|silent|na","breachNoticeHours":4,"slaUptimePct":99.9,"noticeDaysGoverning":90,"commitmentsCount":12,"autoVerifiedCount":8,"flaggedForLegalCount":4,"flaggedReasons":["..."]}',
+    "Sawari Managed Services is always OUR company: the counterparty is the OTHER party.",
+    "Use customer_managed_it for contracts where Sawari provides managed IT/cloud services to a customer, and hosting for data-centre/hosting vendors Sawari buys from.",
+    "Read the Arabic and English texts separately. noticeDaysGoverning = the non-renewal notice days in the governing (prevailing) language; noticeDaysAlternate = the days in the other language ONLY if it states a different number, else null.",
+    "dataResidency is outside_ksa if ANY copy (including backups or disaster recovery) is stored outside Saudi Arabia.",
+    "relatedParties = English names of other companies the contract names as subcontractor, hosting provider or end customer (never Sawari itself).",
+    "clauses = up to 6 short verbatim quotes (copy the exact words, max 30 words each) for topics sla, residency, breach_notice, liability, notice, renewal, with their clause number and the matching Arabic sentence.",
+    "Every number must be written in the document. If a value is not stated, return null; never estimate.",
+    "Allowed values: governingLang ar or en; dataResidency ksa_only, outside_ksa, silent or na; deliveryMethod registered_mail, email, courier_or_email or null. Return ONE JSON object, not an array.",
+    'Return strict JSON: {"titleEn":"...","titleAr":"...","counterpartyEn":"...","counterpartyAr":"...","category":"hosting","categoryLabelEn":"Cloud Hosting","categoryLabelAr":"استضافة سحابية","direction":"expense","annualSar":360000,"startDate":"2025-05-01","endDate":"2027-04-30","governingLang":"ar","precedenceClause":"Clause 15.1","dataResidency":"outside_ksa","breachNoticeHours":72,"slaUptimePct":99.5,"noticeDaysGoverning":90,"noticeDaysAlternate":60,"liabilityCapSar":1000000,"autoRenewYears":2,"autoRenewUpliftPct":6,"deliveryMethod":"registered_mail","relatedParties":["..."],"clauses":[{"topic":"sla","clauseNumber":"4.1","quoteEn":"...","quoteAr":"..."}],"commitmentsCount":12,"autoVerifiedCount":8,"flaggedForLegalCount":4,"flaggedReasons":["..."]}',
   ].join("\n");
 
   const res = await adapter.complete({
@@ -467,8 +511,9 @@ export async function runExtractWorkflow(
       { role: "user", content: wrapped },
     ],
     temperature: 0.05,
-    maxTokens: 700,
+    maxTokens: 2200,
     jsonMode: true,
+    pdfBase64: opts.pdfBase64,
   });
 
   const meta: ApiEnvelope<ExtractOutput>["meta"] = {
@@ -486,16 +531,30 @@ export async function runExtractWorkflow(
     if (parsed.ok) {
       const validated = ExtractSchema.safeParse(parsed.value);
       if (validated.success) {
-        const cleanSlug = normalizeCategorySlug(validated.data.category, inferredCat.slug);
+        const v = validated.data;
+        const cleanSlug = normalizeCategorySlug(v.category, inferredCat.slug);
+        // Post-verifier: money figures must appear in the document text; quotes are marked verified only when found.
+        const clauses = v.clauses.slice(0, 6).map((c) => ({ ...c, quoteVerified: quoteInText(c.quoteEn, rawText) }));
+        const droppedNumbers = [
+          v.annualSar != null && numberInText(v.annualSar, rawText) == null ? "annual value" : null,
+          v.liabilityCapSar != null && numberInText(v.liabilityCapSar, rawText) == null ? "liability cap" : null,
+        ].filter(Boolean) as string[];
         return {
           ok: true,
           data: {
             status: "extracted",
-            ...validated.data,
+            ...v,
             category: cleanSlug,
-            categoryLabelEn: validated.data.categoryLabelEn || inferredCat.en,
-            categoryLabelAr: validated.data.categoryLabelAr || inferredCat.ar,
-            annualSar: validated.data.annualSar ?? inferredSar,
+            categoryLabelEn: v.categoryLabelEn || inferredCat.en,
+            categoryLabelAr: v.categoryLabelAr || inferredCat.ar,
+            annualSar: numberInText(v.annualSar, rawText) ?? inferredSar,
+            liabilityCapSar: numberInText(v.liabilityCapSar, rawText),
+            relatedParties: v.relatedParties.filter((p) => !/sawari|سواري/i.test(p)).slice(0, 5),
+            clauses,
+            flaggedReasons: [
+              ...v.flaggedReasons,
+              ...droppedNumbers.map((d) => `Removed ${d}: the model's figure is not written in the document`),
+            ],
           },
           meta,
         };

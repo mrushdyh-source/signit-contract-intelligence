@@ -1,4 +1,5 @@
 import { BilingualClause, Contract, FilterChip } from "@/types/domain";
+import { daysFromToday } from "@/engines/dateCalendar";
 
 export interface ClauseSearchHit {
   contract: Contract;
@@ -42,6 +43,15 @@ function evaluateChip(contract: Contract, chip: FilterChip): boolean {
     case "noticeDaysGoverning":
       actual = contract.noticeDaysGoverning;
       break;
+    case "liabilityCapSar":
+      actual = contract.liabilityCapSar ?? null;
+      break;
+    case "daysToNoticeCutoff": {
+      if (!contract.noticeCutoffDate) break;
+      const days = daysFromToday(contract.noticeCutoffDate);
+      actual = days >= 0 ? days : null; // a passed cutoff is no longer actionable
+      break;
+    }
     case "verificationState":
       actual = contract.verificationState;
       break;
@@ -164,7 +174,11 @@ function pickBestClause(
     const res = contract.clauses.find((cl) => cl.topic === "residency");
     if (res) return res;
   }
-  if (chips.some((c) => c.field === "hasArEnMismatch" || c.field === "noticeDaysGoverning")) {
+  if (chips.some((c) => c.field === "liabilityCapSar")) {
+    const cap = contract.clauses.find((cl) => cl.topic === "liability");
+    if (cap) return cap;
+  }
+  if (chips.some((c) => c.field === "hasArEnMismatch" || c.field === "noticeDaysGoverning" || c.field === "daysToNoticeCutoff")) {
     const notice = contract.clauses.find((cl) => cl.hasArEnMismatch || cl.topic === "notice");
     if (notice) return notice;
   }
@@ -294,11 +308,20 @@ export function deterministicQueryToChips(query: string): FilterChip[] {
   if (/مراجعة|unverified|needs.?review|غير مؤك/.test(low)) {
     chips.push({ id: "det-rev", field: "verificationState", operator: "eq", value: "needs_review", source: "ai" });
   }
-  const numMatch = low.match(/(\d[\d,]*)\s*(m|million|مليون)/);
+  if (/vendor|supplier|مورد|موردين|الموردين/.test(low)) {
+    chips.push({ id: "det-dir", field: "direction", operator: "eq", value: "expense", source: "ai" });
+  }
+  const numMatch = low.match(/(\$|usd\s*)?(\d[\d,.]*)\s*(m|million|مليون)/);
   if (numMatch) {
-    const val = Number(numMatch[1].replace(/,/g, "")) * 1_000_000;
-    const op = /أقل|اقل|below|under|</.test(low) ? "lte" : "gte";
-    chips.push({ id: "det-sar", field: "annualSar", operator: op, value: val, source: "ai" });
+    const usd = Boolean(numMatch[1]) || /\busd\b|dollar|دولار/.test(low);
+    const val = Math.round(Number(numMatch[2].replace(/,/g, "")) * 1_000_000 * (usd ? 3.75 : 1));
+    const op = /أقل|اقل|below|under|less|</.test(low) ? "lte" : "gte";
+    const field = /liability|cap\b|سقف|مسؤولية|مسئولية/.test(low) ? "liabilityCapSar" : "annualSar";
+    chips.push({ id: "det-sar", field, operator: op, value: val, source: "ai" });
+  }
+  const daysMatch = low.match(/(\d+)\s*(days|day|يوم|يوما|يومًا|أيام|ايام)/);
+  if (daysMatch && /renew|renegotiat|notice|تجديد|إشعار|اشعار|تفاوض/.test(low)) {
+    chips.push({ id: "det-days", field: "daysToNoticeCutoff", operator: "lte", value: Number(daysMatch[1]), source: "ai" });
   }
   return chips;
 }

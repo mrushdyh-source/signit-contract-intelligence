@@ -66,6 +66,7 @@ export function WorkspaceShell() {
   const [showLoginScreen, setShowLoginScreen] = useState(false);
   const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
   const [handoverSubTab, setHandoverSubTab] = useState<HandoverSubTab>("dependencies");
+  const [focusVendorId, setFocusVendorId] = useState<string | undefined>(undefined);
   const [portfolioFilter, setPortfolioFilter] = useState<RenewalTableFilter>("all");
   const [searchIntent, setSearchIntent] = useState<ClauseSearchIntent | null>(null);
   const [globalQuery, setGlobalQuery] = useState("");
@@ -845,6 +846,7 @@ export function WorkspaceShell() {
           {activeTab === "handover" && (
             <HandoverStressView
               initialSubTab={handoverSubTab}
+              focusVendorId={focusVendorId}
               onOpenClauseViewer={openClauseViewer}
               onOpenImport={() => setImportOpen(true)}
               onCreateAction={(draft) => openCreateAction(draft)}
@@ -911,6 +913,10 @@ export function WorkspaceShell() {
         locale={locale}
         importedIds={contracts.map((c) => c.id)}
         onImportComplete={(c) => importContract(c)}
+        onOpenDependencies={(vendorId) => {
+          setFocusVendorId(vendorId);
+          handleNavigate("handover", "dependencies");
+        }}
         onClose={() => setImportOpen(false)}
       />
 

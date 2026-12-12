@@ -85,10 +85,20 @@ async function callGemini(apiKey: string, model: string, options: LmCallOptions,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...(systemMsg ? { system_instruction: { parts: [{ text: systemMsg }] } } : {}),
-        contents: [{ role: "user", parts: [{ text: userMsg }] }],
+        contents: [
+          {
+            role: "user",
+            parts: [
+              ...(options.pdfBase64 ? [{ inline_data: { mime_type: "application/pdf", data: options.pdfBase64 } }] : []),
+              { text: userMsg },
+            ],
+          },
+        ],
         generationConfig: {
           temperature: options.temperature ?? 0.1,
-          maxOutputTokens: Math.max(options.maxTokens ?? 1024, 1024),
+          // Gemini 3 spends output tokens on thinking first; long extractions need headroom or the JSON is cut off.
+          maxOutputTokens: Math.max(options.maxTokens ?? 1024, options.pdfBase64 ? 8192 : 1024),
+          ...(options.pdfBase64 ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
           ...(options.jsonMode ? { responseMimeType: "application/json" } : {}),
         },
       }),
@@ -96,9 +106,13 @@ async function callGemini(apiKey: string, model: string, options: LmCallOptions,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }>;
     };
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    // A long answer can arrive split across several parts; thought parts are not part of the answer.
+    const text = (data.candidates?.[0]?.content?.parts ?? [])
+      .filter((p) => !p.thought)
+      .map((p) => p.text ?? "")
+      .join("");
     if (!text) throw new Error("Empty Gemini text");
     return text;
   } finally {
@@ -106,7 +120,9 @@ async function callGemini(apiKey: string, model: string, options: LmCallOptions,
   }
 }
 
-function getProviderOrder(task: AiTaskType): ProviderName[] {
+function getProviderOrder(task: AiTaskType, hasPdf = false): ProviderName[] {
+  // Only Gemini reads the PDF itself (Arabic text layers in PDFs are often garbled); others get extracted text.
+  if (hasPdf) return ["gemini", "groq", "alibaba", "sambanova", "cloudflare"];
   if (task === "search") {
     return ["groq", "gemini", "alibaba", "sambanova", "cloudflare"];
   }
@@ -130,9 +146,18 @@ async function invokeProvider(provider: ProviderName, options: LmCallOptions): P
   if (provider === "gemini") {
     const key = process.env.GEMINI_FREE_API_KEY || process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
     if (!key) return null;
-    const model = "gemini-3-flash-preview";
-    const text = await callGemini(key, model, options);
-    return { text, model, cost: 0.0005 };
+    // PDF reading: flash-lite is fast and has a far larger free daily quota than gemini-3-flash (20/day); 3-flash is the retry.
+    const models = options.pdfBase64 ? ["gemini-flash-lite-latest", "gemini-3-flash-preview"] : ["gemini-3-flash-preview"];
+    let lastErr: unknown;
+    for (const model of models) {
+      try {
+        const text = await callGemini(key, model, options, options.pdfBase64 ? 30_000 : 14_000);
+        return { text, model, cost: 0.0005 };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr;
   }
 
   if (provider === "alibaba") {
@@ -184,7 +209,7 @@ export class SixTierRouterAdapter implements LmAdapter {
       };
     }
 
-    const order = getProviderOrder(options.task);
+    const order = getProviderOrder(options.task, Boolean(options.pdfBase64));
     for (const provider of order) {
       try {
         const res = await invokeProvider(provider, options);

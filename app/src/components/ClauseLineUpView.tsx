@@ -223,6 +223,18 @@ function buildDynamicFieldMeta(contracts: Contract[]): {
       kind: "number",
       defaultValue: 60,
     },
+    liabilityCapSar: {
+      labelEn: "Liability Cap (SAR)",
+      labelAr: "سقف المسؤولية",
+      kind: "number",
+      defaultValue: 3750000,
+    },
+    daysToNoticeCutoff: {
+      labelEn: "Days to Notice Cutoff",
+      labelAr: "أيام حتى آخر موعد للإشعار",
+      kind: "number",
+      defaultValue: 90,
+    },
     verificationState: {
       labelEn: "Verification",
       labelAr: "حالة المراجعة",

@@ -14,6 +14,8 @@ export interface LmCallOptions {
   temperature?: number;
   maxTokens?: number;
   jsonMode?: boolean;
+  /** A PDF sent as-is to a model that reads PDFs natively (Gemini); others get the text messages only. */
+  pdfBase64?: string;
 }
 
 export interface LmCallResult {
@@ -91,8 +93,26 @@ export interface ExtractOutput {
   breachNoticeHours: number | null;
   slaUptimePct: number | null;
   noticeDaysGoverning: number | null;
+  /** Notice days stated in the non-governing language, when it differs (e.g. English 60 vs Arabic 90). */
+  noticeDaysAlternate?: number | null;
+  liabilityCapSar?: number | null;
+  autoRenewYears?: number | null;
+  autoRenewUpliftPct?: number | null;
+  deliveryMethod?: "registered_mail" | "email" | "courier_or_email" | null;
+  /** Other companies this contract depends on or serves (subcontractor, end customer), in English. */
+  relatedParties?: string[];
+  /** Short verbatim quotes; quoteVerified = the English quote was found in the document text. */
+  clauses?: ExtractedClause[];
   commitmentsCount: number;
   autoVerifiedCount: number;
   flaggedForLegalCount: number;
   flaggedReasons: string[];
+}
+
+export interface ExtractedClause {
+  topic: "sla" | "residency" | "breach_notice" | "liability" | "notice" | "renewal" | "fee" | "precedence";
+  clauseNumber: string;
+  quoteEn: string;
+  quoteAr: string;
+  quoteVerified: boolean;
 }

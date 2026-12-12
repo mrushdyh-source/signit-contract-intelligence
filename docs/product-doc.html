@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signit AI PM Assignment — Post-Signature Contract Intelligence (5-Page Product Doc)</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ground:#F6F8FB; --surface:#EEF2F6; --sheet:#FFFFFF; --ink:#0F172A;
@@ -38,6 +38,53 @@
   .arch-box{border:1px solid var(--line);border-radius:4px;padding:8px 9px;background:var(--ground);font-size:11px}
   .arch-box b{display:block;color:var(--accent);margin-bottom:3px;font-size:11.5px}
   .arch-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:14px}
+
+  /* Editorial layer: type, hairlines and tables only. No cards, no boxes, no coloured borders. */
+  .kicker{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:4px 0 6px}
+  h1.hero{font-family:"Readex Pro",system-ui,sans-serif;font-size:27px;line-height:1.18;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:9px}
+  .lede{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:6px}
+  .lede2{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 0 7px}
+  .links{font-size:11px;color:var(--subtle);margin-bottom:12px}
+  .links a{color:var(--accent);font-weight:600;text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .stat{padding:9px 14px 9px 0}
+  .stat + .stat{padding-left:14px;border-left:1px solid var(--line)}
+  .stat .num{font-family:"Readex Pro",sans-serif;font-size:25px;font-weight:600;line-height:1.1;margin-bottom:3px;color:var(--ink)}
+  .stat .lab{font-size:10.5px;line-height:1.35;color:var(--muted)}
+  h2.sec{font-family:"Readex Pro",sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);border:none;margin:13px 0 5px;padding:0}
+  h2.sec.first{margin-top:2px}
+  table.lite{margin:2px 0 3px;font-size:11px}
+  table.lite th,table.lite td{border:none;border-bottom:1px solid var(--line);padding:4px 8px 4px 0}
+  table.lite th{background:none;color:var(--subtle);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  table.plain td:first-child{color:var(--accent)}
+  .note{font-size:9.5px;color:var(--subtle);margin:0}
+  .insights{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
+  .ins{display:flex;gap:9px;font-size:11px;line-height:1.4}
+  .ins.wide{grid-column:1 / -1}
+  .ins .n{flex:none;width:16px;font-family:"Readex Pro",sans-serif;font-weight:600;font-size:19px;line-height:1;color:var(--teal)}
+  .ins b{color:var(--ink)}
+  .eg{font-size:10px;color:var(--subtle);margin-top:2px}
+  .people{display:grid;grid-template-columns:repeat(4,1fr);gap:0;font-size:10.5px;line-height:1.38;color:var(--muted);border-top:1px solid var(--line)}
+  .people > div{padding:6px 10px 0 0}
+  .people > div + div{padding-left:10px;border-left:1px solid var(--line)}
+  .people b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px}
+  .assume{font-size:9.5px;color:var(--subtle);margin-top:10px;line-height:1.4}
+  .thesis{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:9px 0 10px;margin:2px 0 4px}
+  .thesis .kicker{margin:0 0 3px}
+  .thesis p{font-family:"Readex Pro",sans-serif;font-size:16px;line-height:1.38;font-weight:500;margin:0;color:var(--ink)}
+  .thesis p.model{font-family:inherit;font-size:11.5px;font-weight:400;line-height:1.5;color:var(--muted);margin-top:6px}
+  .flow{border-top:1px solid var(--line);padding:7px 0 2px;margin:0 0 4px}
+  .flow-h{display:flex;gap:10px;align-items:baseline;margin-bottom:3px}
+  .flow-h .who{font-family:"Readex Pro",sans-serif;font-weight:600;font-size:11.5px;color:var(--ink);white-space:nowrap}
+  .flow-h .q{font-size:11px;color:var(--subtle);font-style:italic}
+  .flow ol{margin:0;padding-left:16px;font-size:10.8px;line-height:1.42}
+  .flow li{margin-bottom:2px}
+  .arch-flow{grid-template-columns:repeat(3,1fr);gap:0;margin:4px 0 6px;border-top:1px solid var(--line)}
+  .arch-arrow{display:none}
+  .arch-box{border:none;border-radius:0;background:none;padding:7px 12px 0 0;font-size:10.8px;line-height:1.42}
+  .arch-box + .arch-arrow + .arch-box{padding-left:12px;border-left:1px solid var(--line)}
+  .closing{margin-top:12px;padding:8px 0 0;border-top:1px solid var(--ink);font-size:11px;color:var(--ink)}
+  td code{font-size:.92em}
   @page { size: A4; margin: 10mm 11mm; }
   @media print {
     body{background:#fff;font-size:11.4px;line-height:1.42}
@@ -61,83 +108,98 @@
 <section class="page">
   <div class="p-head">
     <span>SIGNIT · AI PRODUCT MANAGER ASSIGNMENT</span>
-    <span class="mono">PAGE 1 OF 5 · POST-SIGNATURE CONTRACT INTELLIGENCE</span>
+    <span class="mono">PAGE 1 OF 5 · THE PROBLEM</span>
   </div>
 
-  <h1 class="serif">Turning Signed Contracts from Dead Files into a Live Commitment System</h1>
-  <p style="color:var(--muted)">
-    <b>Live Prototype:</b> <a href="https://signit-contract-intelligence.vercel.app" style="color:var(--accent);font-weight:600">signit-contract-intelligence.vercel.app</a> &nbsp;|&nbsp;
-    <b>Codebase:</b> <a href="https://github.com/mrushdyh-source/signit-contract-intelligence" style="color:var(--accent);font-weight:600">github.com/mrushdyh-source/signit-contract-intelligence</a>
-  </p>
+  <div class="kicker">Post-signature contract intelligence</div>
+  <h1 class="hero">A signed contract is where the risk starts, not where the work ends.</h1>
+  <p class="lede">Companies treat the signature as the finish line. After it, the contract becomes a file in a folder and a date in a spreadsheet. We built a system that keeps signed contracts alive: connected to each other, checked against what is binding, and turned into actions that someone owns.</p>
+  <p class="links"><b>Live prototype</b> <a href="https://signit-contract-intelligence.vercel.app">signit-contract-intelligence.vercel.app</a> &nbsp;·&nbsp; <b>Code</b> <a href="https://github.com/mrushdyh-source/signit-contract-intelligence">github.com/mrushdyh-source/signit-contract-intelligence</a></p>
 
-  <h2>1. The Real Business Problem (Why Post-Signature Fails Today)</h2>
-  <p>Most companies treat e-signature as the finish line. Once signed, PDFs sit in shared drives while key dates are copied into spreadsheets. Industry studies (WorldCC / Deloitte) show enterprises lose <b>8.6% to 11% of contract value</b> after signing—not because they lack storage, but because <b>contracts are managed as isolated files while the business runs on connected dependencies and three disconnected clocks</b>: an operational clock (outages, deliverables), a legal clock (Arabic precedence, Hijri cutoffs, formal notices), and a financial clock (auto-renewals, credits, liability caps).</p>
+  <div class="stats">
+    <div class="stat"><div class="num">8.6–11%</div><div class="lab">of contract value lost to weak contract management (WorldCC research)</div></div>
+    <div class="stat"><div class="num">SAR 3.6M</div><div class="lab">promised to one bank customer but not covered by the vendor behind it (test portfolio)</div></div>
+    <div class="stat"><div class="num">30 days</div><div class="lab">how late the spreadsheet exit date is versus the binding Arabic clause (test portfolio)</div></div>
+  </div>
 
-  <p>Looking past surface complaints ("we need better search" or "we forgot a renewal"), five deeper business failures drive almost all post-signature loss:</p>
-
-  <table>
-    <thead><tr><th>Surface Symptom</th><th>The Real Root Business Problem</th></tr></thead>
+  <h2 class="sec">1. Why today's tools do not fix it</h2>
+  <table class="lite">
+    <thead><tr><th style="width:27%">What companies use</th><th style="width:33%">What it does well</th><th>What it cannot see</th></tr></thead>
     <tbody>
-      <tr><td>"We need alerts when a contract is about to expire."</td><td><b>Hidden Cross-Contract Exposure:</b> A company's biggest risk rarely sits inside one contract—it sits in the <i>gap between</i> what it promises customers and what its vendors guarantee (SLAs, liability caps, data residency, breach notice windows).</td></tr>
-      <tr><td>"We keep getting hit by auto-renewals."</td><td><b>Trapped Negotiation Leverage:</b> Even when Procurement sees a renewal coming, they cannot simply cancel a vendor if major customer revenue depends on it. They need to act early with full dependency visibility.</td></tr>
-      <tr><td>"Our spreadsheet dates don't match Legal's review."</td><td><b>Bilingual &amp; Calendar Blind Spots:</b> In Saudi/MENA business, operations teams track English summaries and Gregorian dates, while the legally binding clause is often the Arabic text, a Hijri (Umm al-Qura) cutoff, or a formal courier notice rule.</td></tr>
-      <tr><td>"Nobody claims SLA credits or fixes missing terms."</td><td><b>The Last-Mile Ownership Gap:</b> The people who spot operational events (IT, Ops, Finance) never read contracts, and the people who must act (vendors, internal owners) never log into legal portals. Rights expire unclaimed.</td></tr>
-      <tr><td>"AI summaries feel risky and hard to trust."</td><td><b>Dirty Data &amp; Silent Blindness:</b> Blurry scans, unlinked amendments, and opaque AI answers create false confidence. Leaders think 100% of their portfolio is covered when critical clauses are unreadable or overridden.</td></tr>
+      <tr><td><b>Shared drive + keyword search</b></td><td>Finds the right file</td><td>Which clause matters, and what other contracts it affects</td></tr>
+      <tr><td><b>Renewal spreadsheet, calendar reminders</b></td><td>Remembers a date</td><td>Whether the date is the binding one; goes stale the day after it is typed</td></tr>
+      <tr><td><b>AI extraction, one contract at a time</b></td><td>Turns a PDF into fields</td><td>Anything that lives between two contracts; rarely shows how sure it is</td></tr>
+      <tr><td><b>Chat with your PDFs</b></td><td>Answers questions you already know to ask</td><td>What to ask in the first place; nobody owns the follow-up</td></tr>
     </tbody>
   </table>
+  <p class="note">Our assessment of tool categories, not of named products.</p>
 
-  <h2>2. Who Feels This Pain (Four Roles, One Broken System)</h2>
-  <p>Four distinct groups feel the same post-signature disconnect in different ways—yet traditional tools either force everyone into one generic table or leave the fourth group out completely:</p>
-  <ul>
-    <li><b>Legal Counsel:</b> Spends hours hunting across PDFs, amendments, and Arabic/English versions to verify what the company actually agreed to when an incident, claim, or audit happens.</li>
-    <li><b>Procurement / Operations:</b> Relies on static calendar reminders and memory, losing leverage before auto-renewal cutoffs and struggling to chase internal owners for clean scans or follow-ups.</li>
-    <li><b>Executive Leadership (CFO / COO):</b> Needs clear visibility into total commitments, vendor concentration, and recoverable money—but usually receives partial numbers weeks too late.</li>
-    <li><b>Execution Owners (IT, Security, Finance &amp; Vendor Ops):</b> The people who actually witness operational triggers (outages, breaches, missing documents) and must execute remedies—yet they never read contracts and refuse to log into legal portals, causing rights and SLA credits to expire unclaimed.</li>
-  </ul>
-
-  <div class="callout">
-    <b>Testbed Scope &amp; Assumptions:</b> To prove this works on real complexity (not toy data), we modeled a Saudi managed-services firm (<b>Sawari</b>) with <b>16 bilingual AR/EN contracts (SAR 17.86M gross)</b>, including an unreadable 34%-OCR scan (excluded from active totals until replaced), an Arabic-prevails notice trap, a Hijri calendar drift, and a live vendor-to-bank dependency chain. All financial figures are calculated directly from contract terms (explicitly marked as not reconciled to ERP/AP).
+  <h2 class="sec">2. Five things we learned that are easy to miss</h2>
+  <div class="insights">
+    <div class="ins"><span class="n">1</span><div><b>Risk lives between contracts, not inside them.</b> The biggest exposure is the gap between what a company promises its customers and what its vendors promise it.<div class="eg">Test data: a bank customer is promised a SAR 6M liability cap; the hosting vendor covers only SAR 2.4M.</div></div></div>
+    <div class="ins"><span class="n">2</span><div><b>The date being tracked is not always the binding one.</b> In Saudi contracts the Arabic text can prevail, notice can run on the Hijri calendar, and notices may need registered mail.<div class="eg">Test data: spreadsheet says exit by 19 Feb 2027; the Arabic clause makes it 20 Jan.</div></div></div>
+    <div class="ins"><span class="n">3</span><div><b>Seeing a renewal is not leverage.</b> You cannot walk away from a vendor your own customer revenue depends on, unless you see that dependency early.<div class="eg">Test data: three customer contracts rely on one hosting vendor.</div></div></div>
+    <div class="ins"><span class="n">4</span><div><b>The person who must act never opens the system.</b> IT, Finance and vendor owners see the event but never read contracts or log into legal tools. Rights expire in the last mile.<div class="eg">Test data: an SLA credit must be claimed within 30 days of an outage.</div></div></div>
+    <div class="ins wide"><span class="n">5</span><div><b>What the AI cannot read makes every total quietly wrong.</b> A blurry scan or an unlinked amendment looks like full coverage until someone is hurt by it. Showing the blind spot is part of the product.<div class="eg">Test data: 1 of 16 contracts (SAR 420K) is an unreadable scan, excluded from totals and disclosed.</div></div></div>
   </div>
+
+  <h2 class="sec">3. Four people, one broken system</h2>
+  <div class="people">
+    <div><b>Legal Counsel</b>Spends hours across PDFs, amendments and two languages to compare what was agreed across contracts.</div>
+    <div><b>Procurement</b>Relies on reminders and memory; loses leverage before a notice cutoff.</div>
+    <div><b>CFO / COO</b>Needs total commitments, concentration risk and compliance posture; gets them weeks late.</div>
+    <div><b>Execution owners</b>See outages and breaches first, yet never read contracts. Often forgotten as users.</div>
+  </div>
+
+  <p class="assume"><b>Assumptions.</b> The 8.6–11% figure is WorldCC's published range; everything else is our own analysis, not user interviews. The test portfolio is invented: 16 bilingual Arabic/English contracts for a Saudi managed-services firm (SAR 17.86M gross), built to contain these cases. Amounts come from contract terms and are not reconciled to ERP or invoices.</p>
 </section>
 
 <!-- ==================== PAGE 2 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · SOLUTION DESIGN &amp; PRODUCT TRADE-OFFS</span>
-    <span class="mono">PAGE 2 OF 5</span>
+    <span>SIGNIT · AI PRODUCT MANAGER ASSIGNMENT</span>
+    <span class="mono">PAGE 2 OF 5 · THE SOLUTION</span>
   </div>
 
-  <h2>3. Solution Overview: One Shared Truth, Three Tailored Lenses</h2>
-  <div class="callout-teal">
-    <b>Core Thesis:</b> Turn signed contracts into one live, connected commitment graph where Legal, Procurement, and Finance work off the same data—and turn every detected risk into a tracked, zero-login action.
+  <div class="thesis">
+    <div class="kicker">Our thesis</div>
+    <p>Turn signed contracts into <b>one live graph of commitments</b> that Legal, Procurement and Finance all read, then turn every risk it finds into <b>an action with an owner</b>, reachable without a login.</p>
+    <p class="model">Not a dashboard, not a chat box: each screen leads with a consequence (money, a date, an owner), the clause one click below, so non-lawyers act and Legal checks. Try first: drag the time scrubber and watch money lock in as binding deadlines pass.</p>
   </div>
 
-  <p>Instead of building another generic dashboard with charts and a chat sidebar, the product is built around <b>three signature interaction ideas</b> that make complex legal obligations clear and actionable for non-lawyers:</p>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">1. Portfolio-Driven Risk &amp; Back-to-Back Matrix</div>
-      <p>Automatically compares what you owe customers against what vendors owe you (SLAs, data residency, breach notice, liability caps, and exit notice). Crucially, risk lenses adapt dynamically to whatever contracts exist in the portfolio—so a logistics portfolio never sees irrelevant IT/cloud tabs.</p>
-    </div>
-    <div class="card">
-      <div class="card-title">2. Dual-Calendar Step-Function Time Scrubber</div>
-      <p>Instead of a flat list of dates, an interactive 0–180 day step chart lets Procurement and the CFO scrub forward in time to watch money lock in as notice deadlines pass—showing both Gregorian and Hijri (Umm al-Qura) dates and shrinking financial uncertainty as Legal verifies clauses.</p>
-    </div>
-  </div>
-  <div class="card" style="margin-bottom:10px">
-    <div class="card-title">3. Zero-Login Closed-Loop Execution (Actions &amp; 3-Choice Rescans)</div>
-    <p>Detecting a risk is useless if nobody acts on it. From any risk gap or notice drawer, a manager can assign an owner in one click and send a real interactive email. Busy owners update status (or respond to a 3-choice clean-scan request) directly from their inbox with one click—updating the live workspace without ever needing a portal login, backed by 1-click follow-up reminders in the <b>Actions &amp; Follow-ups</b> queue.</p>
-  </div>
-
-  <h2>4. Deliberate Trade-Offs (What We Left Out &amp; Why)</h2>
-  <table>
-    <thead><tr><th>What We Left Out</th><th>Why We Made This Product Call</th></tr></thead>
+  <h2 class="sec">4. Each lesson from page 1 has one answer in the product</h2>
+  <table class="lite">
+    <thead><tr><th style="width:24%">Lesson</th><th>What the product does</th><th style="width:21%">Where to try it</th></tr></thead>
     <tbody>
-      <tr><td><b>e-Signature Sending &amp; Drafting</b></td><td>Out of scope for post-signature intelligence—and in high-stakes vendor exits, contracts often require registered mail rather than email. We stop cleanly at a ready-to-send Legal notice draft pack.</td></tr>
-      <tr><td><b>A 4th Portal Login for Action Owners</b></td><td>IT, Ops, and Finance owners rarely adopt legal software. Replacing a 4th login with signed 1-click email actions removes adoption friction while keeping a complete audit trail.</td></tr>
-      <tr><td><b>Open-Ended AI Chat as the Main UI</b></td><td>Lawyers do not trust prose answers they cannot audit. Natural-language search translates queries into <b>editable filter chips</b> paired with highlighted side-by-side Arabic/English clauses.</td></tr>
-      <tr><td><b>AI-Generated Financial Math</b></td><td>Language models should never invent SAR exposure or credit amounts. Deterministic rules own 100% of financial math; AI is restricted to clause discovery, extraction, and scenario scanning.</td></tr>
-      <tr><td><b>Separate Vendor Document Vault (VMS)</b></td><td>Managing external HR/commercial certificates belongs in a VMS, not a CLM. We track compliance obligations (like Nitaqat and annual CR confirmation) directly as contractual rows.</td></tr>
+      <tr><td><b>1.</b> Risk lives between contracts</td><td><b>Back-to-back matrix.</b> Links each customer contract to the vendor contract behind it and compares SLA, data location, breach notice, liability cap and exit notice. Legal confirms or dismisses each suggested link.</td><td>Dependencies &amp; Risk</td></tr>
+      <tr><td><b>2.</b> The tracked date is not the binding one</td><td><b>Dual-calendar time scrubber.</b> Drag through the next 180 days and watch money lock in as notice deadlines pass, in Gregorian and Hijri. Where Arabic and English disagree, the binding text sets the date.</td><td>Renewals &amp; Timeline</td></tr>
+      <tr><td><b>3.</b> Seeing a renewal is not leverage</td><td><b>Notice readiness check.</b> Before any exit, it lists the customer contracts that depend on the vendor (a warning, never a hard block), checks the delivery method the clause requires, and drafts the notice for Legal.</td><td>Notice Readiness, from a renewal row</td></tr>
+      <tr><td><b>4.</b> The person who must act never opens the system</td><td><b>Zero-login actions.</b> A manager assigns an owner from any risk in one click. The owner gets a real email with one-click status buttons, and the workspace updates when they press one.</td><td>Actions &amp; Follow-ups</td></tr>
+      <tr><td><b>5.</b> Blind spots look like coverage</td><td><b>Honest coverage.</b> A scan below 65% readability never reaches the AI: it is excluded from totals, its value is disclosed, and the owner gets a three-choice clean-copy email. Totals carry an uncertainty band that narrows as Legal verifies.</td><td>Contracts, Overview</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">One dataset, three depths</h2>
+  <table class="lite plain"><tbody>
+  <tr><td style="width:24%"><b>Legal Counsel</b></td><td>Goes deepest: one term lined up across all contracts (Clause Search), quoted Arabic and English text, confidence, and a Two-Readings toggle for ambiguous terms.</td></tr>
+  <tr><td style="width:24%"><b>Procurement</b></td><td>Sees time: what locks in, when, and what must be sent to whom before the cutoff.</td></tr>
+  <tr><td style="width:24%"><b>CFO / COO</b></td><td>Sees money: committed value, revenue concentration on one vendor, data held outside KSA, and how certain each number is, one click from the clause.</td></tr>
+  </tbody></table>
+
+  <h2 class="sec">5. What is real, what is simulated, what is deferred</h2>
+  <table class="lite plain"><tbody>
+  <tr><td style="width:24%"><b>Built and working</b></td><td>Live AI search that turns plain English or Arabic into editable filter chips; live What-If scan; live extraction from an uploaded PDF, with two sample contracts that connect to each other; real emails with signed one-click replies; tested rules for all money and dates.</td></tr>
+  <tr><td style="width:24%"><b>Simulated, on purpose</b></td><td>The 16-contract portfolio (invented, realistic, bilingual). The Signit Vault (three pre-staged imports; no real e-signature link). Role sign-in (no real accounts). Workspace state lives in the browser.</td></tr>
+  <tr><td style="width:24%"><b>Deferred</b></td><td>Handover at the moment of e-signature, ERP and invoice matching, real permissions and tenancy, Arabic-tuned OCR. See page 5.</td></tr>
+  </tbody></table>
+
+  <h2 class="sec">6. What we deliberately left out</h2>
+  <table class="lite">
+    <tbody>
+      <tr><td style="width:27%"><b>Drafting and e-signature</b></td><td>Out of scope by design. Some exits legally need registered mail, so we stop at a ready-to-send notice.</td></tr>
+      <tr><td><b>Chat as the main interface</b></td><td>Lawyers cannot audit prose. Search becomes editable chips plus the exact quoted clause, so every answer can be checked.</td></tr>
+      <tr><td><b>AI-generated money figures</b></td><td>Models can invent numbers. Deterministic rules own every SAR amount and date; AI only finds, extracts and scans.</td></tr>
+      <tr><td><b>A fourth login for owners</b></td><td>IT and Finance owners will not adopt legal software; signed email actions remove that barrier and keep an audit trail.</td></tr>
     </tbody>
   </table>
 </section>
@@ -145,41 +207,65 @@
 <!-- ==================== PAGE 3 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · GUIDED WALKTHROUGH &amp; REAL-WORLD MESSINESS</span>
-    <span class="mono">PAGE 3 OF 5</span>
+    <span>SIGNIT · AI PRODUCT MANAGER ASSIGNMENT</span>
+    <span class="mono">PAGE 3 OF 5 · HOW IT IS USED</span>
   </div>
 
-  <h2>5. Try It Live: Three Core Flows in 3 Minutes</h2>
-  <p>Open <a href="https://signit-contract-intelligence.vercel.app" style="color:var(--accent);font-weight:600">signit-contract-intelligence.vercel.app</a> and click <b>Launch Live Workspace</b>. All three accounts share live state—changes made by Legal immediately reflect for Procurement and the CFO.</p>
+  <h2 class="sec first">7. One outage, three people, one shared picture</h2>
+  <p class="lede2">Open the live prototype and press <b>Launch Live Workspace</b>. In our test portfolio the hosting vendor <b>WadiGrid</b> has a 9-hour outage, and its biggest downstream customer is <b>Masraf Al-Rimal</b>, a SAMA-regulated bank. Each person asks a different question of the same data. Roles can be switched from the top bar.</p>
 
-  <div class="card" style="margin-bottom:8px">
-    <div class="card-title">Flow 1 · Legal Counsel (Noura) — Day-0 Handover &amp; Cross-Contract Gaps</div>
-    <p>1. Open <b>Contracts</b> → click <b>Import from Signit Vault</b> → import the newly signed <b>Masraf Al-Rimal SAMA Addendum</b>.<br>
-    2. Go to <b>Dependencies &amp; Risk</b> → confirm the suggested link between the Bank contract and its hosting vendor (<b>WadiGrid</b>).<br>
-    3. <b>What happens:</b> The matrix immediately surfaces four mismatches (99.9% vs 99.5% SLA, KSA-only vs Bahrain backups, 4h vs 48h breach notice, and a <b>SAR 3.6M liability cap gap</b>), and downstream outage exposure updates live from SAR 30K to SAR 130K.</p>
+  <div class="flow">
+    <div class="flow-h"><span class="who">Noura · Legal Counsel</span><span class="q">"A new bank addendum was just signed. Are we covered?"</span></div>
+    <ol>
+      <li><b>Contracts</b> → Import from Signit Vault → the Masraf Al-Rimal SAMA addendum.</li>
+      <li><b>Dependencies &amp; Risk</b> → confirm the suggested link between the bank and WadiGrid.</li>
+      <li><b>Result:</b> the matrix surfaces four mismatches: SLA 99.9% vs 99.5%, KSA-only data vs a Bahrain backup, 4-hour vs 48-hour breach notice, and a <b>SAR 3.6M liability gap</b> (SAR 6M promised, SAR 2.4M covered). Confirmed outage exposure moves from SAR 30K to SAR 130K, live.</li>
+    </ol>
   </div>
 
-  <div class="card" style="margin-bottom:8px">
-    <div class="card-title">Flow 2 · Procurement (Khalid) — Beating the Arabic Cutoff &amp; Closing the Loop</div>
-    <p>1. Open <b>Renewals &amp; Timeline</b> and drag the <b>Time Scrubber</b> past Day 41.<br>
-    2. Click <b>Notice Readiness</b> on WadiGrid: it warns that 3 customer contracts depend on this vendor (so you shouldn't blindly cancel), flags that the <b>Arabic clause requires 90 days' notice</b> (30 days earlier than English) via registered mail, and lets you click <b>Assign Owner to Send</b>—preventing a <b>SAR 252,000</b> price hike and 3-year lock-in.<br>
-    3. Open <b>Actions &amp; Follow-ups</b> to see tracked tasks, send a <b>1-click Request Update</b> email reminder, or test the <b>3-choice Clean Scan</b> flow on the unreadable <code>CNT-08</code> contract.</p>
+  <div class="flow">
+    <div class="flow-h"><span class="who">Khalid · Procurement</span><span class="q">"Can we leave WadiGrid, and by when?"</span></div>
+    <ol>
+      <li><b>Renewals &amp; Timeline</b> → drag the scrubber past day 41.</li>
+      <li>Open <b>Notice Readiness</b> on WadiGrid. It warns that three customer contracts depend on this vendor, shows that the <b>Arabic clause requires 90 days</b> (the English summary says 60), and notes that registered mail is required.</li>
+      <li><b>Assign Owner to Send</b> → a real email goes out. Missing the real cutoff (20 Jan 2027) would renew for 3 years at +7%: <b>SAR 252,000</b>. The owner replies with one click and <b>Actions &amp; Follow-ups</b> updates; Khalid can resend a reminder in one click.</li>
+    </ol>
   </div>
 
-  <div class="card" style="margin-bottom:8px">
-    <div class="card-title">Flow 3 · CFO (Faisal) — Certainty Bands &amp; Global Clause Search</div>
-    <p>1. Switch to <b>Faisal (CFO)</b>: view verified vs. gross portfolio exposure (<b>SAR 17.44M</b> active, with <b>SAR 420K</b> flagged as unreadable scan materiality) and watch Noura's Clause 11.4 legal toggle shift outage recovery between <i>Disputed</i> and <i>Contingent</i>.<br>
-    2. Press <b>Ctrl+K</b> (or use the top search bar) to search in plain English or Arabic (e.g., <i>"liability cap"</i> or <i>"شروط الإنهاء"</i>) and refine with composable filter chips.</p>
+  <div class="flow">
+    <div class="flow-h"><span class="who">Faisal · CFO</span><span class="q">"What is the money, and how sure are we?"</span></div>
+    <ol>
+      <li><b>Overview</b> shows SAR 17.44M of active commitments: the SAR 17.86M portfolio minus one SAR 420K scan that could not be read, which is flagged separately.</li>
+      <li>When Noura switches the force-majeure reading (Clause 11.4), the recoverable credit moves between <b>Disputed</b> and <b>Contingent</b> (SAR 25K), and Faisal's numbers move with it. <b>Ctrl+K</b> searches every clause in English or Arabic.</li>
+    </ol>
   </div>
 
-  <h2>6. Handling Messy Real-World Edge Cases</h2>
-  <table>
-    <thead><tr><th>Real-World Messiness</th><th>How the Product Handles It</th></tr></thead>
+  <div class="flow">
+    <div class="flow-h"><span class="who">The brief's own two questions</span><span class="q">Type them into Clause Search, in English or Arabic.</span></div>
+    <ol>
+      <li><b>"Which of our vendor contracts have a liability cap below $1M?"</b> → filters <i>vendor</i> + <i>liability cap ≤ SAR 3.75M</i> → WadiGrid (SAR 2.4M) and Najd CyberDefense (SAR 1.5M).</li>
+      <li><b>"What contracts are up for renewal in the next 90 days that we should renegotiate?"</b> → filter <i>days to notice cutoff ≤ 90</i> → six contracts, counted to the binding deadline, not the end date, largest first (WadiGrid).</li>
+    </ol>
+  </div>
+
+  <div class="flow">
+    <div class="flow-h"><span class="who">Try it in 60 seconds</span><span class="q">Dependencies &amp; Risk → Import Contract → Upload your own PDF.</span></div>
+    <ol>
+      <li>Add the two sample contracts: <a href="https://signit-contract-intelligence.vercel.app/samples/Thamd-Insurance-Managed-Cloud-Agreement.pdf">Thamd (customer)</a>, then <a href="https://signit-contract-intelligence.vercel.app/samples/Arid-DataCenters-Hosting-Agreement.pdf">Arid (vendor)</a>. They name each other.</li>
+      <li>The AI reads each PDF; plain rules then find four gaps, among them <b>SAR 3.0M</b> promised to the customer but not backed by the vendor, and a 90-day Arabic notice against a 60-day English one.</li>
+    </ol>
+  </div>
+
+  <h2 class="sec">8. Messy cases the product handles on purpose</h2>
+  <table class="lite">
+    <thead><tr><th style="width:24%">Real-world mess</th><th>What happens</th></tr></thead>
     <tbody>
-      <tr><td><b>Blurry / Unreadable Scans</b></td><td>Contracts below 65% OCR clarity are blocked from active totals (with their SAR value honestly disclosed) and routed to a 3-choice Clean Scan email workflow instead of letting AI guess.</td></tr>
-      <tr><td><b>Arabic vs. English Conflicts</b></td><td>When the Arabic governing clause differs from the English summary (90d vs 60d notice), the timeline enforces the binding Arabic date and highlights both clauses side by side.</td></tr>
-      <tr><td><b>Hijri Calendar Cutoffs</b></td><td>Real estate and local contracts with Hijri notice dates (<code>1448-09-01 AH</code>) are converted accurately via Umm al-Qura math—catching cutoffs 32 days earlier than naive Gregorian estimates.</td></tr>
-      <tr><td><b>Amendments &amp; Ambiguity</b></td><td>Signed amendments automatically override base contracts, and ambiguous clauses (like Force Majeure credit disputes) offer Legal a structured Two-Readings toggle instead of a fake binary answer.</td></tr>
+      <tr><td><b>Unreadable scan</b></td><td>Below 65% readability the AI is never called. The contract is excluded from totals, its SAR 420K is disclosed, and the owner gets a three-choice email: clean copy uploaded, in progress, or unavailable (escalated to Legal).</td></tr>
+      <tr><td><b>Arabic and English disagree</b></td><td>The binding text sets the date. Spreadsheet date 19 Feb; binding date 20 Jan. Both clauses are shown side by side.</td></tr>
+      <tr><td><b>Hijri deadlines</b></td><td>Umm al-Qura conversion: a Hijri cutoff of 1 Ramadan 1448 falls on 8 Feb 2027, 32 days earlier than naive Gregorian maths.</td></tr>
+      <tr><td><b>Amendments</b></td><td>A signed cybersecurity amendment overrides its base contract and is shown as such.</td></tr>
+      <tr><td><b>Ambiguous clause</b></td><td>Legal picks Reading A or Reading B with a recorded rationale, instead of the AI faking one answer.</td></tr>
+      <tr><td><b>Missing data</b></td><td>A comparison row appears only when both contracts contain that term, and "silent" contracts are listed, never assumed safe.</td></tr>
     </tbody>
   </table>
 </section>
@@ -187,98 +273,104 @@
 <!-- ==================== PAGE 4 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · PRACTICAL AI &amp; TRUST DESIGN</span>
-    <span class="mono">PAGE 4 OF 5</span>
+    <span>SIGNIT · AI PRODUCT MANAGER ASSIGNMENT</span>
+    <span class="mono">PAGE 4 OF 5 · THE AI</span>
   </div>
 
-  <h2>7. How AI Works Here (Without Compromising Legal or Financial Trust)</h2>
-  <p>In legal and finance workflows, an AI that is right 90% of the time but silently invents numbers 10% of the time is unusable. Our architecture separates <b>judgment &amp; discovery (AI)</b> from <b>math &amp; rules (deterministic code)</b>:</p>
-
+  <h2 class="sec first">9. Where AI is used, and where it is not</h2>
+  <p class="lede2">In legal and finance work, a model that is right 90% of the time but quietly invents numbers the rest is unusable. So judgment and discovery go to AI; money, dates and rules go to code we can test.</p>
   <div class="arch-flow">
-    <div class="arch-box">
-      <b>1. Quality Gate First</b>
-      • Checks text readability &amp; OCR score before calling any LLM.<br>
-      • Unreadable scans are stopped immediately at zero AI cost and flagged for human replacement.
-    </div>
+    <div class="arch-box"><b>1. Quality gate</b>Reads the OCR score first. Unreadable scans stop here at zero AI cost and are flagged for a human.</div>
     <div class="arch-arrow">→</div>
-    <div class="arch-box">
-      <b>2. Clear Division of Labor</b>
-      • <b>Deterministic Rules</b> calculate all SAR figures, SLA credits, liability gaps, Hijri dates, and contract links.<br>
-      • <b>AI Models</b> power natural-language search, custom What-If clause scanning, and new contract extraction.
-    </div>
+    <div class="arch-box"><b>2. Split of work</b><b style="display:inline;color:var(--ink)">Code:</b> every SAR figure, SLA credit, liability gap, Hijri date, contract link.<br><b style="display:inline;color:var(--ink)">AI:</b> plain-language search into filters, What-If scans, and extraction from new contracts.</div>
     <div class="arch-arrow">→</div>
-    <div class="arch-box">
-      <b>3. Verification &amp; Trust UX</b>
-      • AI outputs are checked against real portfolio IDs and stripped of any invented numbers or final legal verdicts.<br>
-      • Users always see editable filters, confidence levels, and exact quoted clauses.
-    </div>
+    <div class="arch-box"><b>3. Verify before showing</b>Output is checked against real contract IDs and stripped of invented amounts or final legal verdicts. The user sees editable filters and the exact quoted clause.</div>
   </div>
 
-  <h2>8. How Users Build Trust in AI Outputs</h2>
-  <table>
-    <thead><tr><th>Trust Challenge</th><th>Design Solution in the Product</th></tr></thead>
+  <h2 class="sec">10. How well it works</h2>
+  <p class="lede2">A small live evaluation runs the real models against nine tasks with known answers. It is a smoke test, not a benchmark, and we say so.</p>
+  <table class="lite">
+    <thead><tr><th style="width:36%">Task</th><th style="width:20%">Result</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>"Did the AI miss something?"</td><td><b>Uncertainty Band &amp; Coverage Disclosure:</b> Unverified extractions and unreadable scans are explicitly separated from verified totals until Legal signs off.</td></tr>
-      <tr><td>"Where did this answer come from?"</td><td><b>1-Click Bilingual Proof:</b> Every search hit, scenario finding, and matrix gap links straight to the exact Arabic &amp; English clause with inline highlights.</td></tr>
-      <tr><td>"What if the AI provider is down or slow?"</td><td><b>Multi-Provider Failover + Local Fallback:</b> Routes across fast cloud LLMs with automatic fallback to a deterministic Arabic/English legal synonym search—never a dead screen.</td></tr>
-      <tr><td>"What if a clause is genuinely ambiguous?"</td><td><b>Human-in-the-Loop Legal Toggle:</b> Instead of forcing one AI interpretation, Legal chooses between Reading A and Reading B with a recorded rationale that updates CFO numbers live.</td></tr>
+      <tr><td>English search → residency filter</td><td><b>Pass</b></td><td>Groq gpt-oss-120b, about 1 second</td></tr>
+      <tr><td>Arabic search → Arabic/English-mismatch filter</td><td><b>Pass</b></td><td>Passed only after we fixed our own check: the model returned <code>"true"</code> as text, not a boolean</td></tr>
+      <tr><td>The brief's two example questions (liability cap, 90-day renewals)</td><td><b>Pass</b> (2 of 2)</td><td>Graded on the exact contract list returned, not on the filter's shape</td></tr>
+      <tr><td>Extraction from a new bilingual addendum</td><td><b>Pass</b></td><td>Governing language, data location and 4-hour breach notice all correct</td></tr>
+      <tr><td>Upload: the two sample PDFs, read straight from the file</td><td><b>Pass</b> (2 of 2)</td><td>Every field matched the numbers printed in the PDF (9 and 11 fields compared). Gemini reads the PDF itself, about 3 seconds each</td></tr>
+      <tr><td>Unreadable scan is refused</td><td><b>Pass</b></td><td>Zero AI calls, as designed</td></tr>
+      <tr><td>What-If: ransomware incident</td><td><b>Partial</b></td><td>Found the bank contract, but only 1 of 15 contracts, where the rule-based fallback found 7. See below.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Beyond this: 28 automated tests (rules engines, dispatch, and 8 on the AI safety layer), plus 7 browser tests in English and Arabic layouts, 3 of them on the upload flow.</p>
+
+  <h2 class="sec">11. When the AI is wrong or unavailable</h2>
+  <table class="lite">
+    <thead><tr><th style="width:27%">Failure</th><th>What the product does</th></tr></thead>
+    <tbody>
+      <tr><td><b>Unreadable input</b></td><td>Refuses to guess; excludes and discloses (see above).</td></tr>
+      <tr><td><b>Model returns the wrong shape</b></td><td>Output is validated against a schema and normalised before it reaches the screen.</td></tr>
+      <tr><td><b>Provider slow or down</b></td><td>Routes across several providers, then falls back to a deterministic Arabic/English legal-synonym search. Never a dead screen.</td></tr>
+      <tr><td><b>Invents a number or a verdict</b></td><td>A post-check removes invented SAR amounts and conclusions such as "violates SAMA". It flags for Legal review instead.</td></tr>
+      <tr><td><b>Hostile text inside a contract</b></td><td>Contract text is treated as untrusted data, kept apart from instructions.</td></tr>
+      <tr><td><b>Under-reports in a broad scan</b></td><td><b>Known gap.</b> Mitigated by listing contracts the scan found silent rather than claiming none else are affected. Phase 2: a larger evaluation set.</td></tr>
     </tbody>
   </table>
 
-  <h2>9. Prototype Readiness &amp; Quality Verification</h2>
-  <p>Before shipping to live production on Vercel, the full application was verified across automated unit, integration, and browser checks:</p>
-  <ul>
-    <li><b>Core Business &amp; Financial Rules:</b> Verified exact SLA credit math, liability cap gaps, Hijri date conversions, and zero banned legal overclaims across all 16 contracts.</li>
-    <li><b>AI Safety &amp; Custom Uploads:</b> Verified unreadable-scan rejection, prompt-injection protection, and dynamic category extraction when uploading new contract files.</li>
-    <li><b>End-to-End Browser &amp; Bilingual Audit:</b> Verified in live Chrome across both English (LTR) and Arabic (RTL) layouts, confirming zero layout overflow, live email dispatch flows, and clean fallback behavior.</li>
-  </ul>
+  <h2 class="sec">12. How users learn to trust it</h2>
+  <p class="lede2">Every answer links to the exact Arabic and English clause with the matching text highlighted. Extractions carry a verified or unverified state, and totals show an uncertainty band that narrows as Legal verifies. Where a clause is truly ambiguous, a human chooses.</p>
 </section>
 
 <!-- ==================== PAGE 5 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · PHASE 2 ROADMAP &amp; EXPECTED IMPACT</span>
-    <span class="mono">PAGE 5 OF 5</span>
+    <span>SIGNIT · AI PRODUCT MANAGER ASSIGNMENT</span>
+    <span class="mono">PAGE 5 OF 5 · WHAT NEXT</span>
   </div>
 
-  <h2>10. What Comes Next (Phase 2 Roadmap)</h2>
-  <p>With more time, we would invest in the capabilities that deepen Signit's moat as a Saudi-first post-signature platform:</p>
-  <table>
-    <thead><tr><th>Priority</th><th>Phase 2 Capability</th><th>Why It Matters Next</th></tr></thead>
+  <h2 class="sec first">13. With more time: Phase 2</h2>
+  <table class="lite">
+    <thead><tr><th style="width:6%"></th><th style="width:30%">Capability</th><th>Why it comes next</th></tr></thead>
     <tbody>
-      <tr><td class="mono">P1</td><td><b>Signature-Time Auto-Handover</b></td><td>Trigger obligation extraction and owner assignment the exact second a contract is e-signed on Signit—eliminating Day-0 blind spots before the PDF ever hits a folder.</td></tr>
-      <tr><td class="mono">P2</td><td><b>In-Kingdom Sovereign AI &amp; Arabic OCR</b></td><td>Host inference inside Saudi cloud regions for regulated banks/government entities, paired with stamp- and diacritic-resistant Arabic OCR to reduce unreadable scans.</td></tr>
-      <tr><td class="mono">P3</td><td><b>Granular Permissions &amp; Live Teams Bot</b></td><td>Lock sensitive legal readings strictly to Legal Counsel while bringing 1-click action approvals directly into Microsoft Teams alongside email.</td></tr>
-      <tr><td class="mono">P4</td><td><b>ERP / Invoice Reconciliation &amp; Public Sector Rules</b></td><td>Match contractual commitments against actual AP/ERP invoices and add specialized modules for Saudi government tender rules (GTPL) on public-sector contracts.</td></tr>
+      <tr><td class="mono"><b>P1</b></td><td><b>Our own in-house LLM</b><br><span class="note">Key milestone</span></td><td>An open-weight model on our own servers in KSA, tuned on Arabic/English contracts and graded by our evals. Contract text never leaves our infrastructure, and the know-how stays in-house.</td></tr>
+      <tr><td class="mono"><b>P2</b></td><td><b>Handover at the moment of signature</b></td><td>Start extraction and owner assignment the second a contract is e-signed on Signit. This is the natural advantage of building on Signit.</td></tr>
+      <tr><td class="mono"><b>P3</b></td><td><b>Arabic-tuned OCR</b></td><td>Stamp- and diacritic-tolerant OCR shrinks unreadable scans at the source.</td></tr>
+      <tr><td class="mono"><b>P4</b></td><td><b>Permissions, Teams and ERP</b></td><td>Keep legal readings to Legal, add one-click approvals in Teams, and match what contracts promise with what was invoiced and paid.</td></tr>
+      <tr><td class="mono"><b>P5</b></td><td><b>A larger evaluation set</b></td><td>Grow the nine-task smoke test into a labelled set of real contracts; measure the broad What-If gap.</td></tr>
     </tbody>
   </table>
 
-  <h2>11. Expected Business Impact &amp; Pilot Success Metrics</h2>
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">Concrete Value Protected in Our Testbed</div>
-      <ul>
-        <li><b>SAR 252,000</b> saved by catching the binding Arabic 90-day cutoff before a +7% 3-year lock-in.</li>
-        <li><b>SAR 25,000</b> outage credit identified inside the 30-day claim window.</li>
-        <li><b>SAR 3.6M</b> uncovered vendor-to-bank liability gap surfaced before an incident occurred.</li>
-        <li>Data residency &amp; 4h SAMA breach-notice mismatches caught on Day 0.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="card-title">Pilot KPIs to Measure Real Adoption</div>
-      <ul>
-        <li><b>North-Star Metric:</b> <b>&gt;90%</b> of newly signed commitments assigned to a confirmed owner within 48 hours of signing.</li>
-        <li><b>Value Protection:</b> <b>0</b> missed renewal notice cutoffs; % of eligible SLA credits claimed on time.</li>
-        <li><b>AI Trust Metric:</b> Field-level Legal correction rate (target <b>&lt;10%</b> after calibration).</li>
-      </ul>
-    </div>
-  </div>
+  <h2 class="sec">14. How we would know it works</h2>
+  <p class="lede2"><b>North star: the share of contract value with an upcoming deadline that was acted on before the deadline.</b> It measures the problem itself, value lost to silence, not how often people log in. One signal per lesson from page 1 sits underneath it.</p>
+  <table class="lite">
+    <thead><tr><th style="width:27%">Lesson</th><th>What we would measure</th></tr></thead>
+    <tbody>
+      <tr><td><b>Risk between contracts</b></td><td>Cross-contract gaps found per 100 contracts, and days from detection to a Legal decision (accept or fix).</td></tr>
+      <tr><td><b>Binding date, not tracked date</b></td><td>Share of spreadsheet dates that change after the Arabic and Hijri check.</td></tr>
+      <tr><td><b>Visibility is not leverage</b></td><td>Share of exit and renewal decisions made with the dependency warning on screen.</td></tr>
+      <tr><td><b>Owners never open the system</b></td><td>Reply rate to one-click emails, and time to first reply.</td></tr>
+      <tr><td><b>Silent blind spots</b></td><td>Share of portfolio value that is readable and verified, and days to replace an unreadable scan.</td></tr>
+      <tr><td><b>Guardrails</b></td><td>Invented figures: zero, always. Legal's correction rate per extracted field. False alerts per user per week, so the product does not become noise.</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:3px">Targets are hypotheses. We would set them after a pilot by first measuring each customer's current baseline.</p>
 
-  <h2>12. How This Was Built</h2>
-  <ul>
-    <li><b>Problem Discovery:</b> Structured multi-persona analysis (Legal, Procurement, CFO, and non-lawyer Execution Owners) to separate real operational bottlenecks from surface feature requests.</li>
-    <li><b>AI-Assisted Build &amp; Testing:</b> Built with Next.js, TypeScript, and Tailwind CSS using AI coding agents for rapid iteration, backed by automated test suites and live multi-provider AI + interactive email dispatch on Vercel.</li>
-  </ul>
+  <h2 class="sec">15. How the AI was built: the method, end to end</h2>
+  <p class="lede2">We treated the AI features as a small agent-engineering project, not a prompt on top of a UI. The order matters: <b>evals first, workflow before agent, harness from scratch.</b></p>
+  <table class="lite">
+    <tbody>
+      <tr><td style="width:24%"><b>1. Evals before UI</b></td><td>Before any model touched a screen we wrote a 16-contract answer key and tasks with known right answers (search, extraction, a refused scan, a what-if). The same tasks re-run against live models.</td></tr>
+      <tr><td><b>2. Workflow, not agent</b></td><td>Each feature is a fixed path in code with one bounded model step, not an open-ended agent loop: the steps are predictable, so autonomy would only add cost and risk. The model never computes a date or SAR amount, confirms a link or sends a notice.</td></tr>
+      <tr><td><b>3. A harness we wrote</b></td><td>About 1,000 lines of TypeScript, no agent framework: provider routing with failover and circuit breaker, a response cache, a daily cost cap, a parser that never throws and stops after three malformed replies, quarantine for untrusted contract text, and a verifier that checks every answer before display.</td></tr>
+      <tr><td><b>4. Tested with no network</b></td><td>A scripted fake model replays broken JSON, injection attempts and an exhausted budget in the test suite, so failure handling is proven rather than hoped for.</td></tr>
+      <tr><td><b>5. Error analysis on real runs</b></td><td>Live runs found three things no spec predicted: a model returning <code>"true"</code> as text; the brief's own two questions getting no filter at all (fixed with two new fields, now graded on the exact answer); and a broad what-if that under-reported (1 of 15). Each became a fix or a stated limit.</td></tr>
+      <tr><td><b>6. Cost and model choice</b></td><td>Free tiers first (Groq primary, Gemini and others as fallbacks), a USD 2 daily cap, and caching. Moving to our own in-house model (P1) changes only the provider address.</td></tr>
+      <tr><td><b>7. Build process</b></td><td>Built with Claude Code and Antigravity from a locked spec and plan; each release checked with typecheck, 28 tests, a production build and 7 Chrome end-to-end tests. Three rounds of AI role-play review stood in for user interviews we did not run.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="closing">
+    <b>Try it:</b> signit-contract-intelligence.vercel.app &nbsp;·&nbsp; <b>Code:</b> github.com/mrushdyh-source/signit-contract-intelligence
+  </div>
 </section>
 
 </body>

@@ -81,14 +81,100 @@ function computeLinkGapFlags(link: ContractLink, downstream: Contract | undefine
   return { slaGap, resGap, breachGap, liabilityGap, noticeGap, hasAnyGap, hasSla, hasData, hasLiability, hasNotice };
 }
 
+type CellState = "gap" | "ok" | "na";
+interface PromiseCell {
+  key: string;
+  label: string;
+  promised: string;
+  backed: string;
+  state: CellState;
+  tip: string;
+}
+
+const compactSar = (n: number) => (n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(2)}M` : n >= 1_000 ? `${Math.round(n / 1_000)}K` : String(n));
+
+// Five fixed boxes per customer: what you promised -> what the vendor backs. Same five for every case, so many cases read the same way.
+function buildCells(downstream: Contract | undefined, vendor: Contract, locale: "en" | "ar"): PromiseCell[] {
+  const d = downstream;
+  const f = computeLinkGapFlags({ gaps: [] } as unknown as ContractLink, d, vendor);
+  const both = (a?: number | null, b?: number | null) => typeof a === "number" && typeof b === "number";
+  const num = (v: number | null | undefined, fmt: (n: number) => string) => (typeof v === "number" ? fmt(v) : "—");
+  const state = (gap: boolean, known: boolean): CellState => (gap ? "gap" : known ? "ok" : "na");
+  const ksa = (r?: string) => (r === "ksa_only" ? t(locale, "KSA only", "داخل المملكة") : r === "outside_ksa" ? t(locale, "Outside KSA", "خارج المملكة") : "—");
+  return [
+    {
+      key: "sla", label: t(locale, "Uptime", "التوافر"),
+      promised: num(d?.slaUptimePct, (n) => `${n}%`), backed: num(vendor.slaUptimePct, (n) => `${n}%`),
+      state: state(f.slaGap, both(d?.slaUptimePct, vendor.slaUptimePct)),
+      tip: t(locale, "Uptime you promised the customer vs uptime the vendor guarantees you.", "نسبة التوافر التي وعدتَ بها العميل مقابل ما يضمنه لك المورّد."),
+    },
+    {
+      key: "data", label: t(locale, "Data location", "موقع البيانات"),
+      promised: ksa(d?.dataResidency), backed: ksa(vendor.dataResidency),
+      state: state(f.resGap, d?.dataResidency === "ksa_only" && vendor.dataResidency === "ksa_only"),
+      tip: t(locale, vendor.residencyDetail.en, vendor.residencyDetail.ar),
+    },
+    {
+      key: "breach", label: t(locale, "Incident notice", "مهلة الإبلاغ"),
+      promised: num(d?.breachNoticeHours, (n) => `${n}${t(locale, "h", " ساعة")}`), backed: num(vendor.breachNoticeHours, (n) => `${n}${t(locale, "h", " ساعة")}`),
+      state: state(f.breachGap, both(d?.breachNoticeHours, vendor.breachNoticeHours)),
+      tip: t(locale, "Hours you must tell the customer about an incident vs hours the vendor takes to tell you.", "الساعات المسموحة لإبلاغ العميل بحادثة مقابل الساعات التي يستغرقها المورّد لإبلاغك."),
+    },
+    {
+      key: "cap", label: t(locale, "Liability cap", "سقف المسؤولية"),
+      promised: num(d?.liabilityCapSar, (n) => `${t(locale, "SAR", "ريال")} ${compactSar(n)}`), backed: num(vendor.liabilityCapSar, (n) => `${t(locale, "SAR", "ريال")} ${compactSar(n)}`),
+      state: state(f.liabilityGap, both(d?.liabilityCapSar, vendor.liabilityCapSar)),
+      tip: t(locale, "What you could owe the customer vs the most the vendor would pay you.", "ما قد تدين به للعميل مقابل أقصى ما سيدفعه لك المورّد."),
+    },
+    {
+      key: "notice", label: t(locale, "Exit notice", "مهلة الإشعار"),
+      promised: num(d?.noticeDaysGoverning, (n) => `${n}${t(locale, "d", " يوم")}`), backed: num(vendor.noticeDaysGoverning, (n) => `${n}${t(locale, "d", " يوم")}`),
+      state: state(f.noticeGap, both(d?.noticeDaysGoverning, vendor.noticeDaysGoverning)),
+      tip: t(locale, "Notice days the customer needs vs notice days the vendor demands.", "أيام الإشعار التي يحتاجها العميل مقابل ما يشترطه المورّد."),
+    },
+  ];
+}
+
+function PromiseBox({ cell, locale }: { cell: PromiseCell; locale: "en" | "ar" }) {
+  const gap = cell.state === "gap";
+  return (
+    <div
+      title={cell.tip}
+      className="rounded-md border px-2.5 py-2"
+      style={{
+        borderColor: gap ? "var(--risk)" : "var(--hairline)",
+        backgroundColor: gap ? "var(--risk-tint)" : cell.state === "ok" ? "#FFFFFF" : "var(--ground)",
+      }}
+    >
+      <div className="flex items-center justify-between gap-1 text-[10.5px] font-semibold" style={{ color: gap ? "var(--risk)" : "var(--ink-subtle)" }}>
+        <span>{cell.label}</span>
+        {gap && <AlertTriangle size={11} strokeWidth={2} />}
+        {cell.state === "ok" && <CheckCircle2 size={11} strokeWidth={1.8} style={{ color: "var(--verified)" }} />}
+      </div>
+      {cell.state === "na" ? (
+        <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          {t(locale, "Not stated", "غير مذكور")}
+        </div>
+      ) : (
+        <div className="font-mono-num mt-1 flex items-center gap-1.5 text-[12.5px] font-semibold" style={{ color: gap ? "var(--risk)" : "var(--ink)" }}>
+          <bdi>{cell.promised}</bdi>
+          <ArrowRight size={11} className="opacity-60 rtl:scale-x-[-1]" />
+          <bdi>{cell.backed}</bdi>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface Props {
   initialSubTab?: HandoverSubTab;
+  focusVendorId?: string;
   onOpenClauseViewer: (contract: Contract, clauseNumber?: string) => void;
   onOpenImport: () => void;
   onCreateAction: (draft: ActionDraft) => void;
 }
 
-export function HandoverStressView({ initialSubTab = "dependencies", onOpenClauseViewer, onOpenImport, onCreateAction }: Props) {
+export function HandoverStressView({ initialSubTab = "dependencies", focusVendorId, onOpenClauseViewer, onOpenImport, onCreateAction }: Props) {
   const {
     locale,
     contracts,
@@ -103,12 +189,17 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
 
   const [subTab, setSubTab] = useState<HandoverSubTab>(initialSubTab);
   useEffect(() => {
+    if (focusVendorId) setSelectedVendorId(focusVendorId);
+  }, [focusVendorId]);
+
+  useEffect(() => {
     setSubTab(initialSubTab);
   }, [initialSubTab]);
 
-  const [selectedVendorId, setSelectedVendorId] = useState<string>("CNT-01");
+  const [selectedVendorId, setSelectedVendorId] = useState<string>(focusVendorId ?? "CNT-01");
   const [depSearch, setDepSearch] = useState("");
   const [gapsOnly, setGapsOnly] = useState(false);
+  const [showAllVendors, setShowAllVendors] = useState(false);
 
   const [stressTabRaw, setStressTab] = useState<string>("sla");
   const [stressVendorId, setStressVendorId] = useState<string>("CNT-01");
@@ -189,13 +280,18 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
     }, 0);
   const concentrationPct = totalRevenueAll > 0 ? ((vendorExposureSar / totalRevenueAll) * 100).toFixed(1) : "0.0";
 
-  const filteredLinks = vendorLinksAll
-    .map((link) => ({
-      link,
-      downstream: contracts.find((c) => c.id === link.downstreamContractId),
-    }))
-    .filter(({ link, downstream }) => {
-      if (gapsOnly && !computeLinkGapFlags(link, downstream, activeVendor).hasAnyGap) return false;
+  const allRows = vendorLinksAll.map((link) => {
+    const downstream = contracts.find((c) => c.id === link.downstreamContractId);
+    const cells = buildCells(downstream, activeVendor, locale);
+    const gapCount = Math.max(cells.filter((c) => c.state === "gap").length, link.gaps.length > 0 ? 1 : 0);
+    return { link, downstream, cells, gapCount };
+  });
+  const liveLinks = allRows.filter((r) => r.link.status !== "rejected");
+  const gapRows = liveLinks.filter((r) => r.gapCount > 0);
+  // Worst first, then biggest customer; the same list feeds the search and the Gaps Only toggle.
+  const filteredRows = allRows
+    .filter(({ downstream, link, gapCount }) => {
+      if (gapsOnly && gapCount === 0) return false;
       if (depSearch.trim()) {
         const q = depSearch.toLowerCase();
         const hay = `${link.downstreamContractId} ${downstream?.counterparty.en ?? ""} ${downstream?.counterparty.ar ?? ""} ${downstream?.title.en ?? ""}`.toLowerCase();
@@ -203,7 +299,22 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
       }
       return true;
     })
-    .sort((a, b) => (b.downstream?.annualSar ?? 0) - (a.downstream?.annualSar ?? 0));
+    .sort((a, b) => b.gapCount - a.gapCount || (b.downstream?.annualSar ?? 0) - (a.downstream?.annualSar ?? 0));
+
+  // Vendor picker: riskiest first. ponytail: top 5 + the active one; "+N more" expands. Search-by-vendor is the upgrade at 50+ vendors.
+  const vendorStats = infrastructureVendors
+    .map((v) => {
+      const rows = links
+        .filter((l) => l.upstreamContractId === v.id && l.status !== "rejected")
+        .map((l) => buildCells(contracts.find((c) => c.id === l.downstreamContractId), v, locale).some((c) => c.state === "gap") || l.gaps.length > 0);
+      return { v, count: rows.length, gaps: rows.filter(Boolean).length };
+    })
+    .sort((a, b) => b.gaps - a.gaps || b.count - a.count);
+  const VENDOR_CAP = 5;
+  const shownVendors = showAllVendors
+    ? vendorStats
+    : vendorStats.filter((s, i) => i < VENDOR_CAP || s.v.id === activeVendor.id);
+  const hiddenVendorCount = vendorStats.length - shownVendors.length;
 
   const residencyGroups = {
     outside: contracts.filter((c) => c.dataResidency === "outside_ksa"),
@@ -334,34 +445,51 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
         </button>
       </div>
 
-      {/* SUB-TAB 1: SCALABLE VENDOR CONCENTRATION & BACK-TO-BACK MATRIX */}
+      {/* SUB-TAB 1: DEPENDENCIES — one sentence, one picker, one row per customer, five boxes per row */}
       {subTab === "dependencies" && (
         <section className="surface-card overflow-hidden" data-testid="dependency-matrix">
-          <div className="border-b px-6 py-4">
-            <h2 className="text-base font-semibold tracking-tight">
-              {t(locale, "Back-to-Back Promise Matrix", "مقارنة التزامات الموردين والعملاء")}
-            </h2>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
+          {/* 1. The answer in one sentence */}
+          <div className="border-b px-6 py-5">
+            <h2 className="text-lg font-semibold leading-snug tracking-tight" style={{ color: "var(--ink)" }}>
               {t(
                 locale,
-                "Compare what your vendor guarantees against what your customer contracts promise.",
-                "قارن ما يضمنه المورّد مع ما التزمت به أمام عملائك قبل حدوث أي انقطاع."
-              )}
+                `${activeVendor.counterparty.en} backs ${liveLinks.length} customer ${liveLinks.length === 1 ? "contract" : "contracts"}.`,
+                `${activeVendor.counterparty.ar} يغطّي ${liveLinks.length} من عقود العملاء.`
+              )}{" "}
+              <span style={{ color: gapRows.length > 0 ? "var(--risk)" : "var(--verified)" }}>
+                {gapRows.length > 0
+                  ? t(
+                      locale,
+                      liveLinks.length === 1 ? "It promises more than this vendor backs." : `${gapRows.length} of them ${gapRows.length === 1 ? "promises" : "promise"} more than it backs.`,
+                      `${gapRows.length} منها يَعِد العميل بأكثر مما يضمنه المورّد.`
+                    )
+                  : t(locale, "Every promise is covered.", "كل الالتزامات مغطّاة.")}
+              </span>
+            </h2>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs" style={{ color: "var(--ink-muted)" }}>
+              <span>
+                {t(locale, "Revenue riding on this vendor:", "الإيراد المعتمد على هذا المورّد:")}{" "}
+                <span className="font-semibold" style={{ color: "var(--ink)" }}>
+                  <SarAmount amount={vendorExposureSar} locale={locale} perYear />
+                </span>{" "}
+                <span dir="ltr" className="font-mono-num">({concentrationPct}%)</span>
+              </span>
+              <span>·</span>
+              <button
+                type="button"
+                onClick={() => onOpenClauseViewer(activeVendor, activeVendor.clauses[0]?.clauseNumber)}
+                className="font-semibold underline"
+                style={{ color: "var(--accent)" }}
+              >
+                {t(locale, "Vendor clauses", "بنود المورّد")}
+              </button>
             </p>
           </div>
 
-          {/* Vendor Selector + Search + Gaps Only Bar */}
-          <div
-            className="flex flex-wrap items-center justify-between gap-3 border-b px-6 py-3.5"
-            style={{ backgroundColor: "var(--ground)" }}
-          >
+          {/* 2. Vendor picker: riskiest first, scales past a handful */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-6 py-3" style={{ backgroundColor: "var(--ground)" }}>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              {infrastructureVendors.map((v) => {
-                const vLinks = links.filter((l) => l.upstreamContractId === v.id && l.status !== "rejected");
-                const vGaps = vLinks.filter((l) => {
-                  const downstream = contracts.find((c) => c.id === l.downstreamContractId);
-                  return computeLinkGapFlags(l, downstream, v).hasAnyGap;
-                }).length;
+              {shownVendors.map(({ v, count, gaps }) => {
                 const active = activeVendor.id === v.id;
                 return (
                   <button
@@ -377,10 +505,8 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
                     }}
                   >
                     <span>{t(locale, v.counterparty.en, v.counterparty.ar)}</span>
-                    <span dir="ltr" className="font-mono-num text-[11px] opacity-75">
-                      {vLinks.length}
-                    </span>
-                    {vGaps > 0 && (
+                    <span dir="ltr" className="font-mono-num text-[11px] opacity-75">{count}</span>
+                    {gaps > 0 && (
                       <span
                         className="font-mono-num rounded px-1.5 py-0.5 text-[10px] font-semibold"
                         style={{
@@ -388,12 +514,22 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
                           color: active ? "#FCA5A5" : "var(--risk)",
                         }}
                       >
-                        {vGaps} {t(locale, "gaps", "فجوات")}
+                        {gaps} {t(locale, gaps === 1 ? "gap" : "gaps", "فجوات")}
                       </span>
                     )}
                   </button>
                 );
               })}
+              {hiddenVendorCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllVendors(true)}
+                  className="rounded-md border border-dashed px-3 py-1.5 font-medium"
+                  style={{ borderColor: "var(--hairline-strong)", color: "var(--ink-muted)" }}
+                >
+                  {t(locale, `+${hiddenVendorCount} more vendors`, `+${hiddenVendorCount} موردين آخرين`)}
+                </button>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -410,7 +546,6 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
                   className="w-40 bg-transparent outline-none"
                 />
               </div>
-
               <button
                 type="button"
                 data-testid="toggle-gaps-only"
@@ -427,59 +562,24 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
             </div>
           </div>
 
-          {/* Calm Vendor Baseline Strip */}
-          <div className="grid grid-cols-2 gap-4 border-b px-6 py-4 text-xs md:grid-cols-4" style={{ backgroundColor: "#FFFFFF" }}>
-            <div>
-              <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
-                {t(locale, "Selected Vendor", "المورّد المحدد")}
-              </div>
-              <div className="mt-1 font-semibold" style={{ color: "var(--ink)" }}>
-                {t(locale, activeVendor.counterparty.en, activeVendor.counterparty.ar)}
-              </div>
-              <div className="mt-0.5 flex items-center gap-2 text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                <SarAmount amount={activeVendor.annualSar} locale={locale} perYear />
-                <span>·</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenClauseViewer(activeVendor, activeVendor.clauses[0]?.clauseNumber)}
-                  className="font-semibold underline"
-                  style={{ color: "var(--accent)" }}
-                >
-                  {t(locale, "Clauses", "البنود")}
-                </button>
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
-                {t(locale, "Vendor Uptime Guarantee", "ضمان التوافر")}
-              </div>
-              <div dir="ltr" className="font-mono-num mt-1 inline-block text-sm font-semibold">
-                {activeVendor.slaUptimePct ? `${activeVendor.slaUptimePct}%` : t(locale, "Monitoring SLA", "مراقبة مستمرة")}
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
-                {t(locale, "Data & DR Location", "موقع البيانات والنسخ الاحتياطي")}
-              </div>
-              <div className="mt-1 font-medium" style={{ color: activeVendor.dataResidency === "outside_ksa" ? "var(--risk)" : "var(--verified)" }}>
-                {t(locale, activeVendor.residencyDetail.en, activeVendor.residencyDetail.ar)}
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
-                {t(locale, "Vendor Breach Notice", "مهلة الإبلاغ عن الحوادث")}
-              </div>
-              <div className="font-mono-num mt-1 text-sm font-semibold">
-                {activeVendor.breachNoticeHours
-                  ? t(locale, `${activeVendor.breachNoticeHours} hours`, `${activeVendor.breachNoticeHours} ساعة`)
-                  : "—"}
-              </div>
-            </div>
+          {/* 3. How to read the boxes, once */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b px-6 py-2.5 text-[11.5px]" style={{ color: "var(--ink-muted)" }}>
+            <span>
+              {t(
+                locale,
+                "Each box reads: what you promised your customer → what this vendor backs.",
+                "كل مربع يقرأ هكذا: ما وعدتَ به العميل ← ما يضمنه هذا المورّد."
+              )}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: "var(--risk)" }} />
+              {t(locale, "Red = you promised more than you are backed", "أحمر = وعدتَ بأكثر مما هو مضمون لك")}
+            </span>
           </div>
 
-          {/* Spacious Customer Alignment Table */}
-          <div className="max-h-[440px] overflow-x-auto overflow-y-auto">
-            {filteredLinks.length === 0 ? (
+          {/* 4. One row per customer, worst first */}
+          <div className="max-h-[560px] overflow-y-auto">
+            {filteredRows.length === 0 ? (
               <div className="px-6 py-10 text-center text-xs" style={{ color: "var(--ink-muted)" }}>
                 {vendorLinksAll.length === 0
                   ? t(
@@ -490,215 +590,103 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
                   : t(locale, "No contracts match your filter.", "لا توجد نتائج مطابقة للبحث.")}
               </div>
             ) : (
-              <table className="w-full text-start text-xs">
-                <thead style={{ backgroundColor: "var(--ground)", color: "var(--ink-muted)" }}>
-                  <tr className="border-b">
-                    <th className="px-6 py-3 text-start font-semibold">{t(locale, "Customer Contract", "عقد العميل")}</th>
-                    <th className="px-4 py-3 text-start font-semibold">{t(locale, "Comparison vs. Vendor", "المقارنة مع ضمان المورّد")}</th>
-                    <th className="px-6 py-3 text-end font-semibold">{t(locale, "Action", "الإجراء")}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y">
-                  {filteredLinks.map(({ link, downstream }) => {
-                    const custSla = downstream?.slaUptimePct;
-                    const vendSla = activeVendor.slaUptimePct;
-                    const { slaGap, resGap, breachGap, liabilityGap, noticeGap, hasSla, hasData, hasLiability, hasNotice } =
-                      computeLinkGapFlags(link, downstream, activeVendor);
-                    const fwLabelAr =
-                      downstream?.breachNoticeFramework === "SAMA"
-                        ? "(ضوابط ساما)"
-                        : downstream?.breachNoticeFramework === "PDPL"
-                        ? "(حماية البيانات)"
-                        : "";
-
-                    return (
-                      <tr
-                        key={link.id}
-                        data-testid={`link-card-${link.id}`}
-                        style={{ backgroundColor: link.status === "pending" ? "var(--caution-tint)" : "#FFFFFF" }}
-                        className="align-top transition-colors hover:bg-[var(--row-hover)]"
+              filteredRows.map(({ link, downstream, cells, gapCount }, idx) => {
+                const prevGapCount = idx > 0 ? filteredRows[idx - 1].gapCount : gapCount;
+                const startsCovered = gapCount === 0 && (idx === 0 || prevGapCount > 0);
+                const startsGaps = gapCount > 0 && idx === 0;
+                return (
+                  <div key={link.id}>
+                    {(startsGaps || startsCovered) && (
+                      <div
+                        className="border-b px-6 py-1.5 text-[11px] font-semibold"
+                        style={{
+                          backgroundColor: startsGaps ? "var(--risk-tint)" : "var(--verified-tint)",
+                          color: startsGaps ? "var(--risk)" : "var(--verified)",
+                        }}
                       >
-                        <td className="px-6 py-4">
-                          <div className="font-semibold" style={{ color: "var(--ink)" }}>
+                        {startsGaps
+                          ? t(locale, "Needs a decision", "تحتاج قراراً")
+                          : t(locale, "Covered — nothing to do", "مغطّاة — لا إجراء مطلوب")}
+                      </div>
+                    )}
+                    <div
+                      data-testid={`link-card-${link.id}`}
+                      className="border-b px-6 py-4"
+                      style={{ backgroundColor: link.status === "pending" ? "var(--caution-tint)" : "#FFFFFF" }}
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
                             {downstream ? t(locale, downstream.counterparty.en, downstream.counterparty.ar) : link.downstreamContractId}
                           </div>
                           {downstream && (
-                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                              <span className="font-medium" style={{ color: "var(--ink)" }}>
-                                <SarAmount amount={downstream.annualSar} locale={locale} perYear />
-                              </span>
-                              <span>·</span>
-                              <span>{t(locale, downstream.title.en, downstream.title.ar)}</span>
+                            <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                              <SarAmount amount={downstream.annualSar} locale={locale} perYear /> ·{" "}
+                              {t(locale, downstream.title.en, downstream.title.ar)}
                             </div>
                           )}
-                        </td>
-
-                        <td className="px-4 py-4">
-                          <div className="space-y-1.5 text-[11.5px]">
-                            {hasSla && (
-                            <div>
-                              <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
-                                {t(locale, "SLA: ", "التوافر: ")}
-                              </span>
-                              {slaGap && typeof custSla === "number" && typeof vendSla === "number" ? (
-                                <span className="font-medium" style={{ color: "var(--risk)" }}>
-                                  {t(
-                                    locale,
-                                    `${custSla}% promised vs ${vendSla}% backed`,
-                                    `الالتزام للعميل ${custSla}% ← تغطية المورّد ${vendSla}%`
-                                  )}
-                                </span>
-                              ) : (
-                                <span className="font-medium" style={{ color: "var(--verified)" }}>
-                                  {t(locale, `${custSla ?? "99.5"}% Covered`, `مغطّى بنسبة ${custSla ?? "99.5"}%`)}
-                                </span>
-                              )}
-                            </div>
-                            )}
-
-                            {hasData && (
-                            <div>
-                              <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
-                                {t(locale, "Data: ", "البيانات: ")}
-                              </span>
-                              {resGap ? (
-                                <span className="font-medium" style={{ color: "var(--risk)" }}>
-                                  {t(
-                                    locale,
-                                    "KSA-only required vs Bahrain DR (Flag Legal/DPO)",
-                                    "يُشترط داخل المملكة ← المورّد ينسخ في البحرين (مراجعة قانونية)"
-                                  )}
-                                </span>
-                              ) : (
-                                <span style={{ color: "var(--ink-muted)" }}>
-                                  {t(locale, "Aligned", "متوافق")}
-                                </span>
-                              )}
-                            </div>
-                            )}
-
-                            {breachGap && (
-                              <div>
-                                <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
-                                  {t(locale, "Breach Notice: ", "الإبلاغ عن الحوادث: ")}
-                                </span>
-                                <span className="font-medium" style={{ color: "var(--caution)" }}>
-                                  {t(
-                                    locale,
-                                    `${downstream?.breachNoticeHours}h ${downstream?.breachNoticeFramework} vs ${activeVendor.breachNoticeHours}h vendor`,
-                                    `العميل يشترط ${downstream?.breachNoticeHours} ساعات ${fwLabelAr} ← المورّد يلتزم بـ ${activeVendor.breachNoticeHours} ساعة`
-                                  )}
-                                </span>
-                              </div>
-                            )}
-
-                            {hasLiability && (
-                              <div>
-                                <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
-                                  {t(locale, "Liability cap: ", "سقف المسؤولية: ")}
-                                </span>
-                                {liabilityGap ? (
-                                  <span className="font-medium" style={{ color: "var(--risk)" }}>
-                                    {t(
-                                      locale,
-                                      `SAR ${(downstream?.liabilityCapSar ?? 0).toLocaleString("en-US")} promised vs SAR ${(activeVendor.liabilityCapSar ?? 0).toLocaleString("en-US")} backed`,
-                                      `الالتزام للعميل ${(downstream?.liabilityCapSar ?? 0).toLocaleString("en-US")} ← تغطية المورّد ${(activeVendor.liabilityCapSar ?? 0).toLocaleString("en-US")}`
-                                    )}
-                                  </span>
-                                ) : (
-                                  <span style={{ color: "var(--ink-muted)" }}>{t(locale, "Covered", "مغطّى")}</span>
-                                )}
-                              </div>
-                            )}
-
-                            {hasNotice && (
-                              <div>
-                                <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
-                                  {t(locale, "Exit notice: ", "مهلة الإشعار: ")}
-                                </span>
-                                {noticeGap ? (
-                                  <span className="font-medium" style={{ color: "var(--caution)" }}>
-                                    {t(
-                                      locale,
-                                      `${downstream?.noticeDaysGoverning}d to customer vs ${activeVendor.noticeDaysGoverning}d to vendor`,
-                                      `العميل ${downstream?.noticeDaysGoverning} يوماً ← المورّد يشترط ${activeVendor.noticeDaysGoverning} يوماً`
-                                    )}
-                                  </span>
-                                ) : (
-                                  <span style={{ color: "var(--ink-muted)" }}>{t(locale, "Aligned", "متوافق")}</span>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        </td>
-
-                        <td className="px-6 py-4 text-end">
-                          <div className="flex flex-wrap items-center justify-end gap-2">
-                            {link.status === "pending" ? (
-                              <>
-                                <button
-                                  type="button"
-                                  data-testid={`confirm-link-${link.id}`}
-                                  onClick={() => decideLink(link.id, "confirmed")}
-                                  className="rounded-md px-3 py-1.5 text-xs font-semibold text-white"
-                                  style={{ backgroundColor: "var(--verified)" }}
-                                >
-                                  {t(locale, "Confirm Link", "اعتماد الارتباط")}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => decideLink(link.id, "rejected")}
-                                  className="rounded-md border px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ground)]"
-                                  style={{ borderColor: "var(--hairline-strong)", color: "var(--ink-muted)" }}
-                                >
-                                  {t(locale, "Dismiss", "استبعاد")}
-                                </button>
-                              </>
-                            ) : (
-                              <span
-                                className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
-                                style={{
-                                  backgroundColor: link.status === "confirmed" ? "var(--verified-tint)" : "var(--surface)",
-                                  color: link.status === "confirmed" ? "var(--verified)" : "var(--ink-muted)",
-                                }}
-                              >
-                                <CheckCircle2 size={12} strokeWidth={1.7} />
-                                {link.status === "confirmed" ? t(locale, "Confirmed", "معتمد") : t(locale, "Dismissed", "مستبعد")}
-                              </span>
-                            )}
-                            {downstream && (
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {link.status === "pending" ? (
+                            <>
                               <button
                                 type="button"
-                                onClick={() => onOpenClauseViewer(downstream, link.gaps[0]?.downstreamClause ?? downstream.clauses[0]?.clauseNumber)}
-                                className="rounded-md border px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ground)]"
-                                style={{ borderColor: "var(--hairline-strong)" }}
+                                data-testid={`confirm-link-${link.id}`}
+                                onClick={() => decideLink(link.id, "confirmed")}
+                                className="rounded-md px-3 py-1.5 text-xs font-semibold text-white"
+                                style={{ backgroundColor: "var(--verified)" }}
                               >
-                                {t(locale, "Clauses", "البنود")}
+                                {t(locale, "Confirm Link", "اعتماد الارتباط")}
                               </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                              <button
+                                type="button"
+                                onClick={() => decideLink(link.id, "rejected")}
+                                className="rounded-md border px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ground)]"
+                                style={{ borderColor: "var(--hairline-strong)", color: "var(--ink-muted)" }}
+                              >
+                                {t(locale, "Dismiss", "استبعاد")}
+                              </button>
+                            </>
+                          ) : (
+                            <span
+                              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                              style={{
+                                backgroundColor: link.status === "confirmed" ? "var(--verified-tint)" : "var(--surface)",
+                                color: link.status === "confirmed" ? "var(--verified)" : "var(--ink-muted)",
+                              }}
+                            >
+                              <CheckCircle2 size={12} strokeWidth={1.7} />
+                              {link.status === "confirmed" ? t(locale, "Confirmed", "معتمد") : t(locale, "Dismissed", "مستبعد")}
+                            </span>
+                          )}
+                          {downstream && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenClauseViewer(downstream, link.gaps[0]?.downstreamClause ?? downstream.clauses[0]?.clauseNumber)}
+                              className="rounded-md border px-2.5 py-1.5 text-xs font-medium hover:bg-[var(--ground)]"
+                              style={{ borderColor: "var(--hairline-strong)" }}
+                            >
+                              {t(locale, "Clauses", "البنود")}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                        {cells.map((cell) => (
+                          <PromiseBox key={cell.key} cell={cell} locale={locale} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
             )}
           </div>
 
-          {/* Concentration Footer + Helpful Next Step */}
-          <div
-            className="flex flex-wrap items-center justify-between gap-3 border-t px-6 py-3.5 text-xs"
-            style={{ backgroundColor: "var(--ground)", color: "var(--ink-muted)" }}
-          >
-            <div>
-              {t(locale, "Total Revenue Concentration:", "إجمالي الإيرادات المعتمدة على هذا المورّد:")}{" "}
-              <span className="inline-flex items-center gap-1 font-semibold" style={{ color: "var(--ink)" }}>
-                <SarAmount amount={vendorExposureSar} locale={locale} perYear />
-                <span dir="ltr" className="font-mono-num">({concentrationPct}%)</span>
-              </span>
-            </div>
-            {bankLinkConfirmed && (
+          {/* 5. Next step */}
+          {bankLinkConfirmed && (
+            <div className="flex justify-end border-t px-6 py-3 text-xs" style={{ backgroundColor: "var(--ground)" }}>
               <button
                 type="button"
                 onClick={() => setSubTab("outage")}
@@ -708,8 +696,8 @@ export function HandoverStressView({ initialSubTab = "dependencies", onOpenClaus
                 {t(locale, "Next: Risk & Scenario Analysis", "التالي: تحليل المخاطر والسيناريوهات")}
                 <ArrowRight size={13} className="rtl:scale-x-[-1]" />
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </section>
       )}
 
