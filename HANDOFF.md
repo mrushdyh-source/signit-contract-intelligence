@@ -5,8 +5,9 @@
 ## 1. Project Location & Strict Boundaries
 - **Project Root:** `C:\Users\Dell\Downloads\signit-assignment\`
   - **Next.js 15 App:** `C:\Users\Dell\Downloads\signit-assignment\app\` (runs on `http://localhost:3030`)
-  - **Live Production URL (Vercel):** `https://signit-contract-intelligence.vercel.app`
-- **Final 5-Page PDF:** `C:\Users\Dell\Downloads\signit-assignment\docs\Signit-AI-PM-Assignment.pdf` (source: `docs/product-doc.html`, screenshots: `docs/screenshots/`)
+  - **Live Production URL (Vercel):** `https://signit-contract-intelligence.vercel.app` (verified public `200 OK`, `/api/health` healthy)
+  - **GitHub Public Repo:** `https://github.com/mrushdyh-source/signit-contract-intelligence` (`main` branch, root `.gitignore` + `README.md`, zero `.env*` committed)
+- **Final 5-Page PDF:** `C:\Users\Dell\Downloads\signit-assignment\docs\Signit-AI-PM-Assignment-v3.pdf` (5 pages exact, `116.5 KB`, no screenshots, rewritten in clear PM language with universal business problem framing + 4th user Execution Owners; source: `docs/product-doc.html`)
 - **STRICT BOUNDARY:** NEVER modify anything inside `C:\Users\Dell\Downloads\Numuw` or `loyalty-platform`.
 - **SECURITY:** NEVER print raw API keys from `.env.local`.
 
@@ -39,4 +40,6 @@
 - **Vercel Production:** READY at `https://signit-contract-intelligence.vercel.app` (all 13 env vars synced securely).
 - **Env var names in `app/.env.local`** (never print raw values):
   `DAILY_AI_BUDGET_USD`, `GROQ_API_KEY`, `GEMINI_FREE_API_KEY`, `GEMINI_API_KEY`, `GOOGLE_AI_API_KEY`, `SAMBANOVA_API_KEY`, `ALIBABA_API_KEY`, `CLOUDFLARE_AI_TOKEN`, `CF2_AI_URL`, `CF2_AI_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `DISPATCH_HMAC_SECRET`.
-- **Optional next step:** Refresh screenshots & re-export `docs/Signit-AI-PM-Assignment.pdf` from `docs/product-doc.html` if you want the 5-page PDF to show the latest 5-tab sidebar, dynamic Risk Lenses, and Actions & Follow-ups screens.
+- **Submission Readiness:**
+  - Live Vercel URL (`https://signit-contract-intelligence.vercel.app`), public GitHub repo (`https://github.com/mrushdyh-source/signit-contract-intelligence`), and 5-page Product Doc (`docs/Signit-AI-PM-Assignment-v3.pdf`) are all pushed and ready.
+  - Note: Old `docs/Signit-AI-PM-Assignment.pdf` and `-v2.pdf` were left untouched only because they were open in a local PDF viewer; `docs/Signit-AI-PM-Assignment-v3.pdf` is the latest canonical 5-page PDF.

@@ -2,9 +2,10 @@
 
 **Last Updated:** 2026-12-12  
 **Project Folder:** `C:\Users\Dell\Downloads\signit-assignment\`  
-**Live Production URL (Vercel):** `https://signit-contract-intelligence.vercel.app`  
+**Live Production URL (Vercel):** `https://signit-contract-intelligence.vercel.app` (verified public `200 OK`, `/api/health` healthy)  
 **Vercel Scope / Project:** `mrushdyh-8031s-projects/signit-contract-intelligence`  
-**Final 5-Page PDF:** `docs/Signit-AI-PM-Assignment.pdf` (source: `docs/product-doc.html`)  
+**GitHub Public Repo:** `https://github.com/mrushdyh-source/signit-contract-intelligence` (`main` branch, root `.gitignore` + `README.md`, zero `.env*` committed)  
+**Final 5-Page PDF:** `docs/Signit-AI-PM-Assignment-v3.pdf` (5 pages exact, `116.5 KB`, no screenshots, rewritten in clear PM language with universal business problem framing + 4th user Execution Owners; source: `docs/product-doc.html`)  
 **Strict Boundary Rule:** All code and assets belong strictly inside `signit-assignment/`. NEVER modify external folders (`Numuw`, `loyalty-platform`, etc.). NEVER print or commit raw API keys from `.env.local`.
 
 ---
@@ -243,5 +244,6 @@ vercel --prod --yes           # Deploy straight to https://signit-contract-intel
 - **Playwright E2E (`npx playwright test`):** **4 / 4 PASS** (LTR + RTL, 0 emojis, 0 horizontal overflow, SAMA Riyal SVG verified, in-context action creation + Actions Queue + `?dispatchSync=` + rescan replacement verified)
 - **Live Production Deployment:** **READY** at `https://signit-contract-intelligence.vercel.app`
 
-### Optional Polish Before Final Submission
-- **5-Page PDF (`docs/Signit-AI-PM-Assignment.pdf`):** Currently verified at strictly 5 pages with 0 banned strings and live Vercel URL embedded. Because we added major UX upgrades after the last PDF export (5-item sidebar with **Actions & Follow-ups**, **100% portfolio-driven Risk Lenses**, **1-click Request Update** follow-up emails, **3-choice Rescan emails**, and **dynamic Step-Chart labels**), you may want to re-capture updated screenshots and re-export `docs/Signit-AI-PM-Assignment.pdf` from `docs/product-doc.html` if you want the PDF visuals to match every new screen 1:1.
+### Latest Submission & Handoff Status
+- **GitHub Repository (`main`):** Initialized and pushed cleanly at `https://github.com/mrushdyh-source/signit-contract-intelligence` with root `.gitignore` and `README.md` (zero `.env*`, `node_modules`, `.next`, or `.vercel` tracked).
+- **5-Page PDF (`docs/Signit-AI-PM-Assignment-v3.pdf`):** Rewritten in `docs/product-doc.html` without screenshots in clear, non-jargon PM language — emphasizing the universal post-signature business problem (three disconnected clocks + 5 root causes), 4 user roles (including Execution Owners), 3 signature UX innovations, deliberate trade-offs, 3-minute live walkthrough, hybrid AI/deterministic trust design, and Phase 2 roadmap. Exported at **strictly 5 pages** (`116.5 KB`). (Older `Signit-AI-PM-Assignment.pdf` and `-v2.pdf` remained in `docs/` only because they were locked open in a local PDF viewer.)
