@@ -1,0 +1,37 @@
+{
+  "name": "sawari-signit-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3030",
+    "build": "next build",
+    "start": "next start -p 3030",
+    "typecheck": "tsc --noEmit",
+    "test:phase0": "vitest run tests/phase0.spec.ts",
+    "test:unit": "vitest run tests/unit/",
+    "test:harness": "vitest run tests/harness.spec.ts",
+    "test:all": "vitest run",
+    "eval:live": "tsx evals/run-live-eval.ts",
+    "test:e2e": "playwright test",
+    "verify:all": "npm run typecheck && npm run test:all && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.4"
+  }
+}

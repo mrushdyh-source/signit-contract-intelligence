@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتيجة الـ Council — Signit AI PM Assignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --card:#FFFFFF; --ink:#1C1C1C; --muted:#5E5B55; --line:#E6E1D8;
+    --accent:#0F5257; --accent-soft:#E3EFEE; --warn:#B4441E; --warn-soft:#FBEDE6;
+    --ok:#2F6B3A; --ok-soft:#E8F2E9; --amber:#9A6A00; --amber-soft:#FBF3DF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:17px;line-height:1.8}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
+    color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h1{font-size:40px;line-height:1.25;margin:8px 0 12px;font-weight:700}
+  h2{font-size:24px;margin:56px 0 16px;font-weight:700;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:20px;color:var(--muted);max-width:720px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .verdict{display:flex;gap:20px;align-items:stretch;margin:32px 0 8px;flex-wrap:wrap}
+  .badge{background:var(--amber-soft);border:1px solid #EBD9A8;border-radius:14px;padding:18px 24px;min-width:180px}
+  .badge b{display:block;font-family:"IBM Plex Mono",monospace;font-size:28px;color:var(--amber);direction:ltr;text-align:right}
+  .badge span{font-size:14px;color:var(--muted)}
+  .verdict .note{flex:1;min-width:260px;align-self:center}
+  .alert{background:var(--warn-soft);border-right:4px solid var(--warn);border-radius:10px;padding:20px 24px;margin:16px 0}
+  .alert h3{color:var(--warn)}
+  .thesis{background:var(--accent);color:#fff;border-radius:18px;padding:32px 32px;margin:20px 0 24px}
+  .thesis q{display:block;font-size:26px;line-height:1.5;font-weight:700;quotes:none}
+  .thesis small{display:block;margin-top:10px;opacity:.85;font-size:15px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#F2EFE9;font-weight:700;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .t-exists{background:var(--warn-soft);color:var(--warn)}
+  .t-partial{background:var(--amber-soft);color:var(--amber)}
+  .t-new{background:var(--ok-soft);color:var(--ok)}
+  ol.consensus{counter-reset:c;list-style:none;padding:0;margin:0}
+  ol.consensus li{counter-increment:c;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line)}
+  ol.consensus li::before{content:counter(c);position:absolute;right:0;top:14px;width:36px;height:36px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace}
+  ol.consensus li:last-child{border-bottom:none}
+  .split{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .split > div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .split .who{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .mode{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:18px 20px}
+  .mode .k{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);direction:ltr;text-align:right}
+  .flows{display:grid;gap:12px}
+  .flow{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .flow .p{font-weight:700;color:var(--accent)}
+  .flow ul{margin:0;padding-right:18px}
+  .cut{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cut > div{border-radius:12px;padding:18px 20px}
+  .keep{background:var(--ok-soft)} .drop{background:var(--warn-soft)}
+  .cut ul{margin:6px 0 0;padding-right:18px}
+  .ask{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 26px}
+  .ask ol{margin:8px 0 0;padding-right:22px}
+  .files{font-size:14.5px}
+  .files a{color:var(--accent)}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  @media (max-width:720px){
+    h1{font-size:30px}.split,.modes,.cut{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:4px}
+    .thesis q{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="eyebrow">Signit · AI Product Manager Assignment · Council review · 10 Dec 2026</div>
+  <h1>نتيجة الـ Council: الفكرة محتاجة تتعدل، والأساس بتاعها صح</h1>
+  <p class="lede">6 مراجعين مستقلين اشتغلوا في نفس الوقت، ومطلوب من كل واحد فيهم يهاجم الفكرة الأولى (v0) من زاوية مختلفة، علشان نتأكد إننا في المكان الصح ومش منحازين لأول فكرة.</p>
+
+  <div class="verdict">
+    <div class="badge"><b>MODIFY</b><span>القرار النهائي على v0</span></div>
+    <div class="badge"><b>61–64 / 100</b><span>درجة لجنة التقييم لـ v0</span></div>
+    <div class="badge"><b>8 / 8</b><span>عناصر موجودة قبل كده في السوق</span></div>
+    <p class="note">الـ <span class="en">Commitment</span> كـ core object نجح في الاختبار، والدليل إن الـ blind control وصله لوحده. اللي ما نجحش هو المنتج اللي بنيناه فوقه.</p>
+  </div>
+
+  <div class="alert">
+    <h3>أخطر اكتشاف</h3>
+    <p style="margin:0">موقع Signit نفسه بيعلن بالفعل عن <span class="en">obligation extraction</span> بأصحابها ومواعيدها، وعن <span class="en">renewal reminders</span> و<span class="en">vault</span> و<span class="en">dashboard</span>. يعني v0 كانت هتبان «الـ roadmap بتاعتهم + Ironclad»، وهما كاتبين في الـ brief صريح <span class="en">“A copy of an existing product (we will check)”</span>.</p>
+  </div>
+
+  <h2>أعضاء الـ Council</h2>
+  <table>
+    <thead><tr><th>#</th><th>العضو</th><th>دوره</th><th>حكمه</th></tr></thead>
+    <tbody>
+      <tr><td class="num">10</td><td>Blind control</td><td>حل الـ assignment من الصفر من غير ما يشوف فكرتنا</td><td>وصل لنفس الـ core object، وزوّد الـ time scrubber</td></tr>
+      <tr><td class="num">11</td><td>لجنة التقييم في Signit</td><td>درجات على الـ rubric، وإيه اللي نقطعه</td><td>MODIFY بثقة 75%</td></tr>
+      <tr><td class="num">12</td><td>Novelty check</td><td>هل الفكرة موجودة في السوق؟</td><td>كل عنصر لوحده موجود، و3 اتجاهات لسه ما حدش بيعملها</td></tr>
+      <tr><td class="num">13</td><td>المستخدمين الحقيقيين</td><td>نورة (legal)، خالد (procurement)، فيصل (CFO)</td><td>الـ vendor يبقى الـ home، والـ commitment الـ atom، والـ decision الـ output</td></tr>
+      <tr><td class="num">14</td><td>AI engineer</td><td>إيه اللي شغال النهارده، وهل يتبني في 3 أيام</td><td>4 حاجات كانت طموح واتقدمت كأنها features</td></tr>
+      <tr><td class="num">15</td><td>Devil's advocate</td><td>يثبت إن الفكرة غلط ويطلع ببدائل</td><td>v0 ما تنفعش زي ما هي، والأساس صح</td></tr>
+    </tbody>
+  </table>
+
+  <h2>درجات لجنة التقييم لـ v0</h2>
+  <table>
+    <thead><tr><th>المعيار</th><th>الدرجة</th><th>السبب</th></tr></thead>
+    <tbody>
+      <tr><td>Problem thinking</td><td class="num">21 / 30</td><td>فيه insight حقيقي، بس مفيش دليل ولا ترتيب أولويات ولا نقاش لإيه اللي يتعمل بالـ AI النهارده</td></tr>
+      <tr><td>Solution design</td><td class="num">19 / 35</td><td>4 من الـ 5 interactions موجودين في أدوات العقود العادية، والـ persona lenses متقالة بس مش متصممة</td></tr>
+      <tr><td>Prototype</td><td class="num">14 / 25</td><td>12 feature و40 عقد في 3 أيام هيطلعوا سطحيين</td></tr>
+      <tr><td>AI integration</td><td class="num">7 / 10</td><td>الشكل صح، بس حدود الـ free tier ممكن توقّع الـ demo</td></tr>
+    </tbody>
+  </table>
+
+  <h2>فحص الـ novelty: هل الفكرة موجودة قبل كده؟</h2>
+  <table>
+    <thead><tr><th>العنصر</th><th>الحكم</th><th>موجود فين</th></tr></thead>
+    <tbody>
+      <tr><td>Obligation كـ core object</td><td><span class="tag t-exists">موجود ومزدحم</span></td><td>Icertis، Agiloft، Ironclad، Sirion، Signit نفسها</td></tr>
+      <tr><td>Renewal decision cards</td><td><span class="tag t-exists">موجود</span></td><td>Ironclad Renewal Agent (من مايو 2026)، Docusign، Signit</td></tr>
+      <tr><td>سؤال ← جدول بمصادر ← watch</td><td><span class="tag t-exists">موجود</span></td><td>Harvey Review Tables، Workday (Evisort)، Sirion، Luminance</td></tr>
+      <tr><td>Verify queue حسب الـ confidence</td><td><span class="tag t-exists">موجود</span></td><td>Juro، LinkSquares، Ironclad، Harvey</td></tr>
+      <tr><td>تأكيد البنود وقت التوقيع</td><td><span class="tag t-partial">جديد جزئيًا</span></td><td>Docusign بيشرح البنود للموقّع، بس ما بيسجلش تأكيد</td></tr>
+      <tr><td>فجوات الوعد للعميل ↔ ضمان الـ vendor</td><td><span class="tag t-partial">جديد في أدوات العقود</span></td><td>موجود في المقاولات بس، ومفيش ولا منصة من الـ 8 الكبار بتعرضه</td></tr>
+      <tr><td>Persona lenses على نفس الداتا</td><td><span class="tag t-exists">ممارسة عادية</span></td><td>الـ role-based dashboards منتشرة</td></tr>
+      <tr><td>عربي + إنجليزي</td><td><span class="tag t-exists">موجود في المنطقة</span></td><td>Signit، Clauze.AI، UrNamu، IBRAAM، Lexzur. ومفيش حد بيتعامل مع مواعيد الهجري</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px"><b>3 اتجاهات لسه ما حدش بيعملها:</b></p>
+  <ol>
+    <li><span class="tag t-new">جديد</span> <b>Arabic/English mismatch check:</b> النص العربي غالبًا هو الحاكم، والفرق بتقرا الإنجليزي.</li>
+    <li><span class="tag t-new">جديد</span> <b>سلسلة promise ← guarantee بالريال:</b> وتنفع كـ leverage في التجديد كمان.</li>
+    <li><span class="tag t-new">جديد</span> <b>الطرفين يأكدوا البنود وقت التوقيع:</b> قوية لـ Signit، بس بتخالف الـ brief، فمكانها phase 2.</li>
+  </ol>
+
+  <h2>اللي اتفقوا عليه (5 أو 6 من 6)</h2>
+  <ol class="consensus">
+    <li><b>الـ Commitment هو الأساس الصح.</b> الـ vendor هو المكان اللي بتتصفح منه، والـ commitment هو الوحدة، والـ decision هي النتيجة.</li>
+    <li><b>الـ obligations والـ renewals أرضية مش عنوان.</b> موجودة عند الكل، وعلى موقع Signit نفسه.</li>
+    <li><b>الخطة واسعة زيادة.</b> عمود فقري واحد و3 flows، و20-25 عقد بتفاصيل كاملة بدل 40.</li>
+    <li><b>الـ signature-time capture يطلع من البروتوتايب</b> ويروح phase 2 في الدوك. الاستثناء: زرار «Cancel» يكتب إخطار عدم التجديد ويتبعت موقّع عن طريق Signit، لأنه تصرف بعد التوقيع.</li>
+    <li><b>العربي ميزة مش pitch.</b> الواجهة بالإنجليزي، والبند العربي الأصلي يظهر جنب الإنجليزي، والميزة الجديدة هي فحص الفروق بين النصين.</li>
+    <li><b>الثقة بالدليل مش بالنسب.</b> 3 مستويات، وتأكيد إن البند المقتبس موجود في المصدر. البند الغامض يظهر بقراءتين، واختيار المحامي يغيّر كل النتايج المرتبطة بيه. والداتا الناقصة تظهر كده: «مش معروف، وبيأثر على 3 قرارات».</li>
+    <li><b>الـ AI في الـ demo:</b> العقود متحللة مسبقًا بالـ pipeline الحقيقي، والرفع والسؤال live بمفتاح المقيّم (BYOK) ومعاهم cache. وداتا synthetic بس، لأن الـ Gemini المجاني بيسمح لجوجل تستخدم المحتوى، وده ضد وعد Signit بعدم الاحتفاظ بالداتا.</li>
+  </ol>
+
+  <h2>اللي اختلفوا فيه: إيه العمود الفقري؟</h2>
+  <div class="split">
+    <div><div class="who">لجنة التقييم</div><h3>Gap detector</h3><p>ترفع عقد vendor وتشوف أنهي وعود للعملاء ما يقدرش يغطيها.</p></div>
+    <div><div class="who">Devil's advocate</div><h3>What happens if…</h3><p>تختار حدث (vendor وقع، قانون داتا جديد) وتشوف كل بند وفلوس وميعاد هيتأثر.</p></div>
+    <div><div class="who">Blind control</div><h3>If we do nothing</h3><p>تسحب في الوقت لقدّام وتشوف الفلوس بتتقفل كل ما ميعاد إلغاء auto-renewal يعدي.</p></div>
+  </div>
+  <p style="margin-top:14px;color:var(--muted)">والـ AI engineer والمستخدمين قالوا إن الفجوات حقيقية بس ضيقة، وما بتشتغلش غير على علاقات بين العقود متعرّفة مسبقًا. والنسخة الأكتر تكرارًا منها فحص PDPL (كل vendor بيخزن الداتا الشخصية فين).</p>
+
+  <h2>التوصية: الـ thesis الجديد (v1)</h2>
+  <p>الـ 3 آراء مش متعارضين، دول 3 وشوش لفكرة واحدة:</p>
+  <div class="thesis">
+    <q>العقود سيستم بتعمل له simulation، مش مكتبة بتدوّر فيها.</q>
+    <small class="en" style="text-align:right">Contracts are a system you simulate, not a library you search.</small>
+  </div>
+  <p>حركة واحدة اسمها <b>Simulate</b>، شغالة على نفس الـ commitment graph، وليها وضعين:</p>
+  <div class="modes">
+    <div class="mode"><div class="k">MODE 1 · TIME</div><h3>«لو ما عملناش حاجة»</h3><p style="margin:0">تسحب لقدّام وتشوف الفلوس بتتحول من «لسه نقدر نقرر» لـ «اتقفلت». للـ CFO والـ procurement.</p></div>
+    <div class="mode"><div class="k">MODE 2 · EVENT</div><h3>«لو حصل كذا»</h3><p style="margin:0">الـ vendor وقع، أو طلع قانون داتا جديد: تشوف البنود اللي هتتفعّل، والوعود المكشوفة بالريال. للـ legal والـ COO.</p></div>
+  </div>
+  <p>الروابط بين العقود هي سلاسل promise ← guarantee، ومنها بتطلع الفجوات والـ leverage. وفروق العربي والإنجليزي والبنود الغامضة هي طبقة الثقة على كل commitment.</p>
+
+  <h2>الـ 3 flows</h2>
+  <div class="flows">
+    <div class="flow"><div class="p">Procurement<br><span style="font-weight:400;color:var(--muted)">Renewal desk</span></div>
+      <ul><li>تكلفة إنك ما تعملش حاجة: «هيتجدد 3 سنين بزيادة 7% = <span class="num">SAR 1.26M</span>»</li><li>الـ leverage: «3 عقود عملاء معتمدة على الـ vendor ده»</li><li>زرار Cancel يكتب الإخطار بالعربي والإنجليزي ويتبعت موقّع عن طريق Signit</li></ul></div>
+    <div class="flow"><div class="p">Legal<br><span style="font-weight:400;color:var(--muted)">What-if</span></div>
+      <ul><li>أثر الحدث على كل العقود</li><li>الوعود المكشوفة بالريال</li><li>فروق العربي والإنجليزي، والبند الغامض بقراءتيه</li></ul></div>
+    <div class="flow"><div class="p">CFO<br><span style="font-weight:400;color:var(--muted)">Time scrubber</span></div>
+      <ul><li>الفلوس المقفولة مقابل اللي لسه نقدر نقرر فيها</li><li>نسبة الأرقام اللي اتراجعت من بني آدم</li><li>تدوس على أي بند تعيّن له owner</li></ul></div>
+  </div>
+
+  <h2>نحتفظ بإيه ونقطع إيه</h2>
+  <div class="cut">
+    <div class="keep"><h3>نحتفظ</h3><ul>
+      <li>الـ Commitment كـ core object</li><li>Simulate (time + event)</li><li>سلسلة promise ← guarantee</li><li>Arabic/English mismatch check</li><li>Cancel ← إخطار موقّع عن طريق Signit</li><li>الثقة بالدليل وبـ 3 مستويات</li></ul></div>
+    <div class="drop"><h3>نقطع أو نأجّل لـ phase 2</h3><ul>
+      <li>Signature-time capture (يروح للدوك بس)</li><li>شاشة verify queue منفصلة</li><li>واجهة عربي RTL كاملة</li><li>40 عقد (يبقوا 20-25)</li><li>OCR للـ scans العربي (أحسن موديل حوالي 65%)</li><li>Gemini free tier في الـ demo</li></ul></div>
+  </div>
+
+  <h2>الشركة الوهمية والداتا</h2>
+  <p>شركة سعودية بتقدم <b>managed IT وfacilities services</b>، وعملاءها جهات حكومية وبنوك. في بيزنس زي ده سلاسل الوعد للعميل والضمان من الـ vendor موجودة بطبيعتها. هنعمل <b>20-25 عقد</b> synthetic وواقعية، بالريال وبمواعيد هجري وميلادي، ونزرع فيها مشاكل عن قصد. وكمان مفتاح إجابات (answer key) نقيس عليه دقة الاستخراج.</p>
+
+  <h2>القرارات المطلوبة منك</h2>
+  <div class="ask"><ol>
+    <li>موافق على الـ thesis الجديد (Simulate)؟</li>
+    <li>الشركة الوهمية: IT/facilities، ولا نوع تاني؟</li>
+    <li>الـ deadline إمتى بالظبط؟</li>
+  </ol></div>
+
+  <h2>التقارير الكاملة</h2>
+  <ul class="files">
+    <li><a href="10-blind-control.md">10-blind-control.md</a>: الـ Blind control</li>
+    <li><a href="11-hiring-panel.md">11-hiring-panel.md</a>: لجنة التقييم</li>
+    <li><a href="12-novelty-check.md">12-novelty-check.md</a>: فحص الـ novelty، ومعاه المصادر</li>
+    <li><a href="13-real-users.md">13-real-users.md</a>: المستخدمين الحقيقيين</li>
+    <li><a href="14-ai-feasibility.md">14-ai-feasibility.md</a>: الـ AI engineer</li>
+    <li><a href="15-devils-advocate.md">15-devils-advocate.md</a>: الـ Devil's advocate</li>
+    <li><a href="20-synthesis.md">20-synthesis.md</a>: الملخص</li>
+  </ul>
+
+  <footer>مصادر عن Signit: <a href="https://www.wamda.com/index.php/en/2026/04/signit-raises-15-million-series-a-led-raed-ventures">Wamda</a> · <a href="https://signit.sa/en">signit.sa</a> · <a href="https://f4.fund/startups/signit">F4 Fund</a>. مصادر باقي الحاجات جوه كل تقرير.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "runAt": "2026-12-11T10:00:40.866Z",
+  "corpusVersion": "v1-16-contracts",
+  "summary": {
+    "totalTasks": 5,
+    "passedTasks": 5,
+    "passRatePct": 100,
+    "sarHallucinationRatePct": 0,
+    "offlineHarnessPassed": "8/8"
+  },
+  "costLedger": {
+    "dailyCapUsd": 2,
+    "todaySpendUsd": 0,
+    "totalCalls": 0,
+    "recentEntries": []
+  },
+  "tasks": [
+    {
+      "id": "EVAL-SEARCH-01",
+      "task": "NL Search -> Residency Filter Chip",
+      "passed": true,
+      "provider": "deterministic",
+      "model": "local-deterministic-engine",
+      "latencyMs": 10920,
+      "detail": "Parsed 2 chip(s)"
+    },
+    {
+      "id": "EVAL-SEARCH-02",
+      "task": "Arabic NL Search -> AR/EN Mismatch Chip",
+      "passed": true,
+      "provider": "deterministic",
+      "model": "local-deterministic-engine",
+      "latencyMs": 13829,
+      "detail": "Parsed 1 chip(s)"
+    },
+    {
+      "id": "EVAL-EXTRACT-01",
+      "task": "Bilingual Extraction (IMP-01 SAMA Addendum)",
+      "passed": true,
+      "provider": "deterministic",
+      "model": "local-deterministic-engine",
+      "latencyMs": 10095,
+      "detail": "gov=ar, res=ksa_only, breach=4h"
+    },
+    {
+      "id": "EVAL-SCAN-01",
+      "task": "Unreadable Scan Abstention (IMP-02, 0 LLM calls)",
+      "passed": true,
+      "provider": "deterministic",
+      "model": "stage0-scan-gate",
+      "latencyMs": 1,
+      "detail": "status=excluded_scan"
+    },
+    {
+      "id": "EVAL-WHATIF-01",
+      "task": "Custom What-If Cyber Incident Scan (0% SAR hallucination)",
+      "passed": true,
+      "provider": "deterministic",
+      "model": "local-deterministic-engine",
+      "latencyMs": 13051,
+      "detail": "7 affected, 8 silent"
+    }
+  ]
+}

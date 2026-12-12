@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القصة الواحدة: عقد واحد من التوقيع للتجديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --card:#FFFFFF; --ink:#1C1C1C; --muted:#5E5B55; --line:#E6E1D8;
+    --accent:#0F5257; --accent-soft:#E3EFEE; --warn:#B4441E; --warn-soft:#FBEDE6;
+    --ok:#2F6B3A; --ok-soft:#E8F2E9; --amber:#9A6A00; --amber-soft:#FBF3DF; --gray:#EEEBE6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.8}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h1{font-size:40px;line-height:1.25;margin:8px 0 12px;font-weight:700}
+  h2{font-size:25px;margin:60px 0 16px;font-weight:700;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:20px;color:var(--muted);max-width:780px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:10px 13px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#F2EFE9;font-weight:700;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .t-v1{background:var(--amber-soft);color:var(--amber)} .t-v2{background:var(--accent-soft);color:var(--accent)} .t-both{background:var(--ok-soft);color:var(--ok)}
+  .thesis{background:var(--accent);color:#fff;border-radius:18px;padding:30px 32px;margin:22px 0}
+  .thesis q{display:block;font-size:25px;line-height:1.5;font-weight:700;quotes:none}
+  .thesis small{display:block;margin-top:10px;opacity:.85;font-size:15px;direction:ltr;text-align:right}
+  .cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .cast div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .cast b{display:block;font-size:16px}
+  .chain{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch;margin:18px 0}
+  .ctr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px}
+  .ctr ul{margin:6px 0 0;padding-right:18px}
+  .arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--accent)}
+  .trap{color:var(--warn);font-weight:700}
+  .chapter{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:22px 0;overflow:hidden}
+  .ch-head{display:flex;gap:16px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);background:#FBFAF7}
+  .ch-no{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:700;color:var(--accent);min-width:48px}
+  .ch-head h3{font-size:21px;margin:0}
+  .ch-head .meta{font-size:13.5px;color:var(--muted)}
+  .ch-body{display:grid;grid-template-columns:1fr 1.5fr;gap:0}
+  .before{background:var(--gray);padding:18px 22px;font-size:15px;color:#4a4740}
+  .before b{color:#4a4740}
+  .after{padding:18px 22px;font-size:15.5px}
+  .after ol,.after ul{margin:4px 0 0;padding-right:20px}
+  .clever{margin:0 22px 18px;background:var(--warn-soft);border-right:4px solid var(--warn);border-radius:10px;padding:12px 16px;font-size:15px}
+  .clever b{color:var(--warn)}
+  .impact{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 20px}
+  .chip{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+  .chip.time{background:var(--accent-soft);color:var(--accent)}
+  .src{font-size:12.5px;color:var(--muted);padding:0 22px 16px}
+  .ledger td:last-child,.ledger th:last-child{text-align:left}
+  .total td{background:var(--ok-soft);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi b{display:block;font-family:"IBM Plex Mono",monospace;font-size:26px;color:var(--ok);direction:ltr;text-align:right}
+  .kpi span{font-size:14px;color:var(--muted)}
+  .model{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:20px 24px}
+  .model .eq{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left;background:#F6F3EE;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:14.5px}
+  .demo{counter-reset:d;list-style:none;padding:0;margin:0}
+  .demo li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .demo li .t{font-family:"IBM Plex Mono",monospace;color:var(--accent);direction:ltr;text-align:right}
+  .ask{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 26px}
+  .ask ol{margin:8px 0 0;padding-right:22px}
+  .note{font-size:13.5px;color:var(--muted)}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  @media (max-width:860px){h1{font-size:29px}.cast,.kpis{grid-template-columns:1fr 1fr}.chain{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:6px}.ch-body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="eyebrow">Signit · AI PM Assignment · The one story · 10 Dec 2026</div>
+  <h1>قصة واحدة: عقد واحد، من لحظة التوقيع لحد التجديد</h1>
+  <p class="lede">جمعنا التوجهين: v1، اللي بيبهر المقيّم وفيه الـ what-if والـ time scrubber والقراءتين، وv2، اللي جاي من المستخدمين وفيه التسليم والفلوس اللي بترجع والتغطية. واخترنا الأقوى في كل مرحلة، وحطيناهم في قصة واحدة. القصة دي هي نفسها الـ demo، ونفسها السيناريوهات اللي في الدوك.</p>
+
+  <div class="thesis">
+    <q>لحظة ما العقد يتوقّع، يبلّغ كل واحد هيعيش معاه بنصيبه، ويفضل صح لحد ما يخلص، ويوريك تمن السكوت قبل ما تدفعه.</q>
+    <small>The moment a contract is signed, it briefs everyone who has to live with it, keeps them right until it ends, and shows the price of doing nothing before you pay it.</small>
+  </div>
+
+  <h2>إزاي اخترنا الأقوى في كل مرحلة</h2>
+  <p>المعايير الـ 4: <b>وجع المستخدم</b> (من الدراسة)، و<b>الإبهار عند المقيّم</b> (من الـ council)، و<b>إن الفكرة جديدة</b> (من فحص الـ novelty)، و<b>تكلفة البناء</b> (من الـ AI engineer).</p>
+  <table>
+    <thead><tr><th>المرحلة</th><th>عند v1</th><th>عند v2</th><th>اللي اخترناه</th><th>ليه</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. التوقيع والتسليم</b></td><td>مفيش (اتشال مع الـ signature capture)</td><td>brief لكل شخص + فحص الضمانات</td><td><span class="tag t-v2">v2</span> + mismatch من v1</td><td>أكبر 3 مشاكل (20 لكل واحدة). والفجوة وقتها بتكلّف مكالمة</td></tr>
+      <tr><td><b>2. بداية الالتزامات</b></td><td>كارت ماجد على Teams</td><td>ماجد يعرف قبل أول يوم، وفيصل يشوف الالتزام دلوقتي</td><td><span class="tag t-both">الاتنين</span></td><td>نفس الفكرة من الناحيتين. رخيصة وبتقفل الحلقة</td></tr>
+      <tr><td><b>3. التشغيل</b></td><td>مفيش</td><td>مستندات الـ vendors السعودية، والتأمين</td><td><span class="tag t-v2">v2</span> (خفيف)</td><td>سعودية بالكامل (15)، ومحدش هيفكر فيها. وبتظهر في 20 ثانية</td></tr>
+      <tr><td><b>4. الأزمة</b></td><td>What-if + القراءتين ورقم الـ CFO اللي بيتغير</td><td>إحنا مدينين بكام، وهما مدينين لنا بكام (credits)</td><td><span class="tag t-both">الاتنين</span></td><td>أكتر لحظة فيها إبهار + فلوس بترجع (16) + الفجوة من الفصل الأول بتظهر بالريال</td></tr>
+      <tr><td><b>5. شباك التجديد</b></td><td>Time scrubber + Cancel الذكي</td><td>الشبابيك + أداء الـ vendor قبل التفاوض</td><td><span class="tag t-v1">v1</span> + أداء من v2</td><td>الـ scrubber هو اللي المقيّم هيفتكره، وهنا بالذات قيمته حقيقية (16)</td></tr>
+      <tr><td><b>6. القرار، و«ورّيني»</b></td><td>سؤال حر ← البنود جنب بعض</td><td>التغطية + قائمة الـ board</td><td><span class="tag t-both">الاتنين</span></td><td>وجع نورة رقم 1 (15) وخوف فيصل رقم 1 (4×5)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>الأبطال والسلسلة</h2>
+  <p class="note">كل الأسامي والشركات وهمية بالكامل، والأرقام توضيحية.</p>
+  <div class="cast">
+    <div><b>نورة</b>Legal counsel في «أصداء للخدمات المتكاملة»</div>
+    <div><b>خالد</b>Procurement، ومسؤول عن 180 vendor</div>
+    <div><b>فيصل</b>CFO، ومسؤول عن الـ board والـ audit</div>
+    <div><b>ماجد</b>مدير خدمة IT، وهو اللي بينفّذ</div>
+  </div>
+  <div class="chain">
+    <div class="ctr"><h3>عقد العميل: مصرف الرمال</h3>
+      <ul><li>خدمة مُدارة 3 سنين، بـ <span class="num">SAR 6M</span> في السنة</li><li>وعد: uptime <b>99.9%</b></li><li>الداتا <b>جوه المملكة بس</b> (SAMA)</li><li>إخطار الاختراق خلال 72 ساعة</li></ul></div>
+    <div class="arrow">←</div>
+    <div class="ctr"><h3>عقد الـ vendor: CloudPeak Hosting</h3>
+      <ul><li>استضافة بـ <span class="num">SAR 1.2M</span> في السنة، لمدة 3 سنين</li><li class="trap">ضمان SLA: 99.5% بس</li><li class="trap">نسخة احتياطية في البحرين</li><li class="trap">الإخطار: 60 يوم في الإنجليزي و90 في العربي (الحاكم)</li><li class="trap">بيتجدد لوحده 3 سنين بزيادة 7%، والإخطار لازم ببريد مسجّل</li><li class="trap">بند قوة قاهرة غامض عن «فشل مزوّد خارجي»</li></ul></div>
+  </div>
+  <p class="note">الأفخاخ المكتوبة بالأحمر محطوطة في الداتا عن قصد، وكل فصل بيكشف واحد أو أكتر منهم.</p>
+
+  <h2>القصة في 6 فصول</h2>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">01</div><div><h3>التوقيع: العقد بيبلّغ أصحابه</h3><div class="meta">اليوم 0 · نورة وخالد · المرحلة S1→S2</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> العقد بيتوقّع ويتحفظ في فولدر، وخالد بيروح للصفقة اللي بعدها. محدش بيقارنه بعقد البنك. والفجوات هتبان بعد شهور، وغالبًا في أزمة.</div>
+      <div class="after"><b>مع النظام:</b> بعد دقايق من التوقيع على Signit:
+        <ol>
+          <li>الـ AI يقرا العقد ويطلّع <b>12 التزام</b>، كل واحد جنبه البند الأصلي.</li>
+          <li><b>فحص الضمانات</b> يقارنه بعقد مصرف الرمال، لأن الـ AI اقترح الرابط ونورة أكدته: <b>فجوة في الـ SLA</b> (99.5 مقابل 99.9)، و<b>النسخة الاحتياطية في البحرين</b> بتخالف شرط البقاء جوه المملكة.</li>
+          <li><b>فروق بين اللغتين:</b> الإخطار 60 يوم في الإنجليزي و90 في العربي. والعربي هو الحاكم، والنظام بيعلّم عليه.</li>
+          <li>نورة بتأكد 4 بنود في 6 دقايق. <b>البند بيتأكد وقت ما بيتولد.</b></li>
+          <li>القرار: يتعمل ملحق لمكان الداتا، وفجوة الـ SLA <b>تتقبل عن وعي ويتحط لها owner</b>.</li>
+        </ol></div>
+    </div>
+    <div class="clever"><b>اللحظة الذكية:</b> «الفجوة اتكشفت وهي لسه بتكلّف مكالمة، مش غرامة.»</div>
+    <div class="impact"><span class="chip">مخالفة شرط «الداتا جوه المملكة» اتلحقت قبل التشغيل</span><span class="chip">فجوة الـ SLA بقت معروفة وليها owner</span><span class="chip time">6 دقايق مراجعة بدل ما تبان في أزمة</span></div>
+    <div class="src">من: v2 (التسليم وفحص الضمانات) + v1 (الـ mismatch، والـ AI بيقترح الروابط والـ legal بيأكد). مشاكل المستخدمين: 20، 20، 20.</div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">02</div><div><h3>بداية الالتزامات: كل واحد عارف نصيبه</h3><div class="meta">اليوم 1 · ماجد وفيصل · S2</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> ماجد بيشتغل بالـ SOW وبالعادة، ونادرًا ما بيشوف العقد. وفيصل بيشوف الالتزام أول ما توصل أول فاتورة.</div>
+      <div class="after"><b>مع النظام:</b>
+        <ul>
+          <li><b>ماجد</b> بيوصله كارت على Teams: 5 التزامات بلغة بسيطة، زي «لازم تطالب بالـ credits خلال 30 يوم من أي انقطاع». ومكتوب عليه «مراجَع من الـ legal»، وفيه زرار «شغال عليه، قبل [تاريخ]».</li>
+          <li><b>فيصل:</b> الالتزام (<span class="num">SAR 3.6M</span>) بيتضاف للمجاميع <b>النهارده</b>، مش وقت الفاتورة.</li>
+        </ul></div>
+    </div>
+    <div class="impact"><span class="chip time">ماجد بيعرف من اليوم 0، مش بعد ما حاجة تتكسر</span><span class="chip time">فيصل بيشوف الالتزام قبل الفاتورة بحوالي 45 يوم (تقدير)</span></div>
+    <div class="src">من: الاتنين. مشاكل المستخدمين: ماجد 20، فيصل 20.</div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">03</div><div><h3>التشغيل: الشبابيك الصغيرة</h3><div class="meta">الشهر 2 · خالد · S3</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> شهادة السعودة بتاعة الـ subcontractor بتنتهي كل 3 شهور، ومحدش بيتابعها لحد ما البنك يعمل audit.</div>
+      <div class="after"><b>مع النظام:</b> تنبيه واحد بس، ليه owner وميعاد: «شهادة السعودة بتاعة الـ subcontractor بتنتهي بعد 21 يوم، وعقد البنك بيشترطها». خالد بيطلبها، والشهادة الجديدة بتتسجل كدليل.</div>
+    </div>
+    <div class="impact"><span class="chip">ملاحظة audit من البنك اتمنعت</span><span class="chip time">تنبيهات قليلة، ليها owner وميعاد</span></div>
+    <div class="src">من: v2. مشكلة خالد: 15. سعودية بالكامل.</div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">04</div><div><h3>الأزمة: CloudPeak وقع 9 ساعات</h3><div class="meta">الشهر 4 · نورة وماجد وفيصل · S4</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> الشركة بتدفع للبنك الـ credits بتاعته. ومحدش بيفتكر يطالب CloudPeak، والمهلة بتعدي. والفجوة اللي كانت في العقد بتتحول لخسارة محدش يعرف مصدرها.</div>
+      <div class="after"><b>مع النظام</b>، خلال 48 ساعة:
+        <ol>
+          <li>حدث «CloudPeak وقع»، والنظام بيحسب: <b>إحنا مدينين للبنك بـ <span class="num">SAR 310K</span></b>، و<b>CloudPeak مدين لنا بـ <span class="num">SAR 95K</span>، والمطالبة خلال 30 يوم</b>.</li>
+          <li>الفرق، <span class="num">SAR 215K</span>، بيرجع بلينك للقرار اللي اتاخد في الفصل الأول وصاحبه. يعني مش مفاجأة.</li>
+          <li><b>بند القوة القاهرة غامض</b>، فبيظهر بقراءتين. قراءة A: الانقطاع قوة قاهرة، ومفيش حاجة لينا. قراءة B: ده فشل مزوّد عادي، ولينا الـ 95K. نورة بتختار B وتكتب السبب، و<b>رقم الـ CFO بيتغير قدامك من 0 لـ 95K</b>.</li>
+          <li>ماجد بيستلم مهمة المطالبة، ومعاها الميعاد والدليل.</li>
+          <li>فيصل بيشوف كمان: «3 عقود عملاء معتمدين على CloudPeak». ده concentration risk.</li>
+        </ol></div>
+    </div>
+    <div class="clever"><b>اللحظة الذكية:</b> المحامية بتختار قراءة، ورقم الـ CFO بيتغير. عدم اليقين بقى قرار بني آدم مكتوب، مش رقم متخبّي.</div>
+    <div class="impact"><span class="chip">SAR 95K رجعت كانت هتضيع</span><span class="chip">concentration risk باين</span><span class="chip time">48 ساعة بدل أسابيع</span></div>
+    <div class="src">من: v1 (الـ what-if، والقراءتين، والرقم اللي بيتغير) + v2 (الـ credits). مشاكل المستخدمين: 20، 16.</div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">05</div><div><h3>شباك التجديد: تمن السكوت</h3><div class="meta">حوالي الشهر 32 · خالد وفيصل · S5</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> الـ spreadsheet فيه ميعاد الإخطار <b>60 يوم</b>، لأنه اتاخد من النسخة الإنجليزي. الميعاد الحقيقي هيفوت، والعقد هيتجدد لوحده 3 سنين بزيادة 7%.</div>
+      <div class="after"><b>مع النظام:</b>
+        <ol>
+          <li><b>الـ time scrubber:</b> فيصل بيسحب خط «النهارده» لقدّام. بوابة CloudPeak بتتقفل بعد <b>41 يوم</b>، و<span class="num">SAR 3.85M</span> بتقع في درج «Locked-in».</li>
+          <li><b>الميعاد الحقيقي محسوب بالمعادلة:</b> «نهاية العقد − 90 يوم (النص العربي الحاكم)». يعني <b>قبل الميعاد اللي في الـ spreadsheet بـ 30 يوم</b>. ده هو الـ mismatch اللي اتكشف في الفصل الأول، ونتيجته ظهرت هنا.</li>
+          <li><b>Cancel الذكي مقفول:</b> «ما تلغيش. فيه 3 عقود عملاء معتمدة عليه. فاوض». وكمان: «الإخطار لازم ببريد مسجّل، والإيميل مش هيتحسب»، فالنظام بيجهّز الجواب.</li>
+          <li><b>قبل التفاوض:</b> خالد معاه تاريخ أداء الـ vendor (انقطاع 9 ساعات، و95K credits)، وده leverage حقيقي.</li>
+        </ol></div>
+    </div>
+    <div class="clever"><b>اللحظة الذكية:</b> «الـ spreadsheet كان هيخليك تفوّت الميعاد بـ 30 يوم. العربي هو الحاكم، والميعاد الحقيقي بعد 41 يوم.»</div>
+    <div class="impact"><span class="chip">تجديد تلقائي بـ SAR 3.85M اتمنع</span><span class="chip">تفاوض: السعر من غير زيادة + SLA 99.9% = توفير SAR 252K، والفجوة اتقفلت</span></div>
+    <div class="src">من: v1 (الـ scrubber، وCancel الذكي، والمعادلة) + v2 (الأداء قبل التفاوض). مشكلة خالد: 16.</div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-head"><div class="ch-no">06</div><div><h3>«ورّيني»: الـ board والسؤال</h3><div class="meta">آخر الربع · فيصل ونورة · S6</div></div></div>
+    <div class="ch-body">
+      <div class="before"><b>النهارده:</b> فيصل بيستنى أسابيع علشان قائمة الالتزامات، ومش متأكد إنها كاملة. ونورة بتقعد ساعات تدوّر في PDFs.</div>
+      <div class="after"><b>مع النظام:</b>
+        <ul>
+          <li><b>فيصل:</b> قائمة الالتزامات للـ board جاهزة، ومكتوب عليها التغطية: «18 من 18 عقد اتقروا، 16 اتأكدوا من بني آدم، والمجاميع not reconciled to ERP».</li>
+          <li><b>نورة</b> بتكتب: «سقف المسؤولية في عقود الاستضافة أقل من 4 مليون». النتيجة البنود نفسها جنب بعض بالنص الحاكم، ومعاها: «اتبحث في 18، طابق 4، وفيه 1 scan اتستبعد». في دقيقتين.</li>
+          <li>وبعدها عقد جديد بيتوقّع، والقصة بتبدأ من الفصل الأول تاني.</li>
+        </ul></div>
+    </div>
+    <div class="impact"><span class="chip time">نورة: دقيقتين بدل ساعات</span><span class="chip">قائمة للـ board مثبت إنها كاملة</span></div>
+    <div class="src">من: الاتنين. مشاكل المستخدمين: 15، 15، والخطر 4×5.</div>
+  </div>
+
+  <h2>تأثير النظام</h2>
+
+  <h3>أ. في القصة نفسها (عقد واحد، 3 سنين)</h3>
+  <table class="ledger">
+    <thead><tr><th>الفصل</th><th>اللي اتغير</th><th>الأثر</th></tr></thead>
+    <tbody>
+      <tr><td>04 الأزمة</td><td>credits من CloudPeak اتطالب بيها في المهلة</td><td class="num">+ SAR 95,000</td></tr>
+      <tr><td>05 التجديد</td><td>الزيادة 7% اتلغت في التفاوض (1.284M × 3 مقابل 1.2M × 3)</td><td class="num">+ SAR 252,000</td></tr>
+      <tr class="total"><td colspan="2">فلوس مباشرة رجعت أو اتوفرت</td><td class="num">SAR 347,000</td></tr>
+      <tr><td>01 التسليم</td><td>النسخة الاحتياطية في البحرين اتصلحت قبل التشغيل</td><td>مخالفة شرط عقد البنك اتمنعت</td></tr>
+      <tr><td>01 + 05</td><td>فجوة الـ SLA بقت معروفة، وبعدين اتقفلت في التفاوض (99.5% ← 99.9%)</td><td>فرق SAR 215K في حادثة زي دي ← 0</td></tr>
+      <tr><td>05</td><td>الميعاد الحقيقي ما فاتش</td><td class="num">SAR 3.85M lock-in avoided</td></tr>
+      <tr><td>03</td><td>شهادة السعودة اتجددت قبل ما تنتهي</td><td>ملاحظة audit اتمنعت</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:28px">ب. على كل مستخدم: قبل وبعد</h3>
+  <table>
+    <thead><tr><th>المستخدم</th><th>قبل</th><th>بعد</th></tr></thead>
+    <tbody>
+      <tr><td><b>نورة</b></td><td>محرك البحث بتاع الشركة، وبتتلام على مواعيد مش بتاعتها</td><td>بتجاوب في دقايق والنص الحاكم قدامها. بتأكد مرة واحدة وقت ما البند بيتولد، وكل ميعاد ليه owner باسمه</td></tr>
+      <tr><td><b>خالد</b></td><td>تقويم وذاكرة، ومواعيد بتفوت</td><td>ولا شباك بيفوت، وبيفاوض ومعاه أداء الـ vendor، وعدّاد «اللي اتوفّر»</td></tr>
+      <tr><td><b>فيصل</b></td><td>بيعرف متأخر أسابيع، ومش متأكد إن القائمة كاملة</td><td>الالتزام بيظهر وقت التوقيع، وكل رقم معاه التغطية ومصدره</td></tr>
+      <tr><td><b>ماجد</b></td><td>بيتلام على التزامات محدش قاله عليها، وبيخسر الـ credits</td><td>عارف من اليوم 0 على Teams، وبيسترجع الفلوس في ميعادها</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:28px">ج. على مستوى الشركة: نموذج تقديري</h3>
+  <div class="model">
+    <p style="margin:0 0 6px"><b>افتراضات</b> (هتتكتب كده في الدوك، مش كوعد):</p>
+    <div class="eq">vendor contract spend ≈ SAR 180M / yr      (assumption, 2,000-employee services firm)</div>
+    <div class="eq">value erosion ≈ 9%  →  ≈ SAR 16M / yr       (WorldCC / Deloitte, 8.6–11%)</div>
+    <div class="eq">captured 15–25%  →  ≈ SAR 2.4M – 4.0M / yr  (assumption; the pilot measures the real number)</div>
+    <p class="note" style="margin:6px 0 0">ومش داخل في الحساب: الغرامات اللي اتمنعت. غرامات التأخير في قانون المشتريات الحكومية ممكن توصل لـ 15% من قيمة العقد، وفيه كمان مخالفات SAMA وPDPL.</p>
+  </div>
+
+  <h3 style="margin-top:28px">د. هنقيس إيه في الـ pilot</h3>
+  <div class="kpis">
+    <div class="kpi"><b>&gt; 90%</b><span>التزامات ليها owner متأكد خلال 48 ساعة من التوقيع (North star)</span></div>
+    <div class="kpi"><b>0</b><span>شبابيك إخطار فاتت</span></div>
+    <div class="kpi"><b>credits</b><span>اللي اتطالب بيها مقابل اللي لينا</span></div>
+    <div class="kpi"><b>% verified</b><span>التغطية، ونسبة التصحيح لكل حقل</span></div>
+  </div>
+
+  <h3 style="margin-top:28px">هـ. التمن اللي بيدفعه المستخدمين (بصراحة)</h3>
+  <ul>
+    <li><b>نورة:</b> حوالي 5-10 دقايق تأكيد لكل عقد جديد. والمقابل إنها ما تبقاش «محرك البحث» بقية السنة.</li>
+    <li><b>ماجد:</b> كروت زيادة على Teams. وعلشان ما يحصلش alert fatigue: تنبيه بس للحاجة اللي ليها owner وميعاد.</li>
+    <li><b>خالد:</b> الـ timeline ممكن يحسّسه إنه متراقب. والحل إننا نوري فجوات الـ portfolio وعدّاد اللي اتوفّر، مش لوم أشخاص.</li>
+  </ul>
+
+  <h2>القصة دي هي الـ deliverables نفسها</h2>
+  <h3>الـ demo في 6 دقايق</h3>
+  <ol class="demo">
+    <li><span class="t">0:00</span><span>العقد بيتوقّع، والـ briefs بتطلع، وفحص الضمانات بيلاقي الفجوة والبحرين. <b>اللحظة الذكية 1 في أول دقيقة.</b></span></li>
+    <li><span class="t">1:15</span><span>كارت ماجد على Teams، والالتزام بيظهر عند فيصل.</span></li>
+    <li><span class="t">2:00</span><span>تنبيه شهادة السعودة (20 ثانية).</span></li>
+    <li><span class="t">2:20</span><span>CloudPeak وقع: 310K علينا و95K لينا، والقراءتين، ورقم الـ CFO بيتغير. <b>اللحظة الذكية 2.</b></span></li>
+    <li><span class="t">3:50</span><span>الـ scrubber، والميعاد اللي كان هيفوت بـ 30 يوم، وCancel الذكي مقفول. <b>اللحظة الذكية 3.</b></span></li>
+    <li><span class="t">5:10</span><span>قائمة الـ board بالتغطية، وسؤال نورة، وعقد جديد بيبدأ الدايرة تاني.</span></li>
+  </ol>
+  <table style="margin-top:18px">
+    <thead><tr><th>شرط الـ brief</th><th>بيتحقق إزاي</th></tr></thead>
+    <tbody>
+      <tr><td>3 flows منفصلة على الأقل</td><td>عندنا 4 ينفع تتجرب لوحدها: التسليم (01-02)، والأزمة (04)، والتجديد (05)، و«ورّيني» (06). والقصة هي الخيط اللي بيربطهم</td></tr>
+      <tr><td>الدوك: 2-3 سيناريوهات</td><td>الفصول 01 و04 و05</td></tr>
+      <tr><td>داتا واقعية</td><td>15-18 عقد حوالين السلسلة دي، وفيهم الأفخاخ المزروعة، ومعاهم answer key</td></tr>
+      <tr><td>لحظة «clever» واحدة على الأقل</td><td>3 لحظات، والأولى في أول دقيقة</td></tr>
+    </tbody>
+  </table>
+
+  <h2>القرارات المطلوبة منك</h2>
+  <div class="ask"><ol>
+    <li>موافق على القصة والجملة الأساسية بشكلها النهائي؟</li>
+    <li>موافق على الأسامي الوهمية: «أصداء»، و«مصرف الرمال»، و«CloudPeak»؟</li>
+    <li>نشغّل جولة council تالتة على القصة دي، وبعدها نقفل الـ 5 قرارات المؤجلة ونبدأ البناء؟</li>
+  </ol></div>
+
+  <footer>كل الشركات والأسامي في الملف ده وهمية، والأرقام توضيحية. المصادر: council/ucd/ (الدراسة)، وcouncil/ (جولتين الـ council). ده ملف محلي.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment variables & secrets (NEVER commit)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Vercel & test artifacts
+.vercel/
+**/.vercel/
+playwright-report/
+test-results/
+evals/cache/
+evals/cost-ledger.jsonl
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دراسة User-centered: من المستخدمين للحل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --card:#FFFFFF; --ink:#1C1C1C; --muted:#5E5B55; --line:#E6E1D8;
+    --accent:#0F5257; --accent-soft:#E3EFEE; --warn:#B4441E; --warn-soft:#FBEDE6;
+    --ok:#2F6B3A; --ok-soft:#E8F2E9; --amber:#9A6A00; --amber-soft:#FBF3DF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.8}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h1{font-size:38px;line-height:1.25;margin:8px 0 12px;font-weight:700}
+  h2{font-size:24px;margin:56px 0 16px;font-weight:700;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:20px;color:var(--muted);max-width:760px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .method{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .method div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+  .method b{display:block;font-size:15.5px}
+  .big{background:var(--accent);color:#fff;border-radius:18px;padding:30px 32px;margin:20px 0}
+  .big .k{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.8;direction:ltr;text-align:right}
+  .big h3{font-size:26px;line-height:1.45;margin:6px 0 12px}
+  .big ul{margin:0;padding-right:20px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:10px 13px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#F2EFE9;font-weight:700;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .heat{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:1px 8px;font-family:"IBM Plex Mono",monospace;font-weight:700}
+  .h20{background:#B4441E;color:#fff}.h16{background:#D9774F;color:#fff}.h15{background:#EBA886}.h12{background:#F6D6C4}.h8{background:#F2EFE9}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .t-ok{background:var(--ok-soft);color:var(--ok)} .t-new{background:var(--accent-soft);color:var(--accent)} .t-mid{background:var(--amber-soft);color:var(--amber)} .t-down{background:var(--warn-soft);color:var(--warn)}
+  .moments{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .moment{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px}
+  .moment .s{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent)}
+  .moment h3{font-size:16px}
+  .moment p{font-size:14px;margin:0;color:var(--muted)}
+  .moment.top{border-top-color:var(--warn);background:#FFF9F6}
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .person .role{font-size:13px;color:var(--muted)}
+  .person .job{background:#F6F3EE;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:8px 0 12px}
+  .ro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ro div{border-radius:10px;padding:10px 12px;font-size:14.5px}
+  .ro .o{background:var(--ok-soft)} .ro .r{background:var(--warn-soft)}
+  .ro ul{margin:4px 0 0;padding-right:16px}
+  .ro b{font-size:13px}
+  .principles{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .principles li{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 52px 12px 14px;font-size:15px}
+  .principles li::before{content:counter(p);position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:13px}
+  .flowv2{display:grid;gap:12px}
+  .fv{display:grid;grid-template-columns:170px 1fr 110px;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;align-items:start}
+  .fv .p{font-weight:700;color:var(--accent)}
+  .fv .p small{display:block;font-weight:400;color:var(--muted)}
+  .fv ul{margin:0;padding-right:18px;font-size:15.5px}
+  .fv .pr{font-size:13px;text-align:center}
+  .thesis{border:2px solid var(--accent);border-radius:18px;padding:26px 28px;margin:18px 0;background:var(--card)}
+  .thesis q{display:block;font-size:24px;line-height:1.5;font-weight:700;quotes:none;color:var(--accent)}
+  .thesis small{display:block;margin-top:8px;color:var(--muted);font-size:15px;direction:ltr;text-align:right}
+  .callout{border-radius:10px;padding:18px 22px;margin:14px 0}
+  .callout.warn{background:var(--warn-soft);border-right:4px solid var(--warn)}
+  .callout.amber{background:var(--amber-soft);border-right:4px solid var(--amber)}
+  .callout h3{margin-bottom:4px}
+  .ask{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 26px}
+  .ask ol{margin:8px 0 0;padding-right:22px}
+  .files{font-size:14.5px}.files a{color:var(--accent)}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  @media (max-width:820px){h1{font-size:28px}.method,.people,.principles,.ro{grid-template-columns:1fr}.moments{grid-template-columns:1fr 1fr}.fv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="eyebrow">Signit · AI PM Assignment · User-centered study · 10 Dec 2026</div>
+  <h1>من المستخدمين للحل: دراسة من الأول</h1>
+  <p class="lede">بدأنا من تاني من غير أي حل في دماغنا. 6 باحثين درسوا الناس وشغلهم ومشاكلهم ومخاوفهم في كل مرحلة من عمر العقد. ومن هنا طلّعنا الفرص والمخاطر لكل مستخدم، وبنينا الحل من جديد، وبعدين قارنّاه بـ v1.</p>
+
+  <div class="method">
+    <div><b>Solution-blind</b>ولا باحث شاف v1 ولا تقارير الـ council.</div>
+    <div><b>دليل مش رأي</b>كل معلومة مكتوب جنبها: دليل بمصدر، أو paraphrase، أو استنتاج. ومفيش ولا اقتباس متألّف.</div>
+    <div><b>6 مراحل</b>التوقيع، وبداية الالتزامات، والتشغيل، والأزمات، والتجديد، والقرار.</div>
+  </div>
+
+  <div class="big">
+    <div class="k">THE BIG FINDING</div>
+    <h3>أهم لحظة في عمر العقد مش التجديد. أهم لحظة هي <u>التسليم بعد التوقيع على طول</u>، لما العقد يتحول من ورقة لشغل حد مسؤول عنه.</h3>
+    <ul>
+      <li>أكبر 3 مشاكل في الدراسة كلها بيبدأوا من اللحظة دي، وكل واحدة فيهم درجتها 20 من 25.</li>
+      <li>دي آخر لحظة كل الأطراف بيبقوا فيها موجودين. وWorldCC بتقول إن الـ legal والـ procurement «بيمشوا في اللحظة اللي محتاجينهم فيها أكتر».</li>
+      <li>إصلاح المشكلة وقت التسليم بيكلّف «مكالمة». إصلاحها وقت الأزمة بيكلّف «غرامة».</li>
+      <li>دي اللحظة اللي <b>Signit موجودة فيها بالظبط</b>. وهي بعد التوقيع، يعني جوه نطاق الـ brief.</li>
+    </ul>
+  </div>
+
+  <h2>أكبر المشاكل، مرتبة بالتكرار × الخطورة</h2>
+  <table>
+    <thead><tr><th>الدرجة</th><th>المشكلة</th><th>مين</th><th>المرحلة</th><th>الدليل</th></tr></thead>
+    <tbody>
+      <tr><td><span class="heat h20">20</span></td><td><b>الشروط اللي اتوقعت ما بتوصلش للي بينفّذ.</b> ماجد بيستلم من الـ sales حاجة سطحية، ونادرًا ما بيشوف العقد</td><td>ماجد</td><td>التسليم</td><td>WorldCC: «poor handover» من أكبر 10 أخطاء</td></tr>
+      <tr><td><span class="heat h20">20</span></td><td><b>وعود للعملاء مش متغطية بضمانات من الـ vendors.</b> الشركة بتدفع غرامة للعميل وما بتقدرش تسترجعها من الـ vendor</td><td>ماجد، نورة</td><td>التسليم ← الأزمة</td><td>غرامات التأخير في قانون المشتريات الحكومية الجديد ممكن توصل لـ 15% من قيمة العقد</td></tr>
+      <tr><td><span class="heat h20">20</span></td><td><b>الالتزامات بتوصل للمالية متأخر</b>، عند الموافقة أو بعدها</td><td>فيصل</td><td>التسليم</td><td>استبيان 257 مدير مالي: أكتر من النص بيشوف الالتزام متأخر</td></tr>
+      <tr><td><span class="heat h16">16</span></td><td><b>مواعيد الإخطار بتفوت</b>، والعقد بيتجدد لوحده بسعر أعلى</td><td>خالد</td><td>التجديد</td><td>46% من المحامين شافوا تجديد فات في سنة واحدة، و87% من عقود SaaS بتتجدد لوحدها</td></tr>
+      <tr><td><span class="heat h16">16</span></td><td><b>فلوس لينا عند الـ vendors محدش بيطالب بيها.</b> ماجد بيدفع service credits للعملاء، وما بيطالبش الـ vendors باللي ليه عندهم</td><td>ماجد، فيصل</td><td>الأزمة</td><td>الـ credits مش أوتوماتيك، ولازم تتطلب في ميعاد محدد</td></tr>
+      <tr><td><span class="heat h15">15</span></td><td><b>مستندات الـ vendors بتنتهي:</b> السجل التجاري، والزكاة، والتأمينات، والسعودة (مدتها 3 شهور)، والتأمين</td><td>خالد</td><td>التشغيل</td><td>والبنوك بتلزم الشركة تمرّر شروطها للـ vendors بسبب قواعد SAMA</td></tr>
+      <tr><td><span class="heat h15">15</span></td><td><b>نورة بقت «محرك البحث» بتاع الشركة:</b> «إحنا اتفقنا على إيه؟ ومكتوب فين؟»</td><td>نورة</td><td>كل المراحل</td><td>Gartner: 13% بس بيقدروا يلاقوا بيانات العقود من المصادر المتفرقة</td></tr>
+      <tr><td><span class="heat h15">15</span></td><td><b>قانون جديد طلع، وأنهي عقود متأثرة؟</b> (نظام المعاملات المدنية، وPDPL، وضوابط NCA)</td><td>نورة</td><td>الأزمة</td><td>اتنين عملهم: نورة وفيصل</td></tr>
+      <tr><td><span class="heat h15">15</span></td><td><b>قائمة الإيجارات والالتزامات في آخر السنة ناقصة</b> (IFRS 16). ومن سبتمبر 2025 الإيجارات بتتجدد لوحدها لو الإخطار اتأخر عن 60 يوم</td><td>فيصل</td><td>التقارير</td><td>الباحث جابها من القواعد السعودية الجديدة (محتاجة تتأكد)</td></tr>
+      <tr><td><span class="heat h12">12</span></td><td><b>زيادات الأسعار والفواتير مش بتتراجع على العقد</b></td><td>خالد</td><td>التشغيل</td><td>WorldCC: حوالي 9-11% من قيمة العقود بتضيع بعد التوقيع</td></tr>
+      <tr><td><span class="heat h12">12</span></td><td><b>نورة بتتلام على مواعيد مش بتاعتها</b></td><td>نورة</td><td>التجديد</td><td>68% بيقولوا إن فريق تاني غير الـ legal هو المسؤول</td></tr>
+      <tr><td><span class="heat h8">8</span></td><td>العربي والإنجليزي مختلفين</td><td>نورة، ماجد</td><td>كل المراحل</td><td>نادر، بس العربي هو الحاكم في المحاكم السعودية</td></tr>
+    </tbody>
+  </table>
+
+  <h2>اللحظات اللي المساعدة فيها بتفرق</h2>
+  <div class="moments">
+    <div class="moment top"><div class="s">M1 · S1→S2</div><h3>التسليم بعد التوقيع</h3><p>العقد يبقى شغل حد. ماجد يعرف التزاماته قبل أول يوم، وفيصل يشوف الالتزام وقت ما يتعمل.</p></div>
+    <div class="moment"><div class="s">M2 · S3/S5</div><h3>شباك بيتفتح</h3><p>إخطار، أو مستند بينتهي، أو إيجار. آخر لحظة لسه فيها leverage.</p></div>
+    <div class="moment"><div class="s">M3 · S4</div><h3>أول 48 ساعة في أزمة</h3><p>vendor وقع، أو قانون جديد، أو عميل بيشتكي. إحنا مدينين بكام، وهما مدينين لنا بكام، ولحد إمتى.</p></div>
+    <div class="moment"><div class="s">M4 · S4</div><h3>«ورّيني»</h3><p>طلب من الـ auditor أو البنك أو الـ CFO. الدليل في دقايق مش في أسبوع.</p></div>
+    <div class="moment"><div class="s">M5 · S5</div><h3>قبل التفاوض</h3><p>خالد محتاج تاريخ أداء الـ vendor قبل ما يقعد معاه.</p></div>
+  </div>
+
+  <h2>الفرص والمخاطر من وجهة نظر كل مستخدم</h2>
+  <div class="people">
+    <div class="person">
+      <div class="role">Legal counsel</div><h3>نورة</h3>
+      <div class="job">«لما حد يسألني اتفقنا على إيه، عايزة أجاوب في دقايق والنص الحاكم قدامي، علشان أفضل المرجع مش السكرتيرة.»</div>
+      <div class="ro">
+        <div class="o"><b>الفرص</b><ul><li>تبطّل تبقى «محرك البحث»</li><li>تعرف بسرعة أنهي عقود اتأثرت بقانون جديد</li><li>المسؤولية تبقى واضحة، فما تتلامش على مواعيد مش بتاعتها</li></ul></div>
+        <div class="r"><b>المخاطر</b><ul><li>هي اللي هتتلام على غلطة الـ AI (moral crumple zone)</li><li>مصدر متقال، بس النص ما بيقولش كده (misgrounded citation)</li><li>العربي يتقري غلط</li><li>ناس من غير الـ legal ياخدوا رأي قانوني من غيرها</li></ul></div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="role">Procurement / vendor manager</div><h3>خالد</h3>
+      <div class="job">«لما شباك الإخطار يتفتح، عايز أعرف في وقتها ومعايا تاريخ أداء الـ vendor، علشان أفاوض مش أتجدد غصب عني.»</div>
+      <div class="ro">
+        <div class="o"><b>الفرص</b><ul><li>ولا شباك يفوت من غير ما حد يعرف</li><li>leverage قبل التفاوض</li><li>مستندات الـ vendors السعودية قبل ما تنتهي</li><li>يراجع الزيادات على العقد</li></ul></div>
+        <div class="r"><b>المخاطر</b><ul><li>النظام يبقى سجل لأخطاؤه قدام الـ CFO</li><li>يقعد يصحّح بيانات 180 vendor بإيده</li><li>المواعيد الهجري تتحول غلط</li><li>login جديد</li></ul></div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="role">CFO / COO</div><h3>فيصل</h3>
+      <div class="job">«لما ييجي آخر السنة أو الـ board، عايز قائمة التزامات مثبت إنها كاملة، علشان ما حدش يكتشف حاجة قبلي.»</div>
+      <div class="ro">
+        <div class="o"><b>الفرص</b><ul><li>يشوف الالتزام وقت ما يتعمل مش وقت الفاتورة</li><li>قائمة آخر السنة كاملة ومثبتة</li><li>كل رقم بيرجع لمصدره</li><li>فلوس بترجع (credits)</li></ul></div>
+        <div class="r"><b>المخاطر</b><ul><li><b>اكتمال كاذب:</b> القائمة شكلها كامل وهي مش كاملة</li><li>رقم يطلع للـ board من غير ما حد يراجعه</li><li>أرقام مش مطابقة للـ ERP</li></ul></div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="role">Obligation owner (IT service manager)</div><h3>ماجد</h3>
+      <div class="job">«لما عقد جديد يبدأ، عايز أعرف كل التزام عليّا قبل أول يوم، بلغة أفهمها، علشان ما أتلامش على حاجة محدش قالي عليها.»</div>
+      <div class="ro">
+        <div class="o"><b>الفرص</b><ul><li>يعرف التزاماته قبل أول يوم</li><li>يسترجع الـ credits من الـ vendors</li><li>يشوف الفجوات قبل ما تعضّه</li><li>يلاقي الدليل للـ audit في دقايق</li></ul></div>
+        <div class="r"><b>المخاطر</b><ul><li>تنبيهات كتير لدرجة إنه يتجاهلها كلها (alert fatigue)</li><li>يتلام على حاجة ما شافهاش</li><li>يحس إنه متراقب</li><li>ملخص بسيط مش قادر يتأكد منه</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>فين مصالحهم بتتعارض</h2>
+  <table>
+    <thead><tr><th>القرار</th><th>نورة</th><th>خالد</th><th>فيصل</th><th>ماجد</th></tr></thead>
+    <tbody>
+      <tr><td>التجديد</td><td>تعيد سقف المسؤولية، وتضيف شروط PDPL</td><td>يجدد ويحافظ على العلاقة</td><td>يقلل التكلفة أو يخرج</td><td>عايز استمرارية من غير نقل</td></tr>
+      <tr><td>الـ vendor كسر الـ SLA</td><td>تحافظ على حق المطالبة</td><td>ما يبوّظش العلاقة</td><td>يطالب بالـ credits</td><td>يصلّح بهدوء ويكمل</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px"><b>النهارده التعارض بيتحل إزاي؟</b> غالبًا <b>بالتقصير</b>: التقويم وبند التجديد التلقائي بيقرروا قبل ما الـ 4 يقعدوا مع بعض. والفرصة: «إزاي نخلّي التجديد قرار مشترك، مش حاجة التقويم بيفرضها؟»</p>
+
+  <h2>سجل المخاطر من وجهة نظر المستخدم</h2>
+  <table>
+    <thead><tr><th>الخطر</th><th>مين</th><th>احتمال × أثر</th><th>علامة إنه بدأ يحصل</th><th>المبدأ اللي بيمنعه</th></tr></thead>
+    <tbody>
+      <tr><td>«مفيش تنبيه» بيتفهم «مفيش خطر»</td><td>فيصل، خالد</td><td class="num">4×5</td><td>الناس تبطّل تفتح العقود</td><td>قول دايمًا إيه اللي ما اتقراش</td></tr>
+      <tr><td>مصدر متقال، بس النص ما بيقولش كده</td><td>نورة</td><td class="num">3×5</td><td>المراجعة العشوائية بتلاقي مصادر مش بتدعم الكلام</td><td>النص الأصلي جنب كل معلومة</td></tr>
+      <tr><td>رقم دقيق شكلًا بيطلع للـ board</td><td>فيصل</td><td class="num">3×5</td><td>مجاميع بتتقال من غير ما يتقال غطّت قد إيه</td><td>كل رقم معاه نسبة التغطية</td></tr>
+      <tr><td>العربي يتقري غلط</td><td>نورة، خالد</td><td class="num">3×5</td><td>فروق بين النسختين</td><td>النص باللغة الحاكمة هو المرجع</td></tr>
+      <tr><td>غلطة واحدة باينة بتموّت الاستخدام</td><td>الكل</td><td class="num">4×4</td><td>الاستخدام بيقع بعد ما غلطة تتشير</td><td>التصحيح سهل وباين، وسجل دقة لكل حقل</td></tr>
+      <tr><td>عبء إدخال البيانات</td><td>خالد، ماجد</td><td class="num">4×4</td><td>المكتبة بتقف عن الزيادة بعد أول شهر</td><td>ولا حد يكتب حاجة الآلة تقدر تقراها</td></tr>
+      <tr><td>اللوم بيقع على اللي راجع</td><td>نورة، ماجد</td><td class="num">3×4</td><td>الناس ترفض «تعتمد» مخرجات الـ AI</td><td>فصل واضح بين «الآلة قرت» و«بني آدم أكّد»، ومين أكّد</td></tr>
+      <tr><td>تنبيهات كتير</td><td>ماجد، خالد</td><td class="num">4×3</td><td>نسبة التجاهل بتزيد</td><td>تنبيه بس للحاجة اللي ليها owner وميعاد</td></tr>
+      <tr><td>الإحساس بالمراقبة</td><td>خالد، ماجد</td><td class="num">3×3</td><td>الناس تخبّي عقود أو تأخر رفعها</td><td>نورّي فجوات الـ portfolio، مش لوم أشخاص</td></tr>
+      <tr><td>الداتا تخرج برّه المملكة</td><td>فيصل، نورة</td><td class="num">2×5</td><td>أسئلة من العميل عن مكان المعالجة</td><td>مكان الداتا لازم يتثبت، مش يتوعد بيه</td></tr>
+    </tbody>
+  </table>
+
+  <h2>مبادئ التصميم، طالعة من المستخدمين</h2>
+  <ol class="principles">
+    <li><b>المصدر جنب كل معلومة:</b> البند والصفحة واللغة الحاكمة. والمصدر لازم يكون اتراجع، مش للزينة.</li>
+    <li><b>قول اللي مش عارفه:</b> التغطية، والفجوات، والعقود اللي ما اتقرتش. دي نتيجة أساسية مش ملاحظة.</li>
+    <li><b>الثقة بالدقة اللي المستخدم شافها بعينه</b>، مش بنسبة متقالة.</li>
+    <li><b>البني آدم يقدر يعدّل، والتعديل يتسجل.</b> ده بيقلل رفض الناس للـ AI.</li>
+    <li><b>Owner باسمه لكل نتيجة مهمة.</b> ده مناسب لثقافة التسلسل الإداري، ويمنع إن حد يشيل غلطة مش بتاعته.</li>
+    <li><b>تنبيهات قليلة، ليها owner وميعاد.</b></li>
+    <li><b>صفر كتابة زيادة:</b> اللي بيتعب هو اللي لازم يستفيد.</li>
+    <li><b>العربي ومكان الداتا شروط ثقة، مش features.</b></li>
+  </ol>
+
+  <h2>الحل مبني من جديد (v2)</h2>
+  <p>لو بدأنا من المستخدمين بس، المركز بيتنقل من <b>«الوقت والتجديد»</b> لـ <b>«لحظة التسليم»</b>، وبعدها العقد يفضل يرعى الناس لحد ما يخلص.</p>
+  <div class="thesis">
+    <q>لحظة ما العقد يتوقّع، يبلّغ كل واحد هيعيش معاه بنصيبه، ويفضل صح لحد ما يخلص.</q>
+    <small>The moment a contract is signed, it briefs everyone who has to live with it, and keeps them right until it ends.</small>
+  </div>
+
+  <div class="flowv2">
+    <div class="fv"><div class="p">M1 · التسليم<small>كل الـ personas</small></div>
+      <ul>
+        <li>العقد يتوقّع، والـ AI يقراه، ويطلّع <b>brief لكل واحد بنصيبه</b>. ماجد: التزاماته بلغة بسيطة. خالد: الشبابيك والمواعيد، ومعاها المعادلة. فيصل: الالتزام يتضاف للمجاميع <b>دلوقتي</b>. نورة: اللي محتاج تأكيدها.</li>
+        <li><b>فحص الضمانات:</b> «العقد ده مش بيغطي وعدنا للبنك X في الـ SLA». الفجوة بتتكشف وهي لسه بتكلّف مكالمة، مش غرامة.</li>
+        <li>كل بند بيتأكد <b>وقت ما بيتولد</b>. ده الأساس اللي الثقة بتتبني عليه.</li>
+      </ul><div class="pr"><span class="tag t-down">لازم</span><br>20 · 20 · 20</div></div>
+    <div class="fv"><div class="p">M3 · أول 48 ساعة<small>نورة، ماجد، فيصل</small></div>
+      <ul>
+        <li>«الـ vendor وقع» أو «قانون جديد»: إحنا مدينين للعملاء بكام، و<b>هما مدينين لنا بكام، والمطالبة لحد إمتى</b>. فلوس بترجع.</li>
+        <li>الفجوة اللي اتكشفت في M1 ومحدش صلّحها بتظهر هنا بالريال. ده <b>خيط القصة</b> اللي بيربط الـ demo كله.</li>
+        <li>البند الغامض بقراءتين، والاختيار بيغيّر الأرقام.</li>
+      </ul><div class="pr"><span class="tag t-down">لازم</span><br>20 · 16 · 15</div></div>
+    <div class="fv"><div class="p">M2 · الشبابيك<small>خالد، فيصل</small></div>
+      <ul>
+        <li>مواعيد الإخطار، و<b>مستندات الـ vendors السعودية</b> (السجل التجاري، والزكاة، والتأمينات، والسعودة، والتأمين)، والإيجار (قاعدة الـ 60 يوم).</li>
+        <li>الـ time view يتحول لـ «الشبابيك اللي بتتقفل». وCancel الذكي يقرا بند الإخطار، ويتقفل لو فيه اعتماد على الـ vendor.</li>
+        <li>عدّاد «اللي اتوفّر بقرارات»، مش لوم أشخاص.</li>
+      </ul><div class="pr"><span class="tag t-mid">خفيف</span><br>16 · 15</div></div>
+    <div class="fv"><div class="p">M4 · «ورّيني»<small>نورة، فيصل</small></div>
+      <ul>
+        <li>سؤال ← البنود نفسها جنب بعض، بالنص الحاكم، ومعاها <b>التغطية</b>: «اتبحث في 18، طابق 4، وفيه 1 scan اتستبعد».</li>
+        <li>قائمة التزامات آخر السنة: مكتوب عليها التغطية و«not reconciled to ERP».</li>
+      </ul><div class="pr"><span class="tag t-mid">خفيف</span><br>15 · 15</div></div>
+  </div>
+
+  <h2>المقارنة بـ v1</h2>
+  <table>
+    <thead><tr><th>العنصر في v1</th><th>بعد الدراسة</th><th>السبب من المستخدمين</th></tr></thead>
+    <tbody>
+      <tr><td>سلسلة الوعد للعميل ← ضمان الـ vendor</td><td><span class="tag t-ok">اتأكد بقوة</span></td><td>باحثين اتنين طلّعوها لوحدهم من غير ما يشوفوا v1، ودرجتها 20</td></tr>
+      <tr><td>الـ what-if / الأزمة</td><td><span class="tag t-ok">اتأكد واتقوّى</span></td><td>«أول 48 ساعة» لحظة مهمة عند 3 أشخاص. واتضاف ليه الفلوس اللي بترجع (credits)</td></tr>
+      <tr><td>المصدر جنب كل رقم، والـ legal بيأكد</td><td><span class="tag t-ok">اتأكد</span></td><td>مبدأ 1 و5، وأكبر خطر عند نورة</td></tr>
+      <tr><td>ماجد (صاحب الالتزام)</td><td><span class="tag t-ok">اتأكد، وبقى في المركز</span></td><td>أكبر مشكلة في الدراسة كلها (20) عنده</td></tr>
+      <tr><td>Cancel الذكي</td><td><span class="tag t-ok">اتأكد</span></td><td>بند الإخطار وطريقته، وتأثير الـ vendor على العلاقة</td></tr>
+      <tr><td>السؤال الحر ← البنود جنب بعض</td><td><span class="tag t-ok">اتقوّى</span></td><td>أكبر وجع عند نورة (15). محتاجة التغطية والنص الحاكم</td></tr>
+      <tr><td>الـ Time scrubber كـ hero</td><td><span class="tag t-mid">اتنقل لدور مساعد</span></td><td>لحظات فيصل الحقيقية: آخر السنة، والـ board، والميزانية. مش استكشاف timeline. فالـ scrubber يبقى «الشبابيك اللي بتتقفل»، ويقف عند مواعيد التقارير</td></tr>
+      <tr><td>Arabic/English mismatch كعنوان</td><td><span class="tag t-mid">اتنقل لتفصيلة ثقة</span></td><td>نادر (8)، بس العربي هو الحاكم. يفضل كمبدأ 8، مش كـ pitch</td></tr>
+      <tr><td>لحظة التسليم بعد التوقيع</td><td><span class="tag t-new">جديد، وبقى المركز</span></td><td>مكانتش موجودة في v1 خالص، مع إن أكبر 3 مشاكل بيبدأوا منها</td></tr>
+      <tr><td>فلوس الـ vendor credits اللي محدش بيطالب بيها</td><td><span class="tag t-new">جديد</span></td><td>value صريح بالريال (16)</td></tr>
+      <tr><td>مستندات الـ vendors السعودية</td><td><span class="tag t-new">جديد</span></td><td>15، وسعودية بالكامل، ومحدش هيفكر فيها</td></tr>
+      <tr><td>التغطية: «اتقرا قد إيه»</td><td><span class="tag t-new">جديد</span></td><td>أخطر خطر عند فيصل (4×5)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>المخاطر المفتوحة اللي لازم تتراجع</h2>
+  <div class="callout warn">
+    <h3>1. خطر النسخ: موقع Signit</h3>
+    <p style="margin:0">موقع Signit بيعلن بالفعل عن «obligation extraction with owners and dates». يعني فكرة الـ brief بعد التوقيع ممكن تتقري زي اللي عندهم. اللي بيفرّقنا: <b>فحص الضمانات بين العقود وقت التسليم</b>، و<b>brief مختلف لكل شخص</b>، و<b>التأكيد وقت ما البند بيتولد</b>، و<b>التغطية</b>. ده لازم يتراجع في فحص novelty جديد.</p>
+  </div>
+  <div class="callout amber">
+    <h3>2. التوازن بين قيمة المستخدم وإبهار المقيّم</h3>
+    <p style="margin:0">لجنة التقييم والعضو الجديد قالوا إن الـ time scrubber أكتر حاجة هيفتكروها. الدراسة بتقول إن قيمته الحقيقية للمستخدم أقل. <b>رأيي:</b> لحظة «clever» يبقى فحص الضمانات وقت التسليم، يعني «اكتشفنا الفجوة وهي بتكلّف مكالمة». والـ scrubber يفضل كعنصر بصري للشبابيك. بس ده محتاج يتراجع مع اللجنة.</p>
+  </div>
+  <div class="callout amber">
+    <h3>3. الـ scope</h3>
+    <p style="margin:0">v2 فيها 4 لحظات. اقتراحي: M1 وM3 يتعملوا بعمق، وهما الـ hero story على سلسلة واحدة. وM2 وM4 يتعملوا خفاف. كده عندنا 4 flows منفصلة (والـ brief طالب 3 على الأقل)، والبناء مركز على 2.</p>
+  </div>
+
+  <h2>القرارات المطلوبة منك</h2>
+  <div class="ask"><ol>
+    <li>موافق إن المركز يتنقل لـ <b>لحظة التسليم بعد التوقيع</b> (v2)؟</li>
+    <li>موافق على ترتيب اللحظات: M1 وM3 بعمق، وM2 وM4 خفاف؟</li>
+    <li>نشغّل جولة council تالتة على v2 (novelty مقابل موقع Signit، ولجنة التقييم، والعضو الجديد)؟ وبعدها نرجع للـ 5 قرارات اللي أجّلناها.</li>
+  </ol></div>
+
+  <h2>التقارير</h2>
+  <ul class="files">
+    <li><a href="00-research-brief.md">00-research-brief.md</a>: الـ brief اللي اتدى للباحثين</li>
+    <li><a href="01-noura-legal.md">01-noura-legal.md</a>: نورة</li>
+    <li><a href="02-khalid-procurement.md">02-khalid-procurement.md</a>: خالد</li>
+    <li><a href="03-faisal-cfo.md">03-faisal-cfo.md</a>: فيصل</li>
+    <li><a href="04-majed-owner.md">04-majed-owner.md</a>: ماجد</li>
+    <li><a href="05-journey-handoffs.md">05-journey-handoffs.md</a>: الرحلة والتسليمات</li>
+    <li><a href="06-adoption-trust-risks.md">06-adoption-trust-risks.md</a>: مخاطر التبني والثقة</li>
+  </ul>
+  <footer>معظم أرقام السوق جاية من vendors، أو استبيانات برّه السعودية، وده متوضح في كل تقرير. والحاجات المكتوب جنبها «محتاجة تتأكد» هنتأكد منها قبل ما ندخلها الدوك. ده ملف محلي.</footer>
+</main>
+</body>
+</html>

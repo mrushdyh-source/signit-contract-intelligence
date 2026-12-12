@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+playwright-report/
+test-results/
+evals/cache/
+evals/cost-ledger.jsonl
+*.tsbuildinfo
+
+.vercel
+.env*

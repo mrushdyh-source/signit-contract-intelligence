@@ -1,0 +1,58 @@
+{
+  "todayIso": "2026-12-10",
+  "todayHijri": "1448-07-01 AH",
+  "portfolio": {
+    "totalContracts": 16,
+    "readableCount": 15,
+    "excludedScanCount": 1,
+    "grossAnnualSar": 17860000,
+    "readableAnnualSar": 17440000,
+    "excludedMaterialitySar": 420000,
+    "verifiedCount": 10,
+    "verifiedAnnualSar": 14160000,
+    "needsReviewCount": 5,
+    "needsReviewAnnualSar": 3280000,
+    "revenueAnnualSar": 11400000,
+    "wadiGridDependentRevenueSar": 9000000,
+    "readableExpenseAnnualSar": 6040000
+  },
+  "groundTruth": {
+    "arEnMismatchIds": ["CNT-01", "CNT-13"],
+    "outsideKsaIds": ["CNT-01", "CNT-09", "CNT-12"],
+    "excludedScanIds": ["CNT-08"],
+    "hijriContractId": "CNT-07",
+    "hijriCutoffGregorian": "2027-02-08",
+    "hijriEndGregorian": "2027-06-05",
+    "amendmentOverride": {
+      "amendmentId": "CNT-06",
+      "baseId": "CNT-05",
+      "effectiveAnnualSar": 900000,
+      "effectiveNoticeDays": 60,
+      "effectiveEscalationHours": 2
+    },
+    "sla9h": {
+      "wadiGridCreditSar": 25000,
+      "bankCreditSar": 100000,
+      "all3DownstreamSar": 130000,
+      "netExposureReadingA": 130000,
+      "netExposureReadingBContingent": 105000
+    },
+    "renewalHikeAvoidedSar": 252000,
+    "breachNoticeHours": {
+      "CNT-01": 48,
+      "CNT-02": 4,
+      "CNT-04": 72,
+      "CNT-14": 48,
+      "CNT-15": 2
+    }
+  },
+  "bannedStrings": [
+    "CloudPeak",
+    "Asdaa",
+    "أصداء",
+    "Violates SAMA",
+    "Email won't count",
+    "SAR 3.85M avoided",
+    "CR expired"
+  ]
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجولة التانية من الـ Council: مراجعة v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --card:#FFFFFF; --ink:#1C1C1C; --muted:#5E5B55; --line:#E6E1D8;
+    --accent:#0F5257; --accent-soft:#E3EFEE; --warn:#B4441E; --warn-soft:#FBEDE6;
+    --ok:#2F6B3A; --ok-soft:#E8F2E9; --amber:#9A6A00; --amber-soft:#FBF3DF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.8}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h1{font-size:38px;line-height:1.25;margin:8px 0 12px;font-weight:700}
+  h2{font-size:24px;margin:56px 0 16px;font-weight:700;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:20px;color:var(--muted);max-width:740px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .verdict{display:flex;gap:16px;margin:32px 0 8px;flex-wrap:wrap}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;min-width:170px}
+  .badge b{display:block;font-family:"IBM Plex Mono",monospace;font-size:26px;direction:ltr;text-align:right}
+  .badge span{font-size:14px;color:var(--muted)}
+  .b-ok b{color:var(--ok)} .b-warn b{color:var(--warn)} .b-amber b{color:var(--amber)}
+  .callout{border-radius:10px;padding:20px 24px;margin:16px 0}
+  .callout.ok{background:var(--ok-soft);border-right:4px solid var(--ok)}
+  .callout.warn{background:var(--warn-soft);border-right:4px solid var(--warn)}
+  .callout.ok h3{color:var(--ok)} .callout.warn h3{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#F2EFE9;font-weight:700;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .t-up{background:var(--ok-soft);color:var(--ok)} .t-mid{background:var(--amber-soft);color:var(--amber)} .t-down{background:var(--warn-soft);color:var(--warn)}
+  .decision{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px}
+  .decision .k{font-size:13px;color:var(--muted)}
+  .decision .before{color:var(--muted);text-decoration:line-through;text-decoration-color:#c9c2b5}
+  .decision .after{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-top:10px}
+  .decision ol,.decision ul{margin:6px 0 0;padding-right:20px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:12px 54px 12px 0;border-bottom:1px solid var(--line)}
+  .steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace}
+  .steps li:last-child{border-bottom:none}
+  .quote{background:var(--accent);color:#fff;border-radius:18px;padding:28px 30px;margin:20px 0}
+  .quote q{display:block;font-size:22px;line-height:1.55;font-weight:700;quotes:none;direction:ltr;text-align:left}
+  .quote small{display:block;margin-top:10px;opacity:.88;font-size:15px}
+  .cut{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cut > div{border-radius:12px;padding:18px 20px}
+  .keep{background:var(--ok-soft)} .drop{background:var(--warn-soft)}
+  .cut ul{margin:6px 0 0;padding-right:18px}
+  .ask{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 26px}
+  .ask ol{margin:8px 0 0;padding-right:22px}
+  .files{font-size:14.5px} .files a{color:var(--accent)}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  @media (max-width:720px){h1{font-size:28px}.cut{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="eyebrow">Signit · AI PM Assignment · Council round 2 · 10 Dec 2026</div>
+  <h1>الجولة التانية: v1 أحسن بشكل واضح، بس الـ scope كبر تاني</h1>
+  <p class="lede">7 أعضاء راجعوا v1 بعد ما أضفنا السؤال الحر، وحدث PDPL، والـ persona الرابع، وزرار Cancel. منهم 6 من الجولة الأولى، وعضو جديد ما شافش v0 خالص علشان نختبر الـ bias.</p>
+
+  <div class="verdict">
+    <div class="badge b-ok"><b>63 → 73</b><span>درجة لجنة التقييم</span></div>
+    <div class="badge b-ok"><b>73 / 100</b><span>درجة العضو الجديد (من غير ما يشوف v0)</span></div>
+    <div class="badge b-amber"><b>65% → ~80%</b><span>فرصة الوصول للمرحلة النهائية، لو نفّذنا كويس</span></div>
+    <div class="badge b-warn"><b>75h / 36h</b><span>الشغل المطلوب مقابل الوقت المتاح</span></div>
+  </div>
+
+  <div class="callout ok">
+    <h3>اختبار الـ bias نجح</h3>
+    <p style="margin:0">العضو الجديد ادّى v1 درجة 73 من غير ما يشوف v0، ودي نفس درجة اللجنة اللي شافت v0. يعني التحسّن حقيقي، مش مجرد إن الأعضاء القدام اتعودوا على الفكرة أو شافونا بناخد بنصايحهم.</p>
+  </div>
+  <div class="callout warn">
+    <h3>المشكلة الأساسية: الـ scope</h3>
+    <p style="margin:0">التصميم اتحسن، بس الـ scope كبر بنفس السرعة. البروتوتايب لسه واخد 14-15 من 25. الـ AI engineer حسب حوالي 75 ساعة شغل مقابل 36 ساعة متاحة، ومع agents بالتوازي هتبقى 40-45 ساعة. يعني لازم نقطع.</p>
+  </div>
+
+  <h2>الدرجات</h2>
+  <table>
+    <thead><tr><th>المعيار</th><th>v0 (اللجنة)</th><th>v1 (اللجنة)</th><th>v1 (العضو الجديد)</th></tr></thead>
+    <tbody>
+      <tr><td>Problem decomposition</td><td class="num">21/30</td><td class="num">24/30</td><td class="num">22/30</td></tr>
+      <tr><td>Solution design &amp; UX</td><td class="num">19/35</td><td class="num">27/35</td><td class="num">27/35</td></tr>
+      <tr><td>Functional prototype</td><td class="num">14/25</td><td class="num">14/25</td><td class="num">15/25</td></tr>
+      <tr><td>AI integration</td><td class="num">7/10</td><td class="num">8/10</td><td class="num">9/10</td></tr>
+      <tr><td><b>المجموع</b></td><td class="num"><b>~63</b></td><td class="num"><b>~73</b></td><td class="num"><b>73</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>الحكم على كل إضافة</h2>
+  <table>
+    <thead><tr><th>الإضافة</th><th>الحكم</th><th>الملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td>Time scrubber «لو ما عملناش حاجة»</td><td><span class="tag t-up">بيقوّي</span></td><td>أكتر حاجة المقيّم هيفتكرها. التفاعل نفسه مش موجود في أي أداة</td></tr>
+      <tr><td>Event what-if على روابط العقود</td><td><span class="tag t-up">بيقوّي، وجديد</span></td><td>موجود في أدوات supply chain بس، ومفيش أداة عقود بتعمله</td></tr>
+      <tr><td>البند الغامض بقراءتين</td><td><span class="tag t-up">بيقوّي، وجديد</span></td><td>موجود في أبحاث بس، مش في أي منتج</td></tr>
+      <tr><td>Arabic/English mismatch</td><td><span class="tag t-up">بيقوّي</span></td><td>محسوب مسبقًا، وعلى الأرقام بس</td></tr>
+      <tr><td>حدث PDPL</td><td><span class="tag t-up">بيقوّي</span></td><td>يكتب «برّه المملكة / مش معروف ← مراجعة»، وما يقولش أبدًا «مخالف»</td></tr>
+      <tr><td>Cross-persona state</td><td><span class="tag t-up">بيقوّي</span></td><td>محفوظ في الـ local storage، ومعاه زرار reset</td></tr>
+      <tr><td>السؤال الحر ← clause line-up</td><td><span class="tag t-mid">ملهوش أثر كبير</span></td><td><b>أكبر خطر نسخ</b>، لأنه شبه Harvey Review Tables. ما نبدأش بيه الـ pitch</td></tr>
+      <tr><td>Depth ladder</td><td><span class="tag t-mid">ملهوش أثر كبير</span></td><td>pattern معروف. نقدّمه كمبدأ في التصميم، مش feature</td></tr>
+      <tr><td>الـ persona الرابع (Commitment owner)</td><td><span class="tag t-mid">ممكن يضعّف</span></td><td>يفضل، بس <b>ككارت بيستلمه</b>، مش persona في الـ switcher</td></tr>
+      <tr><td>Cancel ← إخطار موقّع عن طريق Signit</td><td><span class="tag t-down">بيضعّف لو فضل زي ما هو</span></td><td>3 أعضاء شافوه دعاية لـ Signit. الحل في الجزء الجاي</td></tr>
+    </tbody>
+  </table>
+
+  <h2>القرارات اللي محتاجة موافقتك</h2>
+
+  <div class="decision">
+    <div class="k">قرار 1: زرار Cancel (قرارك كان إننا نحتفظ بيه، والتعديل ده بيحافظ عليه)</div>
+    <h3>Cancel يبقى «ذكي»، مش زرار إرسال</h3>
+    <p class="before">قبل: Cancel ← إخطار ← إرسال للتوقيع عن طريق Signit</p>
+    <div class="after">
+      <b>بعد</b>، زي ما اقترح الـ devil's advocate:
+      <ol>
+        <li>Cancel يقرا <b>بند الإخطار</b> في العقد الأول: آخر ميعاد، وطريقة الإرسال، والعنوان، ومين لازم يوقّع، واللغة.</li>
+        <li>لو الشركة <b>معتمدة على الـ vendor</b> في عقود عملاء، الزرار يتقفل ويقول: «ما تلغيش. فيه 3 عقود عملاء معتمدة عليه. فاوض بدل ما تلغي».</li>
+        <li>لو العقد بيشترط <b>بريد مسجّل أو courier</b>، يقول: «الإخطار بالإيميل مش هيتحسب»، ويجهّز الجواب للطباعة.</li>
+        <li>زرار «Send via Signit» يظهر <b>بس</b> لو العقد بيسمح بالإخطار الإلكتروني، وفي الشاشة مكتوب إنه simulated.</li>
+        <li>الموافقات: الـ owner يأكد، والـ legal يعتمد الـ template، والمفوّض يوقّع.</li>
+      </ol>
+      <p style="margin:8px 0 0">اللحظة اللي المقيّم هيفتكرها: <b>«النظام اكتشف إن الإخطار بالإيميل مش هيتحسب»</b>. ونكتب في الدوك: <span class="en">“we stop at the hand-off”</span>.</p>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k">قرار 2: الـ persona الرابع (كان قرارك إننا نضيفه، والتعديل ده بيحافظ عليه)</div>
+    <h3>ماجد يستلم كارت على Teams أو الإيميل، من غير شاشة في الـ switcher</h3>
+    <p class="before">قبل: persona رابع في الـ switcher، وعنده شاشة كاملة</p>
+    <div class="after">
+      <b>بعد</b>: ماجد (مدير خدمة IT) <b>مش هيفتح أداة جديدة</b>، بس هيتصرف لو جاله كارت فيه غرامة بالريال.
+      <ul>
+        <li>نورّي preview للكارت زي ما هيوصله على Teams أو الإيميل.</li>
+        <li>الأزرار تبقى: <b>«شغال عليه، قبل [تاريخ]»</b>، و«مش مسؤوليتي»، و«تم»، والأخير يطلب دليل.</li>
+        <li>الكارت مكتوب عليه «مراجَع من الـ legal» أو «ملخص AI، لسه ما اتراجعش». ده كان شرط نورة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k">قرار 3: روابط العقود. ده أكبر ثغرة لقيناها في الجولة دي، و4 أعضاء قالوها</div>
+    <h3>مين بيعرّف إن الـ vendor ده بيغطي وعدنا للبنك ده؟</h3>
+    <p class="before">قبل: الروابط بتتعرّف يدوي، وده نفس الـ spreadsheet القديم اللي الدوك بيشتكي منه</p>
+    <div class="after"><b>بعد</b>: <b>الـ AI يقترح الروابط</b> (نفس الموقع، نفس الـ metric، نفس نوع الداتا)، والـ legal يأكدها. والرابط اللي لسه ما اتأكدش يظهر كده: «الضمان مش معروف». ودي كمان بتبقى استخدام طبيعي للـ AI.</div>
+  </div>
+
+  <div class="decision">
+    <div class="k">قرار 4: تصحيح غلطة منطقية</div>
+    <h3>الاعتماد على الـ vendor بيضعّف موقفنا في التفاوض، مش بيقوّيه</h3>
+    <p class="before">قبل: «3 عقود عملاء معتمدة على الـ vendor ده» كانت متقدمة على إنها leverage لينا</p>
+    <div class="after"><b>بعد</b>: نفس المعلومة تتقدم كـ <b>تحذير</b>: «ما تقدرش تلغيه بأمان، فاوض». وده اللي بيقفل زرار Cancel في قرار 1.</div>
+  </div>
+
+  <h2>الـ Time scrubber: شكل التفاعل الجديد</h2>
+  <p>الـ blind control قال إن وصفنا لسه ممكن يتفهم chart. ده الوصف اللي اقترحه:</p>
+  <ol class="steps">
+    <li>بتسحب <b>خط «النهارده»</b> نفسه على مسارات الـ vendors.</li>
+    <li>كل ما يعدّي على <b>بوابة</b> (آخر ميعاد إلغاء)، البوابة تتقفل، والفلوس بتاعتها <b>تقع</b> في درج اسمه «Locked-in»، ومكتوب عليها إمتى الفرصة الجاية تخرج.</li>
+    <li>البوابات اللي مواعيدها مش أكيدة <b>تتقفل جزئيًا</b>، وتبقى أوضح كل ما الـ legal يراجع.</li>
+    <li>لو لغيت أو فاوضت قبل ما الخط يوصل، البوابة تفضل <b>مفتوحة</b>، وعدّاد <b>«اللي وفّرناه بقراراتنا»</b> يزيد. ده بيحل خوف خالد إن الـ timeline يبقى سجل لأخطاؤه.</li>
+    <li>الخط <b>بيقف</b> لوحده عند المواعيد الحقيقية، وعند آخر الربع، وعند ميعاد الـ board.</li>
+    <li>ميعاد الإلغاء يظهر <b>بالمعادلة</b> اللي اتحسب بيها، مثلًا: «نهاية العقد − 90 يوم إخطار».</li>
+  </ol>
+
+  <h2>الـ Hero story: مسار واحد بيعدّي على كل الـ personas</h2>
+  <p>اللجنة والـ devil's advocate والـ AI engineer قالوا نفس الكلام: <b>مسار demo واحد متقن</b> أحسن من 4 flows منفصلين. المسار على سلسلة واحدة (Bank X ← hosting vendor):</p>
+  <ol class="steps">
+    <li><b>Procurement:</b> كارت تجديد الـ hosting vendor. Cancel مقفول، لأن عقد البنك معتمد عليه.</li>
+    <li><b>CFO:</b> يسحب خط النهارده، ويشوف بوابة الـ vendor بتتقفل والفلوس بتقع في الدرج.</li>
+    <li><b>Legal:</b> «لو الـ vendor وقع؟». يظهر وعد مكشوف للبنك بالريال، وبند غامض ليه قراءتين.</li>
+    <li><b>Legal:</b> يختار قراءة، و<b>رقم الـ CFO يتغير قدامك</b>.</li>
+    <li><b>CFO:</b> يعيّن owner، فيوصل ماجد كارت على Teams.</li>
+    <li>كل رقم في المسار بيفتح البند الأصلي، بالعربي والإنجليزي.</li>
+  </ol>
+
+  <h2>نحتفظ بإيه ونقطع إيه</h2>
+  <div class="cut">
+    <div class="keep"><h3>ناخد من الـ blind control</h3><ul>
+      <li>ميعاد الإلغاء يظهر بالمعادلة</li><li>المواعيد غير الأكيدة تظهر كـ bands</li><li>الـ amendment بيلغي البند الأصلي (document precedence)</li><li>المراجعة مرتبة حسب الفلوس × عدم اليقين</li><li>البنود بتتقارن بـ playbook الشركة</li><li>«% human-verified» جنب كل مجموع بالريال</li><li>حوالي 40% من الوقت للداتا والـ answer key</li></ul></div>
+    <div class="drop"><h3>نقطع</h3><ul>
+      <li>الرفع الـ live للـ PDF، ويتعرض كـ replay</li><li>الـ BYOK كأساس، والـ replay cache يبقى الأساس والمفتاح اختياري</li><li>الـ what-if الحر، ونخليه 3 أحداث جاهزة بس</li><li>تفاصيل الـ proof of delivery</li><li>الكروت اللي بتختفي</li><li>العقود من 20-25 لـ <b>15-18</b></li></ul></div>
+  </div>
+
+  <h2>الصراحة: حاجات لازم نقولها في الدوك</h2>
+  <table>
+    <tbody>
+      <tr><td>جدول الدقة</td><td>متضخم لو العقود اتكتبت من نفس الـ answer key. الحل: الاستخراج يعمله موديل منفصل ما شافش الـ answer key، ونقول ده صراحة</td></tr>
+      <tr><td>مجاميع الـ CFO</td><td>مكتوب جنبها «not reconciled to ERP»</td></tr>
+      <tr><td>PDPL</td><td>«برّه المملكة / مش معروف ← مراجعة»، ومش «مخالف»</td></tr>
+      <tr><td>السؤال الحر</td><td>يبقى command bar فيه chips بتورّي الـ AI فهم إيه، والنتيجة فيها عدد: «اتبحث في 18، طابق 4، وفيه 1 scan اتستبعد». وما يردش أبدًا بإجابة chat</td></tr>
+      <tr><td>العربي</td><td>محتاج حد عربي يراجعه قبل التسليم</td></tr>
+      <tr><td>اسم الشركة</td><td>اسم واحد في كل حاجة: الدوك والداتا والبروتوتايب</td></tr>
+    </tbody>
+  </table>
+
+  <h2>الكلمات اللي ممكن تتفهم غلط</h2>
+  <p>العضو الجديد نبّه إن كلمات زي «Simulate» و«graph» و«depth ladder» و«blind control» و«replay cache» ممكن تلخبط المقيّم. وجملة «not a library you search» ممكن تتفهم إننا سبنا شرط «queryable». الـ blind control اقترح جملة افتتاحية أوضح للدوك:</p>
+  <div class="quote">
+    <q>Every contract you signed hides a deadline written nowhere in it. We compute it, show what letting it pass costs in SAR, and let you act before it does.</q>
+    <small>«كل عقد وقّعته فيه ميعاد مش مكتوب في أي حتة. إحنا بنحسبه، ونوريك هتخسر كام بالريال لو عدّى، ونخليك تتصرف قبل ما يعدّي.»</small>
+  </div>
+
+  <h2>القرارات المطلوبة منك</h2>
+  <div class="ask"><ol>
+    <li>زرار Cancel بالشكل الذكي (يقرا بند الإخطار ويتقفل لو فيه اعتماد على الـ vendor)؟</li>
+    <li>ماجد يستلم كارت على Teams أو الإيميل بدل persona في الـ switcher؟</li>
+    <li>الـ AI يقترح روابط العقود، والـ legal يأكدها؟</li>
+    <li>قائمة القطع، والعقود تبقى 15-18؟</li>
+    <li>الـ hero story يبقى مسار واحد بيعدّي على كل الـ personas؟</li>
+  </ol></div>
+
+  <h2>التقارير</h2>
+  <ul class="files">
+    <li><a href="02-proposal-v1.md">02-proposal-v1.md</a>: النسخة اللي اتراجعت</li>
+    <li><a href="21-hiring-panel-r2.md">21-hiring-panel-r2.md</a>: لجنة التقييم</li>
+    <li><a href="22-novelty-r2.md">22-novelty-r2.md</a>: فحص الـ novelty</li>
+    <li><a href="23-real-users-r2.md">23-real-users-r2.md</a>: المستخدمين، ومعاهم ماجد</li>
+    <li><a href="24-ai-feasibility-r2.md">24-ai-feasibility-r2.md</a>: الـ AI engineer وخطة الساعات</li>
+    <li><a href="25-devils-advocate-r2.md">25-devils-advocate-r2.md</a>: الـ Devil's advocate</li>
+    <li><a href="20b-blind-control-r2.md">20b-blind-control-r2.md</a>: الـ Blind control</li>
+    <li><a href="26-fresh-eyes.md">26-fresh-eyes.md</a>: العضو الجديد</li>
+    <li><a href="council-report.html">council-report.html</a>: الجولة الأولى</li>
+  </ul>
+  <footer>الجولة التانية، 10 ديسمبر 2026. ملف محلي على جهازك.</footer>
+</main>
+</body>
+</html>

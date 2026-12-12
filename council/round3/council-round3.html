@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجولة التالتة من الـ Council: مراجعة القصة الواحدة (story.html)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --card:#FFFFFF; --ink:#1C1C1C; --muted:#5E5B55; --line:#E6E1D8;
+    --accent:#0F5257; --accent-soft:#E3EFEE; --warn:#B4441E; --warn-soft:#FBEDE6;
+    --ok:#2F6B3A; --ok-soft:#E8F2E9; --amber:#9A6A00; --amber-soft:#FBF3DF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.8}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h1{font-size:38px;line-height:1.25;margin:8px 0 12px;font-weight:700}
+  h2{font-size:24px;margin:56px 0 16px;font-weight:700;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:20px;color:var(--muted);max-width:760px}
+  .en{direction:ltr;unicode-bidi:isolate}
+  .verdict{display:flex;gap:16px;margin:32px 0 8px;flex-wrap:wrap}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;min-width:175px;flex:1}
+  .badge b{display:block;font-family:"IBM Plex Mono",monospace;font-size:25px;direction:ltr;text-align:right}
+  .badge span{font-size:14px;color:var(--muted)}
+  .b-ok b{color:var(--ok)} .b-warn b{color:var(--warn)} .b-amber b{color:var(--amber)}
+  .callout{border-radius:10px;padding:20px 24px;margin:16px 0}
+  .callout.ok{background:var(--ok-soft);border-right:4px solid var(--ok)}
+  .callout.warn{background:var(--warn-soft);border-right:4px solid var(--warn)}
+  .callout.amber{background:var(--amber-soft);border-right:4px solid var(--amber)}
+  .callout.ok h3{color:var(--ok)} .callout.warn h3{color:var(--warn)} .callout.amber h3{color:var(--amber)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#F2EFE9;font-weight:700;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .t-up{background:var(--ok-soft);color:var(--ok)} .t-mid{background:var(--amber-soft);color:var(--amber)} .t-down{background:var(--warn-soft);color:var(--warn)}
+  .decision{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px}
+  .decision .k{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+  .decision .after{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-top:10px}
+  .decision ul{margin:6px 0 0;padding-right:20px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:14px 54px 14px 0;border-bottom:1px solid var(--line)}
+  .steps li::before{content:counter(s);position:absolute;right:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace}
+  .steps li:last-child{border-bottom:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card ul{margin:6px 0 0;padding-right:18px}
+  .quote{background:var(--accent);color:#fff;border-radius:18px;padding:26px 30px;margin:20px 0}
+  .quote q{display:block;font-size:21px;line-height:1.55;font-weight:700;quotes:none;direction:ltr;text-align:left}
+  .quote small{display:block;margin-top:10px;opacity:.88;font-size:15px}
+  .files{font-size:14.5px;padding-right:20px} .files a{color:var(--accent)}
+  footer{margin-top:56px;font-size:13px;color:var(--muted)}
+  @media (max-width:720px){h1{font-size:28px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="eyebrow">Signit · AI PM Assignment · Council round 3 · 10 Dec 2026</div>
+  <h1>الجولة التالتة: الفكرة نضجت، بس القصة لسه «فيلم» مش منتج</h1>
+  <p class="lede">7 أعضاء راجعوا <span class="en">story.html</span> اللي دمج v1 مع v2. الكل اتفق إن المضمون بقى أقوى بكتير، بس الدمج احتفظ بكل حاجة من الاتنين، فطلعت 6 فصول على 32 شهر مع شوية أخطاء قانونية وحسابية لازم تتصلّح قبل البناء.</p>
+
+  <h2>النتيجة في سطور</h2>
+  <div class="verdict">
+    <div class="badge b-amber"><b>7 / 7 MODIFY</b><span>الحكم بالإجماع قبل البناء</span></div>
+    <div class="badge b-ok"><b>73 → 75–79</b><span>الدرجة الأساسية (النطاق 68–81)</span></div>
+    <div class="badge b-ok"><b>75 / 100</b><span>العضو الجديد (بدون ما يشوف v1)</span></div>
+    <div class="badge b-amber"><b>75h → ~53h</b><span>الساعات قلّت 22 ساعة</span></div>
+  </div>
+
+  <div class="callout ok">
+    <h3>اختبار الـ bias نجح (مع تنبيه بسيط)</h3>
+    <p style="margin:0">العضو الجديد (<span class="en">Fresh Eyes</span>) قرأ <span class="en">story.html</span> والـ brief بس، وادّاه <b>75/100</b> مقابل <b>79/100</b> للجنة التقييم. فرق 4 نقط بس. والأهم إنه لوحده أشاد بنفس الـ 3 لحظات المبهرة، ولوحده مسك نفس العيوب الهيكلية.</p>
+  </div>
+  <div class="callout warn">
+    <h3>أكبر مشكلة دلوقتي: التناقض الزمني وزيادة الـ scope</h3>
+    <p style="margin:0">الفصول بتحط <b>يوم 0</b> (توقيع)، و<b>شهر 4</b> (انقطاع)، و<b>شهر 32</b> (تجديد) على نفس العقد! في app تفاعلي حقيقي، المقيّم اللي بيلف لوحده هيتلخبط. كمان الدمج ساب ~15 ميزة بدل ما يضحّي، ودفن الـ Time Scrubber لآخر الديمو.</p>
+  </div>
+
+  <h2>الدرجات (Round 2 vs Round 3)</h2>
+  <table>
+    <thead><tr><th>العضو</th><th>Round 2 (v1)</th><th>Round 3 (<span class="en">story.html</span>)</th><th>الفرق</th><th>الملخص</th></tr></thead>
+    <tbody>
+      <tr><td><b>30 — Hiring Panel</b></td><td class="num">~73/100</td><td class="num"><b>79/100</b></td><td><span class="tag t-up">+6</span></td><td>قريب من Top-3. قفزة في Day-0 وروابط الـ AI، بس محتاج 3 شاشات مفتوحة بدل 6 فصول</td></tr>
+      <tr><td><b>31 — Fresh Eyes</b></td><td class="num">73/100</td><td class="num"><b>75/100</b></td><td><span class="tag t-up">+2</span></td><td>انبهر بـ 3 تفاعلات ذكية، بس ملقاش <span class="en">UI architecture</span> موحدة</td></tr>
+      <tr><td><b>32 — Novelty &amp; Copy</b></td><td class="num">—</td><td class="num"><b>81/100</b></td><td><span class="tag t-mid">عدسة الـ novelty</span></td><td>3 تفاعلات جديدة تمامًا في السوق؛ خسر نقط بسبب تشابه أسامي شركات حقيقية</td></tr>
+      <tr><td><b>35 — Devil's Advocate</b></td><td class="num">~73/100</td><td class="num"><b>68/100</b></td><td><span class="tag t-down">-5</span></td><td>خصم جامد على التناقض الزمني، وحشو 15 ميزة، وحسبة غرامات الـ SLA الغلط</td></tr>
+      <tr><td><b>33 — Real Users</b></td><td class="num">—</td><td class="num">تقييم نوعي</td><td><span class="tag t-mid">MODIFY</span></td><td>مسك 5 فخاخ ثقة: قفل Cancel يجبر التجديد، ورقم الـ CFO المتنازع عليه</td></tr>
+      <tr><td><b>34 — AI Feasibility</b></td><td class="num">—</td><td class="num">~53 ساعة</td><td><span class="tag t-up">-22h</span></td><td>قابل للبناء بـ Vite+React+Zustand بشرط حل التناقض الزمني في الساعة الأولى</td></tr>
+      <tr><td><b>36 — Saudi Legal</b></td><td class="num">—</td><td class="num">مراجعة قانونية</td><td><span class="tag t-mid">MODIFY</span></td><td>سيناريو سعودي أصيل، بس فيه 5 أخطاء/مبالغات قانونية (خاصة SAMA وقانون السجل 2025)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>اللي اتفقوا عليه (إجماع شبه كامل)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>الحاجات اللي نجحت ولازم نحافظ عليها</h3>
+      <ul>
+        <li><b>3 لحظات مبهرة فعلًا:</b> الـ Time Scrubber + فرق 60/90 يوم بالعربي، وتبديل القراءتين اللي بيحرّك رقم الـ CFO، وفحص فجوة الضمانات عند التوقيع.</li>
+        <li><b>D2 (كارت ماجد على Teams):</b> موافقة 7/7. يفضل برا الـ switcher، بس يكون تفاعلي يغيّر حالة التطبيق.</li>
+        <li><b>D3 (الـ AI يقترح الروابط):</b> حلّ أكبر ثغرة من الجولة التانية («مين هيربط 2000 عقد؟»).</li>
+        <li><b>قائمة القطع (D4):</b> قطع رفع الـ PDF الحي والـ BYOK والـ what-if الحر، والتركيز على 15–18 عقد عميق.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>العيوب اللي الكل شافها</h3>
+      <ul>
+        <li><b>اقلب الفيلم لمنتج مفتوح (D5):</b> 7/7 طلبوا شاشة عمل موحّدة (3 views مفتوحة) مع جولة اختيارية، مش 6 فصول بالترتيب.</li>
+        <li><b>سؤال الفصل 6 مكرّر من الـ brief:</b> «liability cap &lt; 4M» شبه مثال الـ brief ($1M). يتغيّر لـ PDPL/SAMA أو فرق العربي/الإنجليزي.</li>
+        <li><b>حاجات وقعت من v1 لازم ترجع:</b> نطاق عدم اليقين جوه الـ Time Scrubber، والـ filter chips القابلة للتعديل، وبند بتاريخ هجري، وتعديل (amendment) يلغي بند أصلي.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>اللي اختلفوا فيه (ومين الصح؟)</h2>
+  <table>
+    <thead><tr><th>نقطة الخلاف</th><th>الآراء</th><th>الحكم النهائي ولماذا</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>زرار Cancel: يتقفل ولا يحذّر بس؟ ونسيب إرسال Signit؟</b></td>
+        <td>اللجنة والـ AI Engineer وافقوا على القفل وإرسال Signit (simulated). الـ Real Users حذّر إن القفل يجبر خالد على التجديد التلقائي. Fresh Eyes وDevil's Advocate طلبوا قطع إرسال Signit.</td>
+        <td><b>الـ Real Users + Fresh Eyes صح.</b> شيل القفل القاطع وحط تحذير قوي + زرار «تجهيز إخطار عدم تجديد وقائي للتفاوض». واقطع زرار إرسال Signit عشان ما نلمسش منطقة الـ e-signature الممنوعة.</td>
+      </tr>
+      <tr>
+        <td><b>تحديث رقم الـ CFO لحظيًا (القراءة B)</b></td>
+        <td>اللجنة وFresh Eyes وNovelty شافوها أذكى لحظة. Real Users قال تحويلها لـ 95K كأنها فلوس محصّلة بيبوّظ ثقة الـ CFO والـ audit.</td>
+        <td><b>نجمع الاتنين:</b> الرقم يتحرّك قدامك لحظيًا (نحافظ على الإبهار)، بس يتكتب بوضوح: <b>«مطالبة محتملة / متنازع عليها (موقف القانونية: القراءة B)»</b> مش كاش محصّل.</td>
+      </tr>
+      <tr>
+        <td><b>الفصل 3 (شهادة السعودة ومستندات الموردين)</b></td>
+        <td>اللجنة وDevil's Advocate طلبوا قطعه (برا نص العقد = VMS). الباقي شافوا إنه لمسة سعودية حلوة لو خفيفة.</td>
+        <td><b>اقطعه كفصل وشاشة مستقلة، وسيبه صف واحد</b> جوه التزامات عقد البنك (بإشارة إنه جاي من ملف تأهيل المورد). كده كسبنا المحلية من غير تضخم.</td>
+      </tr>
+      <tr>
+        <td><b>حل التناقض الزمني (يوم 0 vs شهر 32)</b></td>
+        <td>الـ AI Engineer اقترح وضع «Replay Day-0». Devil's Advocate وFresh Eyes طلبوا تاريخ «النهارده» واحد حقيقي وتقسيم الأفخاخ على عقدين.</td>
+        <td><b>تاريخ «النهارده» واحد هو الصح.</b> مورد الاستضافة في شهر 32 (فاضل 41 يوم + عطل حديث الشهر اللي فات)، وعقد البنك الجديد متوقّع النهارده فبيكشف الفجوة الموروثة فورًا.</td>
+      </tr>
+      <tr>
+        <td><b>مين يأكد روابط الـ AI؟</b></td>
+        <td>6 أعضاء: القانونية. Real Users: 3 محامين مش هيلحقوا 180 مورد.</td>
+        <td><b>الاتنين:</b> في البروتوتايب القانونية بتأكد رابط البنك (لأنه خاضع لـ SAMA)، وفي الدوك نوضّح إن الروابط الروتينية يأكدها Procurement/IT والـ regulated بس للقانونية.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>تصحيحات لازمة (أسامي، قانون، وأرقام)</h2>
+  <table>
+    <thead><tr><th>البند</th><th>المشكلة في <span class="en">story.html</span></th><th>التصحيح المطلوب</th></tr></thead>
+    <tbody>
+      <tr><td><b>اسم مورد الاستضافة</b></td><td><span class="en">CloudPeak</span> متطابق مع 3 شركات سحابية حقيقية شغالة</td><td>غيّره لـ <b><span class="en">WadiGrid Hosting</span></b> (أو <span class="en">NakhilCloud</span>)</td></tr>
+      <tr><td><b>اسم شركتنا</b></td><td>«أصداء» متطابق بقوة مع <span class="en">ASDA'A BCW</span> وشركات سعودية كتير</td><td>غيّره لـ <b>سواري للخدمات المدارة (<span class="en">Sawari Managed Services</span>)</b></td></tr>
+      <tr><td><b>اسم البنك</b></td><td>«مصرف الرمال» آمن سعوديًا (ملحوظة لغوية بسيطة بالمصري)</td><td>تمام للرياض، أو بديله <b>مصرف الثمامة</b></td></tr>
+      <tr><td><b>إخطار اختراق البنك</b></td><td>مكتوب 72 ساعة — وده حد PDPL مش SAMA!</td><td>خلّي عقد البنك <b>4–12 ساعة</b> (متوافق مع SAMA CSF)، وسيب 72 ساعة لـ PDPL بس</td></tr>
+      <tr><td><b>أحكام قانونية في الواجهة</b></td><td>«مخالف لـ SAMA» و«الإيميل مش هيتحسب» أحكام قاطعة</td><td>خلّيها تنبيهات تعاقدية: «تعارض مع البند X — للمراجعة القانونية» و«الإيميل معرّض للطعن (نظام الإثبات)»؛ واربط «العربي يحكم» ببند الأفضلية في العقد</td></tr>
+      <tr><td><b>السجل التجاري 2025</b></td><td>ذكر «انتهاء السجل التجاري» — النظام الجديد (أبريل 2025) ألغى تاريخ الانتهاء</td><td>اكتب <b>«التأكيد السنوي الإلكتروني للسجل التجاري»</b> (فترة سماح 90 يوم). تفصيلة تثبت فهم 2026!</td></tr>
+      <tr><td><b>غرامة نظام المنافسات GTPL</b></td><td>«تصل لـ 15%» ناقصة السياق والفرق بين التوريد والخدمات</td><td>وضّح: مرسوم <span class="en">M/76</span> (ينفّذ يناير 2027، مادة 70): <b>6% للتوريد و15% للخدمات</b> (كانت 20% في 2019)، وتنطبق على العقود الحكومية مش البنك الخاص</td></tr>
+      <tr><td><b>حسبة غرامات العطل (SLA)</b></td><td>95 ألف credit على فاتورة شهرية 100 ألف (95%!) لعطل 9 ساعات رقم غير منطقي</td><td>احسبها على الفاتورة الشهرية بنسب واقعية (مثلًا 20–25%: <b>100 ألف للبنك و25 ألف من المورد</b>) واظهر المعادلة بوضوح</td></tr>
+      <tr><td><b>توفير التجديد</b></td><td>«تجنبنا قفل 3.85 مليون» متناقض مع إننا مش هنلغي المورد</td><td>اكتب التوفير بصدق: <b>تجنّب زيادة 252 ألف ريال (+7%) ومنع القفل لـ 3 سنين</b>، مع مكسب تفاوضي واحد واقعي</td></tr>
+    </tbody>
+  </table>
+
+  <h2>الـ 5 قرارات (توصية الـ Council النهائية)</h2>
+
+  <div class="decision">
+    <div class="k"><span>قرار D1 — زرار Smart Cancel</span><span class="tag t-mid">MODIFY</span></div>
+    <h3>حوّله لبوابة «جاهزية الإخطار والخروج» (<span class="en">Notice &amp; Exit Readiness</span>)</h3>
+    <div class="after">
+      <ul>
+        <li>يقرا بند الإخطار (المعادلة، العربي الحاكم، طريقة الإرسال) ويفحص عقود العملاء المعتمدة على المورد.</li>
+        <li><b>بدل القفل القاطع:</b> تحذير واضح («3 عقود عملاء معتمدة عليه — فاوض») + زرار override «تجهيز إخطار عدم تجديد وقائي (أثناء التفاوض)».</li>
+        <li>تخفيف النص: «البند X يشترط بريد مسجل؛ الإيميل معرّض للطعن — راجع القانونية».</li>
+        <li><b>اقطع زرار إرسال Signit</b> (حتى لو simulated) — نقف بنظافة عند تجهيز مسودة الإخطار للمراجعة القانونية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k"><span>قرار D2 — كارت ماجد على Teams بدل persona رابع</span><span class="tag t-up">APPROVE</span></div>
+    <h3>موافقة بالإجماع (7/7)</h3>
+    <div class="after">
+      <ul>
+        <li>الـ switcher يفضل 3 personas بس (Legal, Procurement, CFO).</li>
+        <li>كارت Teams تفاعلي يغيّر حالة الالتزام في التطبيق، يفرّق بين مهام التأسيس يوم 1 ومطالبات العطل، عليه ختم «مراجَع من القانونية»، ولينك مباشر للبند، وأزرار «مش مسؤوليتي» و«تصعيد للقانونية».</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k"><span>قرار D3 — الـ AI يقترح روابط العقود، والقانونية تأكد</span><span class="tag t-mid">MODIFY</span></div>
+    <h3>موافقة على التجربة + توضيح تقني وحوكمة</h3>
+    <div class="after">
+      <ul>
+        <li>لازم يكون فيه رابط واحد على الأقل في حالة <span class="en">Pending</span> يقدر المقيّم يضغط Confirm/Reject عليه.</li>
+        <li>نوثّق بصدق إنه <b>مطابقة حتمية (<span class="en">deterministic</span>)</b> على التزامات مستخرجة بالـ AI + metadata الخدمة، مش استنتاج حر من النص.</li>
+        <li>في الدوك: حوكمة متدرجة (Procurement/IT للروابط العادية، والقانونية للروابط المنظّمة زي البنك).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k"><span>قرار D4 — قائمة القطع + 15–18 عقد</span><span class="tag t-mid">MODIFY</span></div>
+    <h3>موافقة على القطع + اقطع الفصل 3 وزوّد تفاعل</h3>
+    <div class="after">
+      <ul>
+        <li>موافقة تامة على قطع: رفع PDF حي، BYOK كأساس، وwhat-if حر. استقر على <b>16 عقد ثنائي اللغة</b> (منهم 1 scan، 1 amendment، 1 تاريخ هجري) + جدول تقييم حقيقي.</li>
+        <li><b>إضافة للقطع:</b> اقطع الفصل 3 كشاشة مستقلة (خلّيه صف التزام واحد جوه عقد البنك).</li>
+        <li><b>إضافة للتفاعل:</b> خيارات لمدة العطل (4h / 9h / 24h) + <b><span class="en">editable filter chips</span></b> في الفصل 6 شغالة بـ replay cache وMiniSearch حي على كل الـ 16 عقد.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="decision">
+    <div class="k"><span>قرار D5 — قصة واحدة + ≥3 مسارات مستقلة</span><span class="tag t-mid">MODIFY</span></div>
+    <h3>ابني التطبيق كمساحة عمل مفتوحة (3 Views) بتاريخ «النهارده» واحد</h3>
+    <div class="after">
+      <ul>
+        <li><b>1. Portfolio &amp; Time (CFO / Procurement):</b> الـ Time Scrubber ومعاه نطاق عدم اليقين + مؤشر التغطية + درج جاهزية التجديد (WadiGrid في شهر 32، فاضل 41 يوم).</li>
+        <li><b>2. Handover &amp; Stress Test (Legal / Ops):</b> تسليم يوم 0 لعقد/ملحق البنك المتوقّع النهارده (بيكشف الفجوة الموروثة مع WadiGrid + تأكيد الرابط) + نزاع العطل الحديث + القراءتين + كارت ماجد.</li>
+        <li><b>3. Clause Line-Up / «ورّيني» (Legal / CFO):</b> شريط أوامر بـ chips قابلة للتعديل (بفحص PDPL/SAMA أو فرق العربي/الإنجليزي) + البنود جنب بعض + قيمة الـ scan المستبعد بالريال + تصدير الـ Board.</li>
+        <li>مع شريط اختياري قابل للطي «اتمشّى في القصة» للمقيّم اللي عايز توجيه.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>أهم 3 تعديلات على القصة قبل ما نبدأ البناء</h2>
+  <ol class="steps">
+    <li><b>اقلب الـ 6 فصول لـ 3 شاشات مفتوحة بتاريخ «النهارده» واحد، ورجّع جملة الـ thesis حادة:</b> مورد الاستضافة (<span class="en">WadiGrid</span>) في شهر 32 وعنده عطل حديث، وعقد البنك الجديد متوقّع النهارده فبيشغّل التسليم فورًا. كده التناقض الزمني اختفى، وفجوة البحرين بقت منطقية، والفصل 3 بقى صف واحد.</li>
+    <li><b>صلّح الأسامي والقانون والأرقام قبل كتابة الداتا:</b> <span class="en">WadiGrid</span> و«سواري»، إخطار البنك 4–12 ساعة، التأكيد السنوي للسجل التجاري، نسب GTPL (6%/15%)، شيل الأحكام القانونية القاطعة، احسب غرامات العطل كنسبة شهرية منطقية، واظهر القراءة B كمطالبة محتملة مش كاش، ووفّر التجديد بـ 252 ألف ريال بصدق.</li>
+    <li><b>رجّع ميكانيكيات الثقة اللي وقعت من الجولة التانية:</b> نطاق عدم اليقين جوه الـ Time Scrubber، تحذير Cancel + خيار الإخطار الوقائي (وقطع إرسال Signit)، الـ editable filter chips على استعلام PDPL/SAMA، مع بند هجري، وamendment بيلغي بند قديم، وقاعدة فرز الثقة (4 من 12)، وقيمة الـ scan المستبعد بالريال.</li>
+  </ol>
+
+  <div class="quote">
+    <q>From signature to renewal, contracts become a live commitment graph you can verify, stress-test, and act on—before silence costs you.</q>
+    <small>الجملة المقترحة كعمود فقري واحد بدل الجملة التلاتية في <span class="en">story.html</span>.</small>
+  </div>
+
+  <h2>التقارير الكاملة</h2>
+  <ul class="files">
+    <li><a href="39-synthesis-r3.md">39-synthesis-r3.md</a> — التقرير التجميعي الكامل (إنجليزي)</li>
+    <li><a href="30-hiring-panel-r3.md">30-hiring-panel-r3.md</a> — لجنة التقييم (79/100)</li>
+    <li><a href="31-fresh-eyes-r3.md">31-fresh-eyes-r3.md</a> — العضو الجديد (75/100)</li>
+    <li><a href="32-novelty-r3.md">32-novelty-r3.md</a> — فحص الـ Novelty وتعارض الأسامي (81/100)</li>
+    <li><a href="33-real-users-r3.md">33-real-users-r3.md</a> — لجنة المستخدمين الحقيقيين</li>
+    <li><a href="34-ai-build-r3.md">34-ai-build-r3.md</a> — جدوى الـ AI وخطة الساعات (~53h)</li>
+    <li><a href="35-devils-advocate-r3.md">35-devils-advocate-r3.md</a> — الـ Devil's Advocate (68/100)</li>
+    <li><a href="36-saudi-legal-r3.md">36-saudi-legal-r3.md</a> — مراجعة القانون والامتثال السعودي</li>
+    <li><a href="../../story.html">story.html</a> — القصة اللي اتراجعت</li>
+    <li><a href="../council-round2.html">council-round2.html</a> — تقرير الجولة التانية للمقارنة</li>
+  </ul>
+
+  <footer>الجولة التالتة من الـ Council، 10 ديسمبر 2026. ملف محلي على جهازك.</footer>
+</main>
+</body>
+</html>

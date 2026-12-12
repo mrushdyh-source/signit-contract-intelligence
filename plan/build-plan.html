@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة البناء الرئيسية — Signit Post-Signature Contract Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ground: #F7F8FA;
+      --surface: #EEF1F5;
+      --sheet: #FFFFFF;
+      --ink: #0B1220;
+      --ink-muted: #475467;
+      --ink-subtle: #667085;
+      --hairline: rgba(11, 18, 32, 0.10);
+      --hairline-strong: rgba(11, 18, 32, 0.22);
+      --row-hover: rgba(11, 18, 32, 0.03);
+      --accent: #1B3A5C;
+      --accent-tint: #EBF1F6;
+      --risk: #B42318;
+      --risk-tint: #FEF3F2;
+      --verified: #0D6E52;
+      --verified-tint: #ECFDF5;
+      --caution: #B54708;
+      --caution-tint: #FFFAEB;
+      --excluded-tint: #E9EDF2;
+      --radius-xs: 3px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ground);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    ::selection {
+      background: var(--accent-tint);
+      color: var(--ink);
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(14, 90, 88, 0.3);
+      transition: border-color 150ms ease;
+    }
+    a:hover { border-bottom-color: var(--accent); }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--ground);
+      border-bottom: 1px solid var(--hairline);
+      padding-block: 12px;
+      padding-inline: 28px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--hairline-strong);
+    }
+    .brand-sub { color: var(--ink-muted); font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      padding-block: 4px;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: 28px;
+      padding-block: 32px 64px;
+    }
+
+    /* Header & Asymmetric Ledger Strip */
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-spine {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 78ch;
+      border-inline-start: 3px solid var(--accent);
+      padding-inline-start: 14px;
+      margin-top: 12px;
+    }
+
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: 44% 26% 30%;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--ground);
+    }
+    .ledger-cell {
+      padding: 20px 20px;
+      border-inline-end: 1px solid var(--hairline);
+    }
+    .ledger-cell:last-child { border-inline-end: none; }
+    .ledger-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .ledger-value {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .ledger-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Sections */
+    section {
+      padding-block: 34px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-inline-end: 8px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: inline;
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-block: 18px 10px;
+      color: var(--ink);
+    }
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Asymmetric Splits */
+    .split-62 {
+      display: grid;
+      grid-template-columns: 62% 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .split-58 {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .split-50 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Editorial Panels & Callouts */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .callout {
+      padding: 12px 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      margin-block: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .callout-caution {
+      background: var(--caution-tint);
+      border-inline-start: 3px solid var(--caution);
+      color: var(--ink);
+    }
+    .callout-risk {
+      background: var(--risk-tint);
+      border-inline-start: 3px solid var(--risk);
+    }
+    .callout-verified {
+      background: var(--verified-tint);
+      border-inline-start: 3px solid var(--verified);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--sheet);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-align: start;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--row-hover); }
+
+    /* Sharp Hairline Status Tags (Zero Puffy Pills) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--hairline-strong);
+      background: var(--sheet);
+      white-space: nowrap;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-accent { background: var(--accent); }
+    .dot-risk { background: var(--risk); }
+    .dot-verified { background: var(--verified); }
+    .dot-caution { background: var(--caution); }
+    .dot-ring {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--caution);
+      display: inline-block;
+    }
+
+    /* Editorial List Rows */
+    .ed-list {
+      border-top: 1px solid var(--hairline);
+    }
+    .ed-row {
+      padding-block: 12px;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .ed-idx {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .swatch {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--sheet);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .swatch-box {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--hairline-strong);
+      flex-shrink: 0;
+    }
+    .swatch-info { font-size: 12px; line-height: 1.4; }
+    .swatch-name { font-weight: 600; color: var(--ink); }
+    .swatch-hex { color: var(--ink-muted); font-size: 11.5px; }
+
+    /* Segmented Filter Token Demo */
+    .chip-demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block: 12px;
+    }
+    .filter-token {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      background: var(--sheet);
+      font-size: 12.5px;
+      overflow: hidden;
+    }
+    .ft-field {
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 4px 9px;
+      border-inline-end: 1px solid var(--hairline);
+      font-weight: 500;
+    }
+    .ft-op {
+      padding: 4px 8px;
+      border-inline-end: 1px solid var(--hairline);
+      color: var(--accent);
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .ft-val {
+      padding: 4px 9px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* File Links Grid */
+    .doc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+    .doc-link-card {
+      display: block;
+      background: var(--sheet);
+      border: 1px solid var(--hairline);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--ink);
+      transition: background 150ms ease;
+    }
+    .doc-link-card:hover {
+      background: var(--row-hover);
+      border-bottom-color: var(--hairline);
+    }
+    .doc-link-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .doc-link-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 16px 28px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 960px) {
+      .ledger-strip { grid-template-columns: 1fr; }
+      .ledger-cell { border-inline-end: none; border-bottom: 1px solid var(--hairline); }
+      .split-62, .split-58, .split-50 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>سواري للخدمات المدارة</span>
+        <span class="brand-sep"></span>
+        <span class="brand-sub">Signit Post-Signature Contract Intelligence · خطة البناء الرئيسية</span>
+      </div>
+      <nav class="nav-links" aria-label="أقسام الخطة">
+        <a href="#reconcile">حل التعارضات</a>
+        <a href="#cs329z">منهج CS329Z</a>
+        <a href="#apis">توزيع الـ APIs</a>
+        <a href="#design">نظام التصميم</a>
+        <a href="#corpus">الـ 16 عقد والحسابات</a>
+        <a href="#phases">المراحل والاختبار</a>
+        <a href="#docs">الملفات المرجعية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-meta">
+        <span>حالة المشروع: <strong>خطة تنفيذية معتمدة — قبل كتابة أي سطر كود</strong></span>
+        <span>·</span>
+        <span>تاريخ اليوم الموحّد (Single Today Anchor): <span class="mono">2026-12-10</span> (<span class="mono">1448-07-01 AH</span> — 1 رجب 1448هـ)</span>
+        <span>·</span>
+        <span>المسار المستهدف: <span class="mono">signit-assignment/app</span></span>
+      </div>
+      <h1>الملخص التنفيذي لخطة البناء — نظام ذكاء العقود بعد التوقيع</h1>
+      <p class="hero-spine">
+        الخط الدرامي والمنتجي الموحّد: <strong>«من لحظة التوقيع لحد التجديد، العقود الموقّعة بتتحول لشبكة التزامات حيّة تقدر تتحقق منها، تعملها Stress Test، وتتصرف قبل ما السكوت يكلّفك»</strong>. الخطة دي بتدمج الـ 5 مخططات التفصيلية لمجلس البناء في عقد هندسي واحد خالي من أي تعارض.
+      </p>
+    </div>
+
+    <!-- Asymmetric Editorial Ledger Strip (44% / 26% / 30% — Zero 4-Equal-Cards) -->
+    <div class="ledger-strip">
+      <div class="ledger-cell">
+        <div class="ledger-label">إجمالي المحفظة المقروءة (15 عقد مقروء + 1 مسح ضوئي مستبعد)</div>
+        <div class="ledger-value"><span class="mono">SAR 17,440,000</span> <span style="font-size:13px; color:var(--ink-muted); font-weight:400">/ سنة</span></div>
+        <div class="ledger-sub">
+          <span class="dot dot-verified"></span> موثّق قانونيًا: <span class="mono">SAR 14.16M</span> (10 عقود) ·
+          <span class="dot dot-caution"></span> نطاق عدم اليقين: <span class="mono">SAR 3.28M</span> (5 عقود) ·
+          <span class="dot dot-risk"></span> مستبعد بشفافية: <span class="mono">SAR 420K</span> (<span class="mono">CNT-08</span>)
+        </div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-label">البنية التقنية والـ AI Harness</div>
+        <div class="ledger-value"><span class="mono">Next.js 15 + TS</span></div>
+        <div class="ledger-sub">
+          <span class="mono">6</span> محركات حسابية حتمية (0ms) · Harness مخصص بـ <span class="mono">~500 LOC</span> بدون LangChain · <span class="mono">6</span> طبقات Failover للـ APIs
+        </div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-label">خطة التنفيذ وبوابات الجودة</div>
+        <div class="ledger-value"><span class="mono">Phase 0 → 5</span></div>
+        <div class="ledger-sub">
+          <span class="mono">12</span> اختبار 4-Tuple Eval · <span class="mono">8</span> اختبارات <span class="mono">ScriptedLM</span> أوفلاين · فحص Playwright Anti-Slop + RTL · مستند منتج <span class="mono">5</span> صفحات بالظبط
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 01: Reconciliation -->
+    <section id="reconcile">
+      <div class="section-head">
+        <div><span class="section-num">01</span><h2>الـ 9 تعارضات اللي تم حسمها بين الـ 5 مخططات</h2></div>
+        <div class="section-note">عشان مفيش ولا سطر كود يضرب أو يتناقض وقت التنفيذ</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>البند</th>
+              <th>القرار الموحّد النهائي (المعتمد في <span class="mono">BUILD-PLAN.md</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>مسارات الـ API وشكل الرد</strong></td>
+              <td>توحيد كل المسارات تحت <span class="mono">/api/ai/*</span>: (<span class="mono">/api/ai/search</span>، <span class="mono">/api/ai/whatif</span>، <span class="mono">/api/ai/extract</span>، <span class="mono">/api/ai/eval-summary</span>) + <span class="mono">/api/health</span> و <span class="mono">/api/state</span> برد موحّد <span class="mono">{ ok, data, meta }</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>ترتيب مزودي الـ LLM</strong></td>
+              <td>اعتماد التوجيه الذكي حسب المهمة: <strong>Groq</strong> أساسي للبحث السريع (<span class="mono">~450ms</span>)، و<strong>Gemini 2.5 Flash</strong> أساسي للاستخراج والـ What-if، و<strong>Alibaba Qwen-Plus</strong> احتياطي عربي رقم 2.</td>
+            </tr>
+            <tr>
+              <td><strong>الأرقام والتواريخ ومعرفات العقود</strong></td>
+              <td>اعتماد مخطط الداتا <span class="mono">04</span> كمرجع وحيد: اليوم <span class="mono">2026-12-10 = 1448-07-01 AH</span>، المقروء <span class="mono">SAR 17.44M</span> + مسح مستبعد <span class="mono">SAR 420K</span> (<span class="mono">CNT-08</span>)، العطل يوم <span class="mono">2026-11-22</span> (باقي <span class="mono">12</span> يوم للمطالبة)، بند القراءتين <span class="mono">Clause 11.4</span>، والمعرفات <span class="mono">CNT-01..16</span> و <span class="mono">IMP-01..03</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>الألوان والخطوط والـ Radius</strong></td>
+              <td>اعتماد نظام <strong>Riyadh Sovereign Instrument</strong> (مستقل 100% عن نمو وزيادة): إطار <span class="mono">#F7F8FA</span> + ورقة عقد <span class="mono">#FFFFFF</span> + حبر أوبسيديان <span class="mono">#0B1220</span> + كحلي سيادي <span class="mono">#1B3A5C</span>، وعائلة <span class="mono">IBM Plex</span> (<span class="mono">Sans Arabic + Mono + Serif</span> — بعيد تمامًا عن Cairo)، وانحناء <span class="mono">4px</span> للـ Filter Chips و <span class="mono">6px</span> حد أقصى للأدراج.</td>
+            </tr>
+            <tr>
+              <td><strong>اللغة الافتراضية والـ RTL</strong></td>
+              <td>الواجهة تفتح إنجليزي مع النصوص القانونية العربية الحاكمة (عشان مقيمي Signit)، مع زر <span class="mono">عربي / EN</span> بيقلب التطبيق كله لـ <span class="mono">dir="rtl"</span> بالكامل، وPlaywright بيختبر الاتجاهين على 4 شاشات.</td>
+            </tr>
+            <tr>
+              <td><strong>أسماء الشخصيات وبوابات الفحص</strong></td>
+              <td>نورة القحطاني (القانونية)، خالد الحربي (المشتريات)، فيصل العتيبي (المدير المالي)، وماجد السعيد (بطاقة Teams فقط). عتبة الثقة <span class="mono">≥ 0.85</span>، وبوابة رفض المسح الرديء <span class="mono">&lt; 80 chars/page</span> أو <span class="mono">OCR &lt; 0.65</span> بصفر مكالمات LLM.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 02: CS329Z AI Harness -->
+    <section id="cs329z">
+      <div class="section-head">
+        <div><span class="section-num">02</span><h2>الذكاء الاصطناعي ومنهج Stanford CS329Z</h2></div>
+        <div class="section-note">Evals First · Workflow قبل Agent · بدون LangChain · حماية 4 طبقات</div>
+      </div>
+
+      <div class="split-58">
+        <div>
+          <h3>التقسيم الصارم: إيه للـ LLM وإيه للكود الحتمي؟</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الميزة</th>
+                  <th>النمط (CS329Z)</th>
+                  <th>دور الـ LLM (ضيق ومحدود)</th>
+                  <th>دور الكود الحتمي (100% مضمون)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>البحث الطبيعي → Filter Chips</strong></td>
+                  <td>Single-Step Workflow</td>
+                  <td>ترجمة سؤال عربي/إنجليزي لـ <span class="mono">FilterChip[]</span> (<span class="mono">temp=0</span>)</td>
+                  <td>فحص Zod + تنفيذ الفلتر محليًا (<span class="mono">&lt;10ms</span> عند التعديل) + فتح البند وتظليله</td>
+                </tr>
+                <tr>
+                  <td><strong>اختبار السيناريوهات (What-if)</strong></td>
+                  <td>Presets = كود فقط<br>Custom = Map-Scan</td>
+                  <td>فحص أفضل 16 بند (RRF) وتصنيف العقود <span class="mono">affected/silent</span> باقتباس حرفي</td>
+                  <td>حسابات الـ SLA (4h/9h/24h) + التحقق الحرفي من الاقتباس + منع اختراع أي أرقام SAR</td>
+                </tr>
+                <tr>
+                  <td><strong>استيراد العقود (Vault / Upload)</strong></td>
+                  <td>Staged + Dual-LLM</td>
+                  <td><strong>Quarantined Reader</strong> (بصفر أدوات) يستخرج الالتزامات والتواريخ الهجرية الخام</td>
+                  <td>رفض المسح الرديء (0 LLM) + تحويل أم القرى + فرز 4 من 12 + اقتراح روابط <span class="mono">Pending</span></td>
+                </tr>
+                <tr>
+                  <td><strong>ربط الوعود بالضمانات (D3)</strong></td>
+                  <td>Deterministic Graph</td>
+                  <td>لا يوجد</td>
+                  <td>مطابقة <span class="mono">outbound_promise</span> مع <span class="mono">inbound_guarantee</span> واكتشاف الفجوات</td>
+                </tr>
+                <tr>
+                  <td><strong>جاهزية الإخطار والخروج (D1)</strong></td>
+                  <td>Rule &amp; Template</td>
+                  <td>لا يوجد</td>
+                  <td>حساب المهلة حسب بند الأرجحية + فحص العملاء المعتمدين + توليد مسودة للقانونية</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">ضمانات الـ Custom Harness (<span class="mono">src/ai/</span>)</h3>
+          <div class="ed-list">
+            <div class="ed-row">
+              <span class="ed-idx">01</span>
+              <div><strong>Evals First قبل الواجهة:</strong> <span class="mono">12</span> مهمة 4-Tuple + <span class="mono">8</span> اختبارات <span class="mono">ScriptedLM</span> أوفلاين تشتغل في <span class="mono">&lt; 2s</span>. سياسة <span class="mono">pass^3</span> إلزامية للاستخراج والأمان والاقتباس، و<span class="mono">pass@3</span> فقط لـ Chips البحث القابلة للتعديل.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">02</span>
+              <div><strong>حماية 4 طبقات ضد Prompt Injection:</strong> قارئ معزول بصفر أدوات + Nonce tags عشوائية (<span class="mono">&lt;untrusted_contract_data nonce="..."&gt;</span>) + قائمة أدوات مغلقة (مفيش أداة تأكيد رابط أو إرسال إخطار للـ LLM) + فلاتر كود تفرض <span class="mono">linkStatus = 'pending'</span> وتمنع الاستنتاجات القانونية.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">03</span>
+              <div><strong>قاطع دائرة الـ JSON:</strong> محلل لا يرمي أخطاء (<span class="mono">Non-Throwing</span>)، يصلح الخطأ مرة، ويوقف فورًا بعد <span class="mono">3</span> ردود تالفة متتالية وينزل للـ Local Fallback.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">04</span>
+              <div><strong>Cache و Cost Ledger:</strong> كاش <span class="mono">SHA-256</span> مرتبط ببصمة المحفظة (<span class="mono">corpusFingerprint</span>) بيتحدث مع أي استيراد أو Reset، وسجل تكلفة بسقف يومي صلب <span class="mono">$2.00</span>.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">05</span>
+              <div><strong>تحكيم بلا تحيّز (Cross-Family Judge):</strong> <span class="mono">85%+</span> من التقييم كود حتمي؛ والباقي Gemini يحكّم Groq وGroq يحكّم Gemini مع معايرة على <span class="mono">36</span> حالة بشرية (<span class="mono">κ ≥ 0.80</span>).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Multi-Provider API Routing -->
+    <section id="apis">
+      <div class="section-head">
+        <div><span class="section-num">03</span><h2>توزيع الـ APIs الـ 6 طبقات (مفاتيح Numuw / Zyada على السيرفر فقط)</h2></div>
+        <div class="section-note">صفر مفاتيح في المتصفح — وصفر شاشات طلب API Key من المقيّم</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المهمة</th>
+              <th>الطبقة 1 (الأساسي)</th>
+              <th>الطبقة 2</th>
+              <th>الطبقة 3</th>
+              <th>الطبقة 4</th>
+              <th>الطبقة 5</th>
+              <th>الطبقة 6 (الأمان الصفر-انهيار)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>البحث الطبيعي</strong><br><span class="mono">/api/ai/search</span></td>
+              <td><strong>Groq</strong><br><span class="mono">llama-3.3-70b</span></td>
+              <td><strong>Gemini</strong><br><span class="mono">2.5-flash</span></td>
+              <td><strong>Alibaba</strong><br><span class="mono">qwen-plus</span></td>
+              <td><strong>SambaNova</strong><br><span class="mono">Llama-3.3-70B</span></td>
+              <td><strong>Cloudflare AI</strong><br><span class="mono">llama-3.3-fp8</span></td>
+              <td><strong>بحث محلي حتمي</strong> + شريط تنبيه صريح</td>
+            </tr>
+            <tr>
+              <td><strong>Custom What-if</strong><br><span class="mono">/api/ai/whatif</span></td>
+              <td><strong>Gemini</strong><br><span class="mono">2.5-flash</span></td>
+              <td><strong>Groq</strong><br><span class="mono">llama-3.3-70b</span></td>
+              <td><strong>Alibaba</strong><br><span class="mono">qwen-plus</span></td>
+              <td><strong>SambaNova</strong><br><span class="mono">Llama-3.3-70B</span></td>
+              <td><strong>Cloudflare AI</strong><br><span class="mono">llama-3.3-fp8</span></td>
+              <td><strong>BM25 Clauses</strong> بدون استنتاجات + شريط تنبيه</td>
+            </tr>
+            <tr>
+              <td><strong>استيراد العقود</strong><br><span class="mono">/api/ai/extract</span></td>
+              <td><strong>Gemini</strong><br><span class="mono">2.5-flash</span></td>
+              <td><strong>Alibaba</strong><br><span class="mono">qwen-plus</span></td>
+              <td><strong>Groq</strong><br><span class="mono">llama-3.3-70b</span></td>
+              <td><strong>SambaNova</strong><br><span class="mono">Llama-3.3-70B</span></td>
+              <td><strong>Cloudflare AI</strong><br><span class="mono">llama-3.3-fp8</span></td>
+              <td><strong>مستخرج قواعد محلي</strong> (يعلّم الكل للمراجعة القانونية)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-caution">
+        <svg class="icon" viewBox="0 0 24 24" style="color:var(--caution)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+          <strong>شريط الـ Fallback الصريح (لو كل الـ APIs عليها ضغط 429):</strong>
+          «فيه ضغط مؤقت على الـ API لأنها نسخة تجريبية — معروض حاليًا البحث المباشر في العقود» مع زر <strong>إعادة المحاولة</strong>. متغيرات البيئة المستخدمة على السيرفر فقط: <span class="mono">GROQ_API_KEY</span>، <span class="mono">GOOGLE_AI_API_KEY / GEMINI_API_KEY / GEMINI_FREE_API_KEY</span>، <span class="mono">ALIBABA_API_KEY</span>، <span class="mono">SAMBANOVA_API_KEY</span>، <span class="mono">CLOUDFLARE_AI_TOKEN</span> + <span class="mono">CF2_AI_URL</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Anti-Slop Design System -->
+    <section id="design">
+      <div class="section-head">
+        <div><span class="section-num">04</span><h2>نظام التصميم المستقل بدون AI Slop — «أداة الرياض السيادية» (Riyadh Sovereign Instrument)</h2></div>
+        <div class="section-note">هوية مستقلة 100% عن نمو وزيادة · ألبستر معماري وحبر أوبسيديان · عائلة IBM Plex</div>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-box" style="background:#F7F8FA"></div>
+          <div class="swatch-info"><div class="swatch-name">إطار العمل (Alabaster)</div><div class="swatch-hex mono">#F7F8FA</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#EEF1F5"></div>
+          <div class="swatch-info"><div class="swatch-name">سطح الشرائط (Slate Mist)</div><div class="swatch-hex mono">#EEF1F5</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#FFFFFF"></div>
+          <div class="swatch-info"><div class="swatch-name">ورقة العقد (Legal Sheet)</div><div class="swatch-hex mono">#FFFFFF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#0B1220"></div>
+          <div class="swatch-info"><div class="swatch-name">حبر أوبسيديان</div><div class="swatch-hex mono">#0B1220</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#1B3A5C"></div>
+          <div class="swatch-info"><div class="swatch-name">كحلي سيادي (Navy)</div><div class="swatch-hex mono">#1B3A5C</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#B42318"></div>
+          <div class="swatch-info"><div class="swatch-name">ختم خطر (Crimson)</div><div class="swatch-hex mono">#B42318</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#0D6E52"></div>
+          <div class="swatch-info"><div class="swatch-name">ختم موثّق (Emerald)</div><div class="swatch-hex mono">#0D6E52</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-box" style="background:#B54708"></div>
+          <div class="swatch-info"><div class="swatch-name">عدم يقين (Ochre)</div><div class="swatch-hex mono">#B54708</div></div>
+        </div>
+      </div>
+
+      <div class="split-50" style="margin-top:20px">
+        <div class="sheet">
+          <h3 style="margin-top:0">قائمة الممنوعات الـ 8 (مفروضة آليًا بـ Playwright)</h3>
+          <div class="ed-list">
+            <div class="ed-row"><span class="ed-idx">01</span><div><strong>صفر إيموجي</strong> في الـ DOM كله — البديل أيقونات Lucide Line SVG (<span class="mono">14–16px</span>) فقط.</div></div>
+            <div class="ed-row"><span class="ed-idx">02</span><div><strong>صفر Puffy Pill Clouds</strong> — الميتاداتا نص عادي بفاصل <span class="mono">·</span>، وفلاتر البحث مقسّمة بحدود 1px وانحناء <span class="mono">4px</span>.</div></div>
+            <div class="ed-row"><span class="ed-idx">03</span><div><strong>صفر صفوف 4 كروت متساوية</strong> — البديل شرائط دفترية غير متماثلة (<span class="mono">44/26/30</span> و <span class="mono">62/38</span> و <span class="mono">58/42</span>).</div></div>
+            <div class="ed-row"><span class="ed-idx">04</span><div><strong>صفر Gradients أو Glass Blur أو ChatGPT Box</strong> — الـ AI أداة عمل دقيقة مش صندوق شات، وصفر استنتاجات قانونية قاطعة.</div></div>
+          </div>
+          <div style="margin-top:12px; font-size:12.5px; color:var(--ink-muted)">مثال حي لشكل الـ Editable Filter Tokens المعتمدة:</div>
+          <div class="chip-demo-bar">
+            <span class="filter-token"><span class="ft-field">مكان البيانات</span><span class="ft-op">=</span><span class="ft-val">خارج المملكة</span></span>
+            <span class="filter-token"><span class="ft-field">مهلة الإخطار</span><span class="ft-op">≥</span><span class="ft-val mono">60d</span></span>
+            <span class="filter-token"><span class="ft-field">النص الحاكم</span><span class="ft-op">=</span><span class="ft-val">عربي (Cl. 18.2)</span></span>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <h3 style="margin-top:0">خريطة الشاشات الـ 4 (دخول حقيقي + 3 مساحات عمل)</h3>
+          <div class="ed-list">
+            <div class="ed-row">
+              <span class="ed-idx">S0</span>
+              <div><strong>شاشة الدخول الحقيقية (<span class="mono">/login</span>):</strong> تقسيمة <span class="mono">56/44</span> بـ 3 صفوف دخول بضغطة واحدة (نورة، خالد، فيصل) + تبديل الحساب من قائمة البروفايل فوق — بدون شريط ديمو مزيف.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">V1</span>
+              <div><strong>المحفظة والزمن (فيصل وخالد):</strong> الـ <strong>Time Scrubber</strong> مع <strong>Uncertainty Band</strong> بيضيق لايف مع توثيق القانونية + درج <strong>جاهزية الإخطار والخروج</strong> بتحذير الـ 3 عملاء وخيار الإخطار الوقائي (بدون زر Signit e-send).</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">V2</span>
+              <div><strong>التسليم واختبار الضغط (نورة):</strong> استيراد حي من خزنة Signit/Drive أو رفع ملف + فرز <span class="mono">4/12</span> + تأكيد رابط <span class="mono">Pending</span> + اختبار <span class="mono">4h/9h/24h</span> و Custom What-if + <strong>القراءتان (Reading A/B)</strong> + <strong>بطاقة ماجد التفاعلية في Teams</strong>.</div>
+            </div>
+            <div class="ed-row">
+              <span class="ed-idx">V3</span>
+              <div><strong>مقارنة البنود / Show Me (نورة وفيصل):</strong> بحث AI حي → Chips قابلة للتعديل + <strong>Pinned Watches</strong> + عارض بنود ثنائي اللغة <span class="mono">50/50</span> بيفتح متمرّر ومظلّل على البند المطلوب + تصدير تغطية مجلس الإدارة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Data & Legal Corpus -->
+    <section id="corpus">
+      <div class="section-head">
+        <div><span class="section-num">05</span><h2>الداتا، الـ 16 عقد، الـ 3 ملفات الجاهزة، والحسابات القانونية السعودية</h2></div>
+        <div class="section-note">تاريخ اليوم الموحّد: 2026-12-10 (1 رجب 1448هـ) — صفر تناقض زمني</div>
+      </div>
+
+      <div class="split-62">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المعرف</th>
+                <th>الطرف المقابل</th>
+                <th>القيمة/سنة</th>
+                <th>الفخ المزروع / الدور في الديمو</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">CNT-01</td>
+                <td><strong>WadiGrid Hosting</strong> (مورد)</td>
+                <td class="mono">1,200,000</td>
+                <td><strong>المورد البطل:</strong> عربي 90 يوم (<span class="mono">+41d</span>) ضد إنجليزي 60 يوم (<span class="mono">+71d</span>) بموجب <span class="mono">Cl. 18.2</span>؛ تجديد 3 سنين +7% (<span class="mono">SAR 252K</span>)؛ نسخ البحرين؛ عطل 9 ساعات (<span class="mono">SAR 25K</span> متنازع عليها تحت <span class="mono">Cl. 11.4</span>).</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-02</td>
+                <td><strong>مصرف الرمال</strong> (عميل)</td>
+                <td class="mono">6,000,000</td>
+                <td><strong>البنك البطل:</strong> SLA <span class="mono">99.9%</span> (<span class="mono">100K</span> عند 9h)؛ بيانات داخل المملكة فقط؛ إخطار ساما <span class="mono">4–12h</span>؛ رابط <span class="mono">Pending</span> مع WadiGrid؛ صف التزام نطاقات 3 شهور + التأكيد السنوي للسجل التجاري 2025 (<span class="mono">Cl. 16.3</span>).</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-03/04</td>
+                <td><strong>قمم للتجزئة + عيادات المها</strong></td>
+                <td class="mono">3,000,000</td>
+                <td>عميلان معتمدان على WadiGrid (إجمالي 3 عملاء = <span class="mono">SAR 9.0M</span> = <span class="mono">78.9%</span> من الإيراد) + إخطار PDPL <span class="mono">72h</span> في عيادات المها.</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-05/06</td>
+                <td><strong>نجد للأمن السيبراني</strong> (أصل + ملحق)</td>
+                <td class="mono">780K + 120K</td>
+                <td><strong>حالة (b) الملحق الناسخ:</strong> <span class="mono">CNT-06</span> يعدّل <span class="mono">Cl. 7.2</span> من 24h → <strong>2h</strong> ويزيد السعر بـ <span class="mono">+120K</span> (بدون ازدواجية حساب).</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-07</td>
+                <td><strong>العليا العقارية</strong> (إيجار المقر)</td>
+                <td class="mono">850,000</td>
+                <td><strong>حالة (c) العقد الهجري (أم القرى):</strong> مهلة الإخطار <span class="mono">1448-09-01 AH</span> = <span class="mono">2027-02-08</span> (<span class="mono">+60d</span>) — يكشف خطأ الإكسل الميلادي بـ <span class="mono">32</span> يوم.</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-08</td>
+                <td><strong>اليمامة للمرافق</strong> (مسح تالف)</td>
+                <td class="mono">0 (Excl: 420K)</td>
+                <td><strong>حالة (a) المسح غير المقروء:</strong> <span class="mono">OCR 34%</span>؛ مستبعد من الإجمالي الموثّق مع إظهار <span class="mono">SAR 420K</span> في عداد التغطية وزر طلب إعادة المسح.</td>
+              </tr>
+              <tr>
+                <td class="mono">CNT-09..16</td>
+                <td><strong>8 عقود متوازنة</strong> (SaaS، اتصالات، مقاول، تأمين، أمانة الرياض)</td>
+                <td class="mono">5,490,000</td>
+                <td>نقل بيانات للاتحاد الأوروبي ودبي (<span class="mono">CNT-09/12</span>)، تضارب عربي/إنجليزي ثاني (<span class="mono">CNT-13</span>)، عميل حكومي مستقل عن WadiGrid لتثبيت نطاق GTPL M/76 (<span class="mono">CNT-15</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="sheet" style="margin-bottom:14px">
+            <h3 style="margin-top:0">الـ 3 ملفات الجاهزة للاستيراد (Signit Vault / Drive)</h3>
+            <div class="ed-list">
+              <div class="ed-row"><span class="ed-idx">01</span><div><strong class="mono">IMP-01</strong> ملحق ساما السحابي لمصرف الرمال (موقّع اليوم) → يفرز <span class="mono">8</span> تلقائي + <span class="mono">4</span> للقانونية ويقترح رابط <span class="mono">Pending</span> مع WadiGrid.</div></div>
+              <div class="ed-row"><span class="ed-idx">02</span><div><strong class="mono">IMP-02</strong> مسح رديء لشركة الروابي (<span class="mono">OCR 29%</span> · <span class="mono">SAR 185K</span>) → يرفضه الـ Quality Gate بصفر LLM ويرفع المستبعد لـ <span class="mono">2 (605K)</span>.</div></div>
+              <div class="ed-row"><span class="ed-idx">03</span><div><strong class="mono">IMP-03</strong> عقد نسخ احتياطي سيادي لقرطبة (<span class="mono">SAR 320K</span>) → حالة تحكم نظيفة (<span class="mono">10/10</span>) تثبت إن النظام مش بيدّي إنذارات كاذبة.</div></div>
+            </div>
+          </div>
+
+          <div class="callout callout-verified" style="margin-top:0">
+            <svg class="icon" viewBox="0 0 24 24" style="color:var(--verified)"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <strong>حسابات العطل 9 ساعات (<span class="mono">98.75%</span>) والتجديد:</strong><br>
+              تعويض WadiGrid = <span class="mono">100K × 25% = SAR 25,000</span> (يظهر عند فيصل بصيغة <strong>Claimable — Contingent</strong> أبدًا مش Booked Cash). تعرّض العملاء = <span class="mono">SAR 130,000</span> (منها البنك <span class="mono">100K</span>). ووفر التجديد الصادق = <strong><span class="mono">SAR 252,000</span> تجنّب زيادة + منع قفل 3 سنوات</strong> (أبدًا مش 3.85M).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Phases & QA Gates -->
+    <section id="phases">
+      <div class="section-head">
+        <div><span class="section-num">06</span><h2>مراحل التنفيذ من Phase 0 لـ Phase 5 وبوابات الخروج</h2></div>
+        <div class="section-note">ممنوع الانتقال لمرحلة قبل نجاح اختبار المرحلة اللي قبلها بنسبة 100%</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المرحلة</th>
+              <th>المخرجات الأساسية</th>
+              <th>أمر الفحص</th>
+              <th>شرط الخروج الإلزامي (Binary Gate)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phase 0</strong><br><span class="mono">~5h</span></td>
+              <td>الـ 16 عقد + الـ 3 ملفات + <span class="mono">evals/answer-key-16.json</span> + فاحص النصوص القانونية</td>
+              <td class="mono">npm run test:phase0</td>
+              <td>كل العقود تعدّي Zod؛ صفر كلمات ممنوعة (<span class="mono">CloudPeak/Asdaa/Violates SAMA/CR expired/3.85M</span>)؛ تاريخ اليوم موحّد.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 1</strong><br><span class="mono">~6h</span></td>
+              <td>الـ 6 محركات الحتمية (<span class="mono">src/engines/*</span>) + متجر Zustand التفاعلي المشترك</td>
+              <td class="mono">npm run test:unit</td>
+              <td>نجاح 6 حزم Vitest (≥45 فحص)؛ أرقام <span class="mono">25K/100K/130K/252K</span> دقيقة؛ Notice Gate لا يقفل أبدًا وبلا Signit e-send.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 2</strong><br><span class="mono">~7h</span></td>
+              <td>CS329Z Harness + راوتر الـ 6 طبقات + مسارات <span class="mono">/api/ai/*</span> + Live Evals</td>
+              <td class="mono">npm run test:harness<br>npm run eval:live</td>
+              <td>نجاح <span class="mono">8/8</span> اختبارات <span class="mono">ScriptedLM</span>؛ حفظ <span class="mono">eval-report.json</span> بـ <span class="mono">F1 ≥ 0.90</span> و <span class="mono">0%</span> هلوسة SAR و <span class="mono">pass^3 ≥ 0.90</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 3</strong><br><span class="mono">~12h</span></td>
+              <td>شاشة الدخول + الـ 3 مساحات عمل + الـ 4 أدراج + كل <span class="mono">data-testid</span></td>
+              <td class="mono">npm run typecheck<br>npm run build</td>
+              <td>بناء Next.js نظيف بصفر أخطاء TypeScript؛ تذييل سيادة البيانات داخل المملكة ظاهر؛ شرح الـ SLA بالعربي ظاهر.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 4</strong><br><span class="mono">~5h</span></td>
+              <td>اختبارات Playwright لـ Anti-Slop + التدفق الكامل + محاكاة 429 + 6 لقطات 2x</td>
+              <td class="mono">npm run test:e2e<br>npm run capture:docs</td>
+              <td>صفر إيموجي في الـ DOM؛ صفر Overflow على 4 شاشات في LTR وRTL؛ تدفق نورة→فيصل→خالد→ماجد ينجح لايف؛ 6 لقطات نظيفة.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 5</strong><br><span class="mono">~5h</span></td>
+              <td>مستند المنتج (<span class="mono">5</span> صفحات بالظبط) + <span class="mono">README.md</span> + فحص تشغيل نظيف</td>
+              <td class="mono">npm run verify:all</td>
+              <td>ملف PDF = <strong>5 صفحات بالظبط</strong>؛ جدول نتائج CS329Z الحقيقي في صفحة 4؛ التطبيق يشتغل في Incognito بدون طلب API Key.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 07: Links to All Blueprints -->
+    <section id="docs" style="border-bottom:none; padding-bottom:10px">
+      <div class="section-head">
+        <div><span class="section-num">07</span><h2>روابط المخططات الكاملة للمراجعة والاعتماد</h2></div>
+        <div class="section-note">كل المخططات متزامنة ومطابقة لخطة البناء الرئيسية</div>
+      </div>
+
+      <div class="doc-links">
+        <a class="doc-link-card" href="./BUILD-PLAN.md">
+          <div class="doc-link-title">BUILD-PLAN.md — خطة البناء الرئيسية (إنجليزي شامل)</div>
+          <div class="doc-link-desc">المرجع الهندسي النهائي الموحّد بعد حسم التعارضات الـ 9 (الـ Stack، الـ APIs، CS329Z، التصميم، الـ 16 عقد، المراحل، ومستند الـ 5 صفحات).</div>
+        </a>
+        <a class="doc-link-card" href="./01-ai-agents-cs329z.md">
+          <div class="doc-link-title">01-ai-agents-cs329z.md — هندسة الـ AI ومنهج CS329Z</div>
+          <div class="doc-link-desc">تصنيف Workflow vs Agent، الـ 12 مهمة 4-Tuple، ScriptedLM، حماية Prompt Injection، وراوتر الـ 6 طبقات.</div>
+        </a>
+        <a class="doc-link-card" href="./02-design-system-anti-slop.md">
+          <div class="doc-link-title">02-design-system-anti-slop.md — نظام التصميم والشاشات</div>
+          <div class="doc-link-desc">ألوان دفتر الرياض القانوني، الخطوط، قائمة الممنوعات الـ 8، وتفاصيل شاشة الدخول والـ 3 مساحات عمل.</div>
+        </a>
+        <a class="doc-link-card" href="./03-fullstack-architecture.md">
+          <div class="doc-link-title">03-fullstack-architecture.md — البنية الكاملة والـ State</div>
+          <div class="doc-link-desc">شجرة الملفات، واجهات TypeScript، المحركات الـ 6 الحتمية، متجر Zustand المشترك، وعقود الـ API.</div>
+        </a>
+        <a class="doc-link-card" href="./04-data-legal-corpus.md">
+          <div class="doc-link-title">04-data-legal-corpus.md — الداتا والـ 16 عقد والقانون السعودي</div>
+          <div class="doc-link-desc">الجدول الكامل للـ 16 عقد، الـ 3 ملفات الجاهزة، النصوص الحرفية للبنود، ومعادلات الـ SLA وأم القرى.</div>
+        </a>
+        <a class="doc-link-card" href="./05-qa-verification-plan.md">
+          <div class="doc-link-title">05-qa-verification-plan.md — خطة QA وPlaywright ومستند الـ 5 صفحات</div>
+          <div class="doc-link-desc">بوابات Phase 0–5، فحوصات Vitest وPlaywright Anti-Slop، قائمة data-testid، وخريطة صفحات المستند.</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>موقف سيادة البيانات داخل المملكة (In-Kingdom AI Residency):</strong> النسخة التجريبية تعمل عبر واجهات API معزولة على بيانات «سواري» الافتراضية فقط؛ بنية الإنتاج تستهدف استضافة واستدلال داخل المملكة بدون احتفاظ بالبيانات.</div>
+      <div class="mono">Anchor: 2026-12-10 · 1448-07-01 AH · PLAN ONLY</div>
+    </div>
+  </footer>
+
+</body>
+</html>
