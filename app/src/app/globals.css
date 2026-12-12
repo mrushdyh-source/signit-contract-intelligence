@@ -204,3 +204,36 @@ input[type="range"].elite-scrubber::-webkit-slider-thumb:active {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- Landing page: dark, cinematic, product first ---- */
+.lp {
+  --lp-bg: #060a13;
+  --lp-fg: #e8eef6;
+  --lp-muted: #a3afbf;
+  --lp-line: rgba(255, 255, 255, 0.1);
+  --lp-teal: #2dd4bf;
+  --lp-teal-ink: #04211d;
+  background: var(--lp-bg);
+  color: var(--lp-fg);
+}
+.lp-h { font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+[dir="rtl"] .lp-h { letter-spacing: 0; line-height: 1.25; }
+.lp ::selection { background: var(--lp-teal); color: var(--lp-teal-ink); }
+.lp :focus-visible { outline: 2px solid var(--lp-teal); outline-offset: 3px; border-radius: 4px; }
+.lp-frame {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.85), 0 30px 80px -40px rgba(45, 212, 191, 0.45);
+}
+.lp-frame img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.lp-rise { animation: lp-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lp-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.lp-tilt-wrap { perspective: 2200px; }
+/* The authored moment: the product screen lies back, then stands up as you scroll. Flat by default. */
+@supports (animation-timeline: view()) {
+  .lp-tilt { transform-origin: 50% 0; animation: lp-flat linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+  @keyframes lp-flat { from { transform: rotateX(22deg) scale(0.93); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .lp-rise, .lp-tilt { animation: none; } }
