@@ -48,16 +48,10 @@ async function openDetails(page: Page) {
 test.describe("Upload: files are chosen and confirmed, then analysed and connected in the background", () => {
   test("1. EN: two PDFs, confirm, keep working, then the connection and its details", async ({ page }) => {
     await openUploadTab(page);
-    // No one-click "add" buttons: the samples are downloaded, then uploaded like any other file.
+    // No sample buttons or download links in the app: the reviewer picks the PDFs from their own disk (they arrive by email).
     await expect(page.getByText("Add this contract")).toHaveCount(0);
-    for (const s of [THAMD, ARID]) {
-      await expect(page.getByTestId(`sample-download-${s.id}`)).toHaveAttribute("href", `/samples/${s.file}`);
-    }
-    const [download] = await Promise.all([
-      page.waitForEvent("download"),
-      page.getByTestId(`sample-download-${THAMD.id}`).click(),
-    ]);
-    expect(download.suggestedFilename()).toBe(THAMD.file);
+    await expect(page.locator('[data-testid^="sample-download-"]')).toHaveCount(0);
+    await expect(page.getByText(/Download PDF|No file handy/)).toHaveCount(0);
 
     await stage(page, [THAMD.file, ARID.file]);
     await expect(page.getByTestId("analysis-status")).toHaveCount(0);

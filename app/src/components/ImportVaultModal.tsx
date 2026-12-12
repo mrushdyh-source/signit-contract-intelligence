@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertTriangle, ArrowRight, CheckCircle2, Download, FileText, FolderOpen, Loader2, Upload, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, FileText, FolderOpen, Loader2, Upload, X } from "lucide-react";
 import { Contract, ContractLink, Locale, VaultImportItem } from "@/types/domain";
 import { VAULT_IMPORT_ITEMS } from "@/data/contracts";
 import { ApiEnvelope, ExtractOutput } from "@/ai/types";
@@ -21,28 +21,6 @@ interface Props {
 }
 
 // Two fictional contracts that name each other, so one upload alone shows nothing and both together show the product.
-const SAMPLES = [
-  {
-    id: "UPL-THM",
-    file: "/samples/Thamd-Insurance-Managed-Cloud-Agreement.pdf",
-    roleEn: "Customer contract",
-    roleAr: "عقد عميل",
-    nameEn: "Thamd Cooperative Insurance",
-    nameAr: "ثمد للتأمين التعاوني",
-    hintEn: "Promises 99.95% uptime, KSA-only data, 4-hour incident notice",
-    hintAr: "يعد بتوافر 99.95% وبيانات داخل المملكة وإبلاغ خلال 4 ساعات",
-  },
-  {
-    id: "UPL-ARD",
-    file: "/samples/Arid-DataCenters-Hosting-Agreement.pdf",
-    roleEn: "Vendor contract",
-    roleAr: "عقد مورّد",
-    nameEn: "Arid Cloud Data Centers",
-    nameAr: "العارض لمراكز البيانات",
-    hintEn: "Hosts that customer: Arabic and English disagree on notice days",
-    hintAr: "يستضيف هذا العميل: النصان العربي والإنجليزي يختلفان في مهلة الإشعار",
-  },
-] as const;
 
 type Stage = 0 | 1 | 2 | 3;
 
@@ -551,47 +529,6 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                     </div>
                   </div>
                 )}
-              </div>
-
-              {/* Samples are downloaded and uploaded like any other file. */}
-              <div>
-                <div className="text-xs font-semibold">
-                  {t(locale, "No file handy? Download the two sample contracts", "ليس لديك ملف؟ نزّل العقدين التجريبيين")}
-                </div>
-                <p className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                  {t(
-                    locale,
-                    "They name each other. Upload one, then the other, and watch the system connect them.",
-                    "كل عقد يذكر الآخر. ارفع أحدهما ثم الآخر وشاهد النظام يربط بينهما."
-                  )}
-                </p>
-                <div className="mt-2.5 divide-y rounded border" style={{ borderColor: "var(--hairline-strong)" }}>
-                  {SAMPLES.map((s, i) => (
-                    <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 p-3.5">
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold">
-                          <span className="font-mono-num" style={{ color: "var(--accent)" }}>
-                            {i + 1}.
-                          </span>{" "}
-                          {t(locale, s.roleEn, s.roleAr)} · {t(locale, s.nameEn, s.nameAr)}
-                        </div>
-                        <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                          {t(locale, s.hintEn, s.hintAr)}
-                        </div>
-                      </div>
-                      <a
-                        href={s.file}
-                        download
-                        data-testid={`sample-download-${s.id}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-semibold"
-                        style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
-                      >
-                        <Download size={13} strokeWidth={1.6} />
-                        {t(locale, "Download PDF", "تنزيل PDF")}
-                      </a>
-                    </div>
-                  ))}
-                </div>
               </div>
 
               <details>
