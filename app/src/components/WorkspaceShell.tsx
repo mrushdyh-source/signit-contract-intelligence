@@ -913,6 +913,7 @@ export function WorkspaceShell() {
         locale={locale}
         importedIds={contracts.map((c) => c.id)}
         onImportComplete={(c) => importContract(c)}
+        onOpen={() => setImportOpen(true)}
         onOpenDependencies={(vendorId) => {
           setFocusVendorId(vendorId);
           handleNavigate("handover", "dependencies");

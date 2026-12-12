@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d2433; font: 10.2px/1.5 "Source Serif 4", Georgia, serif; }
+.ar { font-family: "Noto Naskh Arabic", serif; direction: rtl; text-align: right; font-size: 11px; line-height: 1.75; }
+header { border-bottom: 1.5px solid #1d2433; padding-bottom: 8px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+h1 { font-size: 15px; margin: 0 0 2px; letter-spacing: .2px; }
+h1.ar { font-size: 16px; }
+.ref { font-size: 9px; color: #5a6274; font-family: "Source Serif 4", serif; }
+table.cl { width: 100%; border-collapse: collapse; }
+table.cl td { vertical-align: top; padding: 6px 0 7px; border-bottom: 0.6px solid #d5d9e1; }
+table.cl td.n { width: 34px; font-weight: 600; color: #39435a; }
+table.cl td.en { width: 48%; padding-right: 14px; }
+table.cl td.ar { padding-left: 4px; }
+table.cl tr.sec td { border-bottom: 1px solid #1d2433; padding-top: 10px; font-weight: 600; }
+.sig { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 9.5px; }
+.sig div { border-top: 0.8px solid #1d2433; padding-top: 6px; }
+.stamp { display: inline-block; margin-top: 6px; border: 1.4px solid #1f4fa8; color: #1f4fa8; padding: 3px 8px; font-size: 8.5px; letter-spacing: .4px; transform: rotate(-2deg); }
+footer { margin-top: 12px; font-size: 8px; color: #8a90a0; text-align: center; }

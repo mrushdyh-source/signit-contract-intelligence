@@ -16,13 +16,13 @@ Here is my submission for the Signit AI PM assignment: post-signature contract i
 
 1. Press "Launch Live Workspace" and sign in as Noura (Legal).
 2. Open Dependencies & Risk, then Import Contract, then "Upload your own PDF".
-3. Add the two attached sample contracts: Thamd (a customer contract) first, then Arid (the hosting vendor behind it). They name each other. After the second one, the system shows four gaps between them, including SAR 3.0M promised to the customer but backed by the vendor only up to SAR 1.0M, and a 90-day Arabic notice period against a 60-day English one.
+3. Choose the two attached sample contracts from your computer, together or one after the other, and press "Upload and analyze": Thamd (a customer contract) and Arid (the hosting vendor behind it). They name each other. The window closes, you keep working, and a small card reports when the system has read and connected them. It finds four gaps between them, including SAR 3.0M promised to the customer but backed by the vendor only up to SAR 1.0M, and a 90-day Arabic notice period against a 60-day English one.
 
 You can also upload any text PDF up to 3 MB.
 
 **How I built the AI**
 
-I followed the Stanford CS329Z method: evals first, workflow before agent, harness written from scratch. Models only read and extract. Plain, tested code computes every date, SAR amount and gap. A live evaluation runs the real models on nine tasks with known answers; all nine passed on 12 December, including both sample PDFs, checked field by field against the numbers printed in the PDFs (9 and 11 fields). 28 unit tests and 7 browser tests pass.
+I followed the Stanford CS329Z method: evals first, workflow before agent, harness written from scratch. Models only read and extract. Plain, tested code computes every date, SAR amount and gap. A live evaluation runs the real models on nine tasks with known answers; all nine passed on 12 December, including both sample PDFs, checked field by field against the numbers printed in the PDFs (9 and 11 fields). 28 unit tests and 9 browser tests pass.
 
 **What is simulated**
 

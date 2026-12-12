@@ -251,8 +251,8 @@
   <div class="flow">
     <div class="flow-h"><span class="who">Try it in 60 seconds</span><span class="q">Dependencies &amp; Risk → Import Contract → Upload your own PDF.</span></div>
     <ol>
-      <li>Add the two sample contracts: <a href="https://signit-contract-intelligence.vercel.app/samples/Thamd-Insurance-Managed-Cloud-Agreement.pdf">Thamd (customer)</a>, then <a href="https://signit-contract-intelligence.vercel.app/samples/Arid-DataCenters-Hosting-Agreement.pdf">Arid (vendor)</a>. They name each other.</li>
-      <li>The AI reads each PDF; plain rules then find four gaps, among them <b>SAR 3.0M</b> promised to the customer but not backed by the vendor, and a 90-day Arabic notice against a 60-day English one.</li>
+      <li>Download the two sample contracts, <a href="https://signit-contract-intelligence.vercel.app/samples/Thamd-Insurance-Managed-Cloud-Agreement.pdf">Thamd (customer)</a> and <a href="https://signit-contract-intelligence.vercel.app/samples/Arid-DataCenters-Hosting-Agreement.pdf">Arid (vendor)</a>, choose both in the upload box and confirm. They name each other.</li>
+      <li>The window closes and you keep working while the AI reads each PDF in the background; plain rules then connect them and find four gaps, among them <b>SAR 3.0M</b> promised to the customer but not backed by the vendor, and a 90-day Arabic notice against a 60-day English one.</li>
     </ol>
   </div>
 
@@ -301,7 +301,7 @@
       <tr><td>What-If: ransomware incident</td><td><b>Partial</b></td><td>Found the bank contract, but only 1 of 15 contracts, where the rule-based fallback found 7. See below.</td></tr>
     </tbody>
   </table>
-  <p class="note">Beyond this: 28 automated tests (rules engines, dispatch, and 8 on the AI safety layer), plus 7 browser tests in English and Arabic layouts, 3 of them on the upload flow.</p>
+  <p class="note">Beyond this: 28 automated tests (rules engines, dispatch, and 8 on the AI safety layer), plus 9 browser tests in English and Arabic layouts, 5 of them on the upload flow.</p>
 
   <h2 class="sec">11. When the AI is wrong or unavailable</h2>
   <table class="lite">
@@ -364,7 +364,7 @@
       <tr><td><b>4. Tested with no network</b></td><td>A scripted fake model replays broken JSON, injection attempts and an exhausted budget in the test suite, so failure handling is proven rather than hoped for.</td></tr>
       <tr><td><b>5. Error analysis on real runs</b></td><td>Live runs found three things no spec predicted: a model returning <code>"true"</code> as text; the brief's own two questions getting no filter at all (fixed with two new fields, now graded on the exact answer); and a broad what-if that under-reported (1 of 15). Each became a fix or a stated limit.</td></tr>
       <tr><td><b>6. Cost and model choice</b></td><td>Free tiers first (Groq primary, Gemini and others as fallbacks), a USD 2 daily cap, and caching. Moving to our own in-house model (P1) changes only the provider address.</td></tr>
-      <tr><td><b>7. Build process</b></td><td>Built with Claude Code and Antigravity from a locked spec and plan; each release checked with typecheck, 28 tests, a production build and 7 Chrome end-to-end tests. Three rounds of AI role-play review stood in for user interviews we did not run.</td></tr>
+      <tr><td><b>7. Build process</b></td><td>Built with Claude Code and Antigravity from a locked spec and plan; each release checked with typecheck, 28 tests, a production build and 9 Chrome end-to-end tests. Three rounds of AI role-play review stood in for user interviews we did not run.</td></tr>
     </tbody>
   </table>
 
