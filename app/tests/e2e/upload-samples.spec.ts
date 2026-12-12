@@ -14,7 +14,7 @@ test.describe.configure({ timeout: 150_000 });
 
 async function openUploadTab(page: Page, arabic = false) {
   await page.goto("/");
-  if (arabic) await page.getByTestId("locale-toggle-landing").click();
+  if (!arabic) await page.getByTestId("locale-toggle-landing").click(); // the site opens in Arabic
   await page.getByTestId("launch-workspace-cta").click();
   await page.getByTestId("login-as-noura").click();
   await page.getByTestId("nav-tab-handover").click();

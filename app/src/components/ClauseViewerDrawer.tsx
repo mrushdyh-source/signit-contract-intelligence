@@ -230,7 +230,7 @@ export function ClauseViewerDrawer({
               {contract.startDate} → {contract.endDate}
             </div>
             {contract.hijriEnd && (
-              <div dir="ltr" className="font-mono-num text-[11px]" style={{ color: "var(--caution)" }}>
+              <div dir="ltr" className="font-mono-num text-[12px]" style={{ color: "var(--caution)" }}>
                 {contract.hijriStart} → {contract.hijriEnd}
               </div>
             )}
@@ -241,7 +241,7 @@ export function ClauseViewerDrawer({
               {contract.noticeCutoffDate ?? t(locale, "Unreadable", "غير محدد")}
             </div>
             {contract.noticeCutoffHijri && (
-              <div className="font-mono-num text-[11px]" style={{ color: "var(--caution)" }}>
+              <div className="font-mono-num text-[12px]" style={{ color: "var(--caution)" }}>
                 {contract.noticeCutoffHijri} {t(locale, "(Umm al-Qura)", "(تقويم أم القرى)")}
               </div>
             )}
@@ -315,7 +315,7 @@ export function ClauseViewerDrawer({
             <div className="flex items-center gap-2 text-xs">
               {viewMode === "full" && (
                 <div
-                  className="inline-flex items-center rounded-md border p-0.5 text-[11px]"
+                  className="inline-flex items-center rounded-md border p-0.5 text-[12px]"
                   style={{ backgroundColor: "var(--sheet)", borderColor: "var(--hairline-strong)" }}
                 >
                   <button
@@ -425,11 +425,11 @@ export function ClauseViewerDrawer({
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <ScanLine size={14} className="shrink-0 text-red-400" />
-                    <span dir="ltr" className="font-mono-num truncate text-[11.5px] text-slate-100">
+                    <span dir="ltr" className="font-mono-num truncate text-[12.5px] text-slate-100">
                       {contract.counterparty.en.replace(/[^A-Za-z0-9]+/g, "_")}_Scan_{contract.startDate}.pdf
                     </span>
                     <span
-                      className="rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                      className="rounded px-1.5 py-0.5 text-[11px] font-semibold"
                       style={{ backgroundColor: "rgba(239, 68, 68, 0.18)", color: "#FCA5A5" }}
                     >
                       {t(
@@ -440,12 +440,12 @@ export function ClauseViewerDrawer({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px]">
+                  <div className="flex items-center gap-2 text-[12px]">
                     <button
                       type="button"
                       data-testid="toggle-ocr-overlay-btn"
                       onClick={() => setShowOcrOverlay((v) => !v)}
-                      className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
+                      className="inline-flex items-center gap-1 rounded border px-2 py-1 text-[12px] font-medium transition-colors"
                       style={{
                         borderColor: showOcrOverlay ? "rgba(248,113,113,0.45)" : "rgba(255,255,255,0.15)",
                         backgroundColor: showOcrOverlay ? "rgba(239,68,68,0.14)" : "transparent",
@@ -466,7 +466,7 @@ export function ClauseViewerDrawer({
                       >
                         <Minus size={12} />
                       </button>
-                      <span dir="ltr" className="font-mono-num w-9 text-center text-[11px] text-slate-100">
+                      <span dir="ltr" className="font-mono-num w-9 text-center text-[12px] text-slate-100">
                         {zoomPct}%
                       </span>
                       <button
@@ -539,11 +539,11 @@ export function ClauseViewerDrawer({
                             <div className="text-xs font-bold tracking-wide">
                               {locale === "ar" ? "شركة سواري للخدمات المدارة — قسم المشتريات" : "SAWARI MANAGED SERVICES — PROCUREMENT"}
                             </div>
-                            <div className="mt-1 text-[10px]">
+                            <div className="mt-1 text-[11px]">
                               {locale === "ar" ? "الرياض · نسخة مصوّرة بالماسح الضوئي" : "Riyadh · Low-DPI Fax / Photocopier Scan"}
                             </div>
                           </div>
-                          <div dir="ltr" className="font-mono-num text-[10px]">
+                          <div dir="ltr" className="font-mono-num text-[11px]">
                             2025-05-01 · REF-08-SCAN
                           </div>
                         </div>
@@ -554,12 +554,12 @@ export function ClauseViewerDrawer({
                               ? "اتفاقية صيانة مولدات الطاقة وأنظمة التبريد — اليمامة للمرافق"
                               : "DC GENERATOR & HVAC MAINTENANCE AGREEMENT — AL-YAMAMAH"}
                           </div>
-                          <div className="mt-1 text-[10.5px]">
+                          <div className="mt-1 text-[11.5px]">
                             {locale === "ar" ? "مدة السريان: 2025-05-01 إلى 2027-04-30" : "Effective Term: 2025-05-01 to 2027-04-30"}
                           </div>
                         </div>
 
-                        <div className="space-y-3.5 text-[11.5px] leading-relaxed">
+                        <div className="space-y-3.5 text-[12.5px] leading-relaxed">
                           <p style={{ filter: "blur(1.1px)" }}>
                             {locale === "ar"
                               ? "المادة (5.1) — نطاق الصيانة الوقائية والاستجابة الطارئة: يلتزم الطرف الثاني بصيانة مولدات الطاقة الاحتياطية وأنظمة التبريد في مركز البيانات الرئيسي بالرياض والاستجابة للبلاغات الطارئة خلال [نص غير مقروء] ساعات من وقت الإشعار..."
@@ -579,7 +579,7 @@ export function ClauseViewerDrawer({
 
                         {/* Heavy Dark Smudged Stamp Covering Clause Text */}
                         <div className="relative pt-4">
-                          <div className="grid grid-cols-2 gap-6 text-[10px]">
+                          <div className="grid grid-cols-2 gap-6 text-[11px]">
                             <div className="border-t border-dashed pt-2" style={{ borderColor: "#64748B" }}>
                               {locale === "ar" ? "توقيع الطرف الأول (غير واضح)" : "First Party Signature (Faded)"}
                             </div>
@@ -610,7 +610,7 @@ export function ClauseViewerDrawer({
                           >
                             <span
                               dir="ltr"
-                              className="font-mono-num absolute -top-2.5 end-2 rounded px-1.5 py-0.5 text-[9.5px] font-bold text-white"
+                              className="font-mono-num absolute -top-2.5 end-2 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white"
                               style={{ backgroundColor: "var(--risk)" }}
                             >
                               OCR 38% · {t(locale, "Blur", "ضبابية")}
@@ -623,7 +623,7 @@ export function ClauseViewerDrawer({
                           >
                             <span
                               dir="ltr"
-                              className="font-mono-num absolute -top-2.5 end-2 rounded px-1.5 py-0.5 text-[9.5px] font-bold text-white"
+                              className="font-mono-num absolute -top-2.5 end-2 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-white"
                               style={{ backgroundColor: "var(--risk)" }}
                             >
                               OCR 26% · {t(locale, "Stamp Obscured", "مطموس بالختم")}
@@ -632,7 +632,7 @@ export function ClauseViewerDrawer({
 
                           <div className="absolute inset-x-0 bottom-4 flex justify-center px-4">
                             <div
-                              className="rounded-md border px-3.5 py-2 text-center text-[11px] font-semibold shadow-sm"
+                              className="rounded-md border px-3.5 py-2 text-center text-[12px] font-semibold shadow-sm"
                               style={{
                                 backgroundColor: "rgba(255, 255, 255, 0.94)",
                                 borderColor: "var(--risk-border)",
@@ -754,7 +754,7 @@ export function ClauseViewerDrawer({
                         lang="ar"
                         className={`p-4 text-[14.5px] leading-relaxed ${cl.supersededBy ? "line-through opacity-60" : ""}`}
                       >
-                        <div className="mb-1.5 text-[11px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
+                        <div className="mb-1.5 text-[12px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
                           النص العربي {cl.governingLang === "ar" ? "· المُعتمد عند الاختلاف" : ""}
                         </div>
                         <p>{cl.textAr}</p>
@@ -764,7 +764,7 @@ export function ClauseViewerDrawer({
                         lang="en"
                         className={`p-4 text-[13.5px] leading-relaxed ${cl.supersededBy ? "line-through opacity-60" : ""}`}
                       >
-                        <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>
+                        <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>
                           English Text {cl.governingLang === "en" ? "· Governs" : ""}
                         </div>
                         <p>{cl.textEn}</p>
@@ -801,11 +801,11 @@ export function ClauseViewerDrawer({
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <FileText size={13} className="shrink-0 text-teal-400" />
-                  <span dir="ltr" className="font-mono-num truncate text-[11.5px] text-slate-100">
+                  <span dir="ltr" className="font-mono-num truncate text-[12.5px] text-slate-100">
                     {contract.counterparty.en.replace(/[^A-Za-z0-9]+/g, "_")}_Executed_{contract.startDate}.pdf
                   </span>
                 </div>
-                <div className="flex items-center gap-3 text-[11px]">
+                <div className="flex items-center gap-3 text-[12px]">
                   <span className="text-slate-400">
                     {t(locale, "2 Pages · Scanned & Signed", "صفحتان · نسخة موقّعة وممسوحة ضوئياً")}
                   </span>
@@ -818,7 +818,7 @@ export function ClauseViewerDrawer({
                     >
                       <Minus size={12} />
                     </button>
-                    <span dir="ltr" className="font-mono-num w-9 text-center text-[11px] text-slate-100">
+                    <span dir="ltr" className="font-mono-num w-9 text-center text-[12px] text-slate-100">
                       {zoomPct}%
                     </span>
                     <button
@@ -895,16 +895,16 @@ export function ClauseViewerDrawer({
                     {/* Official Paper Letterhead */}
                     <div className="relative flex items-start justify-between gap-4 border-b-2 border-double pb-4" style={{ borderColor: "#334155" }}>
                       <div>
-                        <div className="text-[11px] font-bold tracking-wide" style={{ color: "#0F3D5E" }}>
+                        <div className="text-[12px] font-bold tracking-wide" style={{ color: "#0F3D5E" }}>
                           {docLang === "ar" ? "شركة سواري للخدمات المدارة" : "SAWARI MANAGED SERVICES LLC"}
                         </div>
-                        <div className="mt-0.5 text-[10px]" style={{ color: "#64748B" }}>
+                        <div className="mt-0.5 text-[11px]" style={{ color: "#64748B" }}>
                           {docLang === "ar"
                             ? "الرياض — المملكة العربية السعودية · س.ت 1010648291"
                             : "Riyadh, Kingdom of Saudi Arabia · CR 1010648291"}
                         </div>
                       </div>
-                      <div className="text-end text-[10px]" style={{ color: "#475569" }}>
+                      <div className="text-end text-[11px]" style={{ color: "#475569" }}>
                         <div dir="ltr" className="font-mono-num font-semibold">{certId}</div>
                         <div className="mt-0.5">
                           {docLang === "ar"
@@ -916,13 +916,13 @@ export function ClauseViewerDrawer({
 
                     {/* Formal Centered Title */}
                     <div className="relative mt-6 text-center">
-                      <div className="text-[11.5px] font-semibold" style={{ color: "#475569" }}>
+                      <div className="text-[12.5px] font-semibold" style={{ color: "#475569" }}>
                         {docLang === "ar" ? "بسم الله الرحمن الرحيم" : "COMMERCIAL SERVICE AGREEMENT"}
                       </div>
                       <h3 className="mt-1.5 text-lg font-bold underline decoration-slate-400/70 underline-offset-4">
                         {docLang === "ar" ? contract.title.ar : contract.title.en}
                       </h3>
-                      <div className="mt-1 text-[11px]" style={{ color: "#64748B" }}>
+                      <div className="mt-1 text-[12px]" style={{ color: "#64748B" }}>
                         {docLang === "ar"
                           ? `التصنيف: ${formatCategory(contract.category, "ar", contract.categoryLabel)} · مبرم في مدينة الرياض`
                           : `Category: ${formatCategory(contract.category, "en", contract.categoryLabel)} · Executed in Riyadh`}
@@ -1023,7 +1023,7 @@ export function ClauseViewerDrawer({
 
                     {/* Page 1 Footer */}
                     <div
-                      className="relative mt-8 flex items-center justify-between border-t pt-3 text-[10px]"
+                      className="relative mt-8 flex items-center justify-between border-t pt-3 text-[11px]"
                       style={{ borderColor: "#CBD5E1", color: "#64748B" }}
                     >
                       <span>{docLang === "ar" ? "الأحرف الأولى للطرفين: ن.ق / م.ط" : "Initials: N.Q / M.T"}</span>
@@ -1063,7 +1063,7 @@ export function ClauseViewerDrawer({
 
                     {/* Running Page 2 Header */}
                     <div
-                      className="relative flex items-center justify-between border-b pb-2.5 text-[10px]"
+                      className="relative flex items-center justify-between border-b pb-2.5 text-[11px]"
                       style={{ borderColor: "#CBD5E1", color: "#64748B" }}
                     >
                       <span>{docLang === "ar" ? contract.title.ar : contract.title.en}</span>
@@ -1110,7 +1110,7 @@ export function ClauseViewerDrawer({
 
                     {/* Authentic Signatures + Circular Blue Ink Corporate Stamp + Signit DGA QR Seal */}
                     <div className="relative mt-9 border-t-2 border-double pt-6" style={{ borderColor: "#475569" }}>
-                      <div className="mb-4 text-center text-[11px] font-bold" style={{ color: "#334155" }}>
+                      <div className="mb-4 text-center text-[12px] font-bold" style={{ color: "#334155" }}>
                         {docLang === "ar"
                           ? "وإثباتاً لما تقدم، وقّع الطرفان وخَتما هذه الاتفاقية بتاريخ سريانها الموضح أعلاه:"
                           : "IN WITNESS WHEREOF, the Parties have duly signed and stamped this Agreement as of the Effective Date:"}
@@ -1119,10 +1119,10 @@ export function ClauseViewerDrawer({
                       <div className="relative grid grid-cols-2 gap-6 pt-2">
                         {/* Party 1 Signature + Blue Circular Stamp */}
                         <div className="relative">
-                          <div className="text-[11px] font-bold" style={{ color: "#0F172A" }}>
+                          <div className="text-[12px] font-bold" style={{ color: "#0F172A" }}>
                             {docLang === "ar" ? "عن الطرف الأول (سواري للخدمات المدارة)" : "For First Party (Sawari Managed Services)"}
                           </div>
-                          <div className="mt-1 text-[10.5px]" style={{ color: "#475569" }}>
+                          <div className="mt-1 text-[11.5px]" style={{ color: "#475569" }}>
                             {docLang === "ar" ? "الاسم: نورة القحطاني · المستشارة القانونية" : "Name: Noura Al-Qahtani · General Counsel"}
                           </div>
                           {/* Handwritten Ink Signature Path 1 */}
@@ -1145,7 +1145,7 @@ export function ClauseViewerDrawer({
                               opacity="0.65"
                             />
                           </svg>
-                          <div className="mt-1 border-t border-dashed pt-1 text-[10px]" style={{ borderColor: "#94A3B8", color: "#64748B" }}>
+                          <div className="mt-1 border-t border-dashed pt-1 text-[11px]" style={{ borderColor: "#94A3B8", color: "#64748B" }}>
                             {docLang === "ar" ? `تاريخ التوقيع: ${contract.startDate}` : `Signed: ${contract.startDate}`}
                           </div>
 
@@ -1176,10 +1176,10 @@ export function ClauseViewerDrawer({
 
                         {/* Party 2 Signature */}
                         <div className="relative">
-                          <div className="text-[11px] font-bold" style={{ color: "#0F172A" }}>
+                          <div className="text-[12px] font-bold" style={{ color: "#0F172A" }}>
                             {docLang === "ar" ? `عن الطرف الثاني (${contract.counterparty.ar})` : `For Second Party (${contract.counterparty.en})`}
                           </div>
-                          <div className="mt-1 text-[10.5px]" style={{ color: "#475569" }}>
+                          <div className="mt-1 text-[11.5px]" style={{ color: "#475569" }}>
                             {docLang === "ar" ? "المفوّض بالتوقيع · الإدارة التنفيذية" : "Authorized Signatory · Executive Management"}
                           </div>
                           {/* Handwritten Ink Signature Path 2 */}
@@ -1202,7 +1202,7 @@ export function ClauseViewerDrawer({
                               opacity="0.55"
                             />
                           </svg>
-                          <div className="mt-1 border-t border-dashed pt-1 text-[10px]" style={{ borderColor: "#94A3B8", color: "#64748B" }}>
+                          <div className="mt-1 border-t border-dashed pt-1 text-[11px]" style={{ borderColor: "#94A3B8", color: "#64748B" }}>
                             {docLang === "ar" ? `تاريخ التوقيع: ${contract.startDate}` : `Signed: ${contract.startDate}`}
                           </div>
                         </div>
@@ -1210,7 +1210,7 @@ export function ClauseViewerDrawer({
 
                       {/* Bottom Electronic Seal Strip (Signit DGA Audit Footer) */}
                       <div
-                        className="mt-6 flex items-center justify-between gap-3 border-t pt-3 text-[10px]"
+                        className="mt-6 flex items-center justify-between gap-3 border-t pt-3 text-[11px]"
                         style={{ borderColor: "#CBD5E1", color: "#475569" }}
                       >
                         <div className="flex items-center gap-2.5">
@@ -1235,7 +1235,7 @@ export function ClauseViewerDrawer({
                                 ? "مُوثّق إلكترونياً عبر منصة Signit (مرخّص من هيئة الحكومة الرقمية)"
                                 : "Digitally Sealed via Signit (DGA-Licensed Trust Service)"}
                             </div>
-                            <div dir="ltr" className="font-mono-num text-[9.5px]" style={{ color: "#64748B" }}>
+                            <div dir="ltr" className="font-mono-num text-[10.5px]" style={{ color: "#64748B" }}>
                               SHA-256 Ref: {certId} · OCR {Math.round((contract.ocrConfidence ?? 0.96) * 100)}%
                             </div>
                           </div>

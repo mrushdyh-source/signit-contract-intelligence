@@ -62,7 +62,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                 }}
               >
                 <span>{t(locale, tb.en, tb.ar)}</span>
-                <span dir="ltr" className="font-mono-num text-[10.5px] opacity-75">
+                <span dir="ltr" className="font-mono-num text-[11.5px] opacity-75">
                   {tb.count}
                 </span>
               </button>
@@ -103,9 +103,8 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
             <thead style={{ backgroundColor: "var(--ground)", color: "var(--ink-muted)" }}>
               <tr className="border-b">
                 <th className="px-6 py-3 text-start font-semibold">{t(locale, "Counterparty & Agreement", "الطرف المتعاقد والعقد")}</th>
-                <th className="px-4 py-3 text-start font-semibold">{t(locale, "Type", "التصنيف")}</th>
                 <th className="px-4 py-3 text-start font-semibold">{t(locale, "Annual Value", "القيمة السنوية")}</th>
-                <th className="px-4 py-3 text-start font-semibold">{t(locale, "Governing / Residency", "النص الحاكم وموقع البيانات")}</th>
+                <th className="whitespace-nowrap px-4 py-3 text-start font-semibold">{t(locale, "Governing / Residency", "النص الحاكم وموقع البيانات")}</th>
                 <th className="px-4 py-3 text-start font-semibold">{t(locale, "Notice Cutoff", "آخر موعد للإشعار")}</th>
                 <th className="px-4 py-3 text-start font-semibold">{t(locale, "Status", "الحالة")}</th>
                 <th className="px-6 py-3 text-end font-semibold">{t(locale, "Open", "الإجراء")}</th>
@@ -130,30 +129,28 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                     className="cursor-pointer transition-colors hover:bg-[var(--row-hover)]"
                   >
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="font-semibold" style={{ color: "var(--ink)" }}>
                           {t(locale, c.counterparty.en, c.counterparty.ar)}
                         </span>
+                        <span
+                          className="whitespace-nowrap rounded px-2 py-0.5 text-[11.5px] font-medium"
+                          style={{
+                            backgroundColor: c.direction === "revenue" ? "var(--accent-tint)" : "var(--surface)",
+                            color: c.direction === "revenue" ? "var(--accent)" : "var(--ink-muted)",
+                          }}
+                        >
+                          {c.direction === "revenue" ? t(locale, "Customer", "عميل") : t(locale, "Vendor", "مورّد")}
+                        </span>
                         {c.amendsContractId && (
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                          <span className="whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
                             {t(locale, `Amends ${c.amendsContractId}`, "ملحق تعديل")}
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                      <div className="mt-0.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                         {formatCategory(c.category, locale, c.categoryLabel)} · {t(locale, c.title.en, c.title.ar)}
                       </div>
-                    </td>
-                    <td className="px-4 py-4">
-                      <span
-                        className="rounded px-2 py-0.5 text-[10.5px] font-medium"
-                        style={{
-                          backgroundColor: c.direction === "revenue" ? "var(--accent-tint)" : "var(--surface)",
-                          color: c.direction === "revenue" ? "var(--accent)" : "var(--ink-muted)",
-                        }}
-                      >
-                        {c.direction === "revenue" ? t(locale, "Customer", "عميل") : t(locale, "Vendor", "مورّد")}
-                      </span>
                     </td>
                     <td className="px-4 py-4">
                       {c.verificationState === "excluded_scan" ? (
@@ -161,7 +158,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                           <div className="font-semibold" style={{ color: "var(--risk)" }}>
                             <SarAmount amount={c.excludedMaterialitySar ?? 0} locale={locale} />
                           </div>
-                          <div className="text-[10.5px]" style={{ color: "var(--ink-subtle)" }}>
+                          <div className="text-[11.5px]" style={{ color: "var(--ink-subtle)" }}>
                             {t(locale, "Excluded from totals", "مستبعد من المجاميع")}
                           </div>
                         </div>
@@ -176,26 +173,26 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                       )}
                     </td>
                     <td className="px-4 py-4">
-                      <div className="font-medium">
+                      <div className="whitespace-nowrap font-medium">
                         {c.governingLang === "unreadable"
                           ? t(locale, "Unreadable OCR", "ملف غير واضح")
                           : `${c.governingLang === "ar" ? t(locale, "Arabic", "العربي") : t(locale, "English", "الإنجليزي")} (${formatClauseRef(c.precedenceClause, locale)})`}
                         {hasMismatch && (
-                          <span className="ms-1.5 font-semibold" style={{ color: "var(--risk)" }}>
-                            · {t(locale, "Mismatch", "اختلاف لغوي")}
+                          <span className="block font-semibold" style={{ color: "var(--risk)" }}>
+                            {t(locale, "Mismatch", "اختلاف لغوي")}
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-[11px]" style={{ color: c.dataResidency === "outside_ksa" ? "var(--risk)" : "var(--ink-muted)" }}>
+                      <div className="mt-0.5 text-[12px]" style={{ color: c.dataResidency === "outside_ksa" ? "var(--risk)" : "var(--ink-muted)" }}>
                         {residencyText}
                       </div>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="whitespace-nowrap px-4 py-4">
                       <div dir="ltr" className="font-mono-num inline-block font-medium">
                         {c.noticeCutoffDate ?? "—"}
                       </div>
                       {c.noticeCutoffHijri && (
-                        <div dir="ltr" className="font-mono-num text-[10.5px]" style={{ color: "var(--caution)" }}>
+                        <div dir="ltr" className="font-mono-num text-[11.5px]" style={{ color: "var(--caution)" }}>
                           {c.noticeCutoffHijri}
                         </div>
                       )}
@@ -219,7 +216,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                           </span>
                           {c.reScanRequestedTo?.status && (
                             <div
-                              className="mt-0.5 text-[10.5px] font-medium"
+                              className="mt-0.5 text-[11.5px] font-medium"
                               style={{
                                 color:
                                   c.reScanRequestedTo.status === "in_progress"
@@ -245,7 +242,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                           <button
                             type="button"
                             onClick={() => verifyContract(c.id)}
-                            className="whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold hover:bg-[var(--verified-tint)]"
+                            className="whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--verified-tint)]"
                             style={{ borderColor: "var(--verified-border)", color: "var(--verified)" }}
                           >
                             {t(locale, "Confirm Data", "تأكيد البيانات")}
@@ -256,7 +253,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                             type="button"
                             data-testid={`vault-rescan-${c.id}`}
                             onClick={() => onOpenRescan(c)}
-                            className="whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                            className="whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-semibold transition-colors"
                             style={
                               c.reScanRequested
                                 ? {
@@ -283,7 +280,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                         <button
                           type="button"
                           onClick={() => onOpenClauseViewer(c, c.clauses[0]?.clauseNumber)}
-                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--ground)]"
+                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-medium hover:bg-[var(--ground)]"
                           style={{ borderColor: "var(--hairline-strong)" }}
                         >
                           <FileText size={12} strokeWidth={1.6} />

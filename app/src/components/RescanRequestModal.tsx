@@ -176,7 +176,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
           {contract.reScanRequestedTo?.status && !sentResult && (
             <div
               data-testid="rescan-live-status"
-              className="mb-4 rounded-md border px-3 py-2 text-[11.5px] font-medium"
+              className="mb-4 rounded-md border px-3 py-2 text-[12.5px] font-medium"
               style={{
                 borderColor:
                   contract.reScanRequestedTo.status === "uploaded_clean"
@@ -275,7 +275,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
               />
 
               {error && (
-                <div className="text-[11px] font-medium" style={{ color: "var(--risk)" }}>
+                <div className="text-[12px] font-medium" style={{ color: "var(--risk)" }}>
                   {error}
                 </div>
               )}
@@ -283,7 +283,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
               {sentResult && (
                 <div
                   data-testid="rescan-sent-banner"
-                  className="rounded-md border p-3 text-[11.5px] leading-relaxed"
+                  className="rounded-md border p-3 text-[12.5px] leading-relaxed"
                   style={{
                     borderColor: sentResult.delivered ? "var(--verified-border)" : "var(--caution-border)",
                     backgroundColor: sentResult.delivered ? "var(--verified-tint)" : "var(--caution-tint)",
@@ -353,11 +353,11 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
                     <CheckCircle2 size={15} strokeWidth={1.7} />
                     {t(locale, "Clean Signed Copy Ready in Signit Vault", "نسخة أصلية واضحة جاهزة في خزينة Signit")}
                   </div>
-                  <span className="font-mono-num rounded bg-white px-2 py-0.5 text-[10.5px] font-semibold" style={{ color: "var(--verified)" }}>
+                  <span className="font-mono-num rounded bg-white px-2 py-0.5 text-[11.5px] font-semibold" style={{ color: "var(--verified)" }}>
                     OCR 98%
                   </span>
                 </div>
-                <div className="mt-2 space-y-1 text-[11.5px]" style={{ color: "var(--ink)" }}>
+                <div className="mt-2 space-y-1 text-[12.5px]" style={{ color: "var(--ink)" }}>
                   <div>
                     {t(locale, "Counterparty:", "الطرف المتعاقد:")}{" "}
                     <span className="font-semibold">{t(locale, contract.counterparty.en, contract.counterparty.ar)}</span>

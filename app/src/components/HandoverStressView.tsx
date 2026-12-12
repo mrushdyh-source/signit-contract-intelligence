@@ -146,13 +146,13 @@ function PromiseBox({ cell, locale }: { cell: PromiseCell; locale: "en" | "ar" }
         backgroundColor: gap ? "var(--risk-tint)" : cell.state === "ok" ? "#FFFFFF" : "var(--ground)",
       }}
     >
-      <div className="flex items-center justify-between gap-1 text-[10.5px] font-semibold" style={{ color: gap ? "var(--risk)" : "var(--ink-subtle)" }}>
+      <div className="flex items-center justify-between gap-1 text-[11.5px] font-semibold" style={{ color: gap ? "var(--risk)" : "var(--ink-subtle)" }}>
         <span>{cell.label}</span>
         {gap && <AlertTriangle size={11} strokeWidth={2} />}
         {cell.state === "ok" && <CheckCircle2 size={11} strokeWidth={1.8} style={{ color: "var(--verified)" }} />}
       </div>
       {cell.state === "na" ? (
-        <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+        <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
           {t(locale, "Not stated", "غير مذكور")}
         </div>
       ) : (
@@ -383,7 +383,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
             {pendingLinkCount > 0 && (
               <span
                 dir="ltr"
-                className="font-mono-num rounded px-1.5 py-0.5 text-[10px]"
+                className="font-mono-num rounded px-1.5 py-0.5 text-[11px]"
                 style={{
                   backgroundColor: subTab === "dependencies" ? "rgba(255,255,255,0.16)" : "var(--caution-tint)",
                   color: subTab === "dependencies" ? "#FFFFFF" : "var(--caution)",
@@ -421,7 +421,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
             {needsReviewContracts.length > 0 && (
               <span
                 dir="ltr"
-                className="font-mono-num rounded px-1.5 py-0.5 text-[10px]"
+                className="font-mono-num rounded px-1.5 py-0.5 text-[11px]"
                 style={{
                   backgroundColor: subTab === "triage" ? "rgba(255,255,255,0.16)" : "var(--surface)",
                   color: subTab === "triage" ? "#FFFFFF" : "var(--ink-muted)",
@@ -505,10 +505,10 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                     }}
                   >
                     <span>{t(locale, v.counterparty.en, v.counterparty.ar)}</span>
-                    <span dir="ltr" className="font-mono-num text-[11px] opacity-75">{count}</span>
+                    <span dir="ltr" className="font-mono-num text-[12px] opacity-75">{count}</span>
                     {gaps > 0 && (
                       <span
-                        className="font-mono-num rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                        className="font-mono-num rounded px-1.5 py-0.5 text-[11px] font-semibold"
                         style={{
                           backgroundColor: active ? "rgba(248,113,113,0.22)" : "var(--risk-tint)",
                           color: active ? "#FCA5A5" : "var(--risk)",
@@ -563,7 +563,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
           </div>
 
           {/* 3. How to read the boxes, once */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b px-6 py-2.5 text-[11.5px]" style={{ color: "var(--ink-muted)" }}>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b px-6 py-2.5 text-[12.5px]" style={{ color: "var(--ink-muted)" }}>
             <span>
               {t(
                 locale,
@@ -598,7 +598,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                   <div key={link.id}>
                     {(startsGaps || startsCovered) && (
                       <div
-                        className="border-b px-6 py-1.5 text-[11px] font-semibold"
+                        className="border-b px-6 py-1.5 text-[12px] font-semibold"
                         style={{
                           backgroundColor: startsGaps ? "var(--risk-tint)" : "var(--verified-tint)",
                           color: startsGaps ? "var(--risk)" : "var(--verified)",
@@ -620,7 +620,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                             {downstream ? t(locale, downstream.counterparty.en, downstream.counterparty.ar) : link.downstreamContractId}
                           </div>
                           {downstream && (
-                            <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                            <div className="mt-0.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                               <SarAmount amount={downstream.annualSar} locale={locale} perYear /> ·{" "}
                               {t(locale, downstream.title.en, downstream.title.ar)}
                             </div>
@@ -649,7 +649,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                             </>
                           ) : (
                             <span
-                              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold"
                               style={{
                                 backgroundColor: link.status === "confirmed" ? "var(--verified-tint)" : "var(--surface)",
                                 color: link.status === "confirmed" ? "var(--verified)" : "var(--ink-muted)",
@@ -818,7 +818,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                       <div className="mt-1 inline-block text-2xl font-semibold" style={{ color: "var(--risk)" }} data-testid="cfo-downstream-sar">
                         <SarAmount amount={stress.confirmedDownstreamSar} locale={locale} />
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                         <span>{stress.dependentCustomerCount} {t(locale, "confirmed contracts", "عقود مؤكدة")}</span>
                         {stress.pendingDownstreamSar > 0 && (
                           <span className="inline-flex items-center gap-1">
@@ -845,7 +845,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                           <SarAmount amount={stress.cfoRecoverySarMax} locale={locale} />
                         )}
                       </div>
-                      <div className="mt-1 text-[11px] font-medium" style={{ color: "var(--caution)" }} data-testid="cfo-recovery-label">
+                      <div className="mt-1 text-[12px] font-medium" style={{ color: "var(--caution)" }} data-testid="cfo-recovery-label">
                         <RichRiyalText text={t(locale, stress.cfoRecoveryStatusLabel.en, stress.cfoRecoveryStatusLabel.ar)} />
                       </div>
                     </div>
@@ -866,7 +866,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                         <span>
                           <span className="font-medium">{t(locale, row.counterpartyEn, row.counterpartyAr)}</span>
                           {row.linkStatus === "pending" && (
-                            <span className="ms-2 text-[11px]" style={{ color: "var(--caution)" }}>
+                            <span className="ms-2 text-[12px]" style={{ color: "var(--caution)" }}>
                               ({t(locale, "Pending confirmation", "بانتظار الاعتماد")})
                             </span>
                           )}
@@ -925,7 +925,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                 )}
                               </span>
                             </div>
-                            <p className="mt-1 text-[11.5px]" style={{ color: "var(--ink-muted)" }}>
+                            <p className="mt-1 text-[12.5px]" style={{ color: "var(--ink-muted)" }}>
                               <RichRiyalText
                                 text={
                                   r === "B"
@@ -989,7 +989,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                   amountSar: c.annualSar,
                                 })
                               }
-                              className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1 text-[11px] font-semibold hover:bg-[var(--ground)]"
+                              className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--ground)]"
                               style={{ borderColor: "var(--hairline-strong)", color: "var(--ink)" }}
                             >
                               <UserPlus size={11} strokeWidth={1.6} />
@@ -1013,7 +1013,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                       <div className="font-semibold" style={{ color: "var(--verified)" }}>
                         {t(locale, `KSA-Only (${residencyGroups.ksaOnly.length} contracts)`, `داخل المملكة (${residencyGroups.ksaOnly.length} عقود)`)}
                       </div>
-                      <div className="mt-1 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                      <div className="mt-1 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                         {residencyGroups.ksaOnly.map((c) => t(locale, c.counterparty.en, c.counterparty.ar)).join(" · ")}
                       </div>
                     </div>
@@ -1025,7 +1025,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                           `لا ينطبق (${residencyGroups.silentOrNa.length}) · غير مقروء (${residencyGroups.unreadable.length})`
                         )}
                       </div>
-                      <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                      <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                         {[...residencyGroups.silentOrNa, ...residencyGroups.unreadable].map((c) => t(locale, c.counterparty.en, c.counterparty.ar)).join(" · ")}
                       </div>
                     </div>
@@ -1049,7 +1049,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                           <div className="font-semibold" style={{ color: "var(--ink)" }}>
                             {t(locale, r.contract.counterparty.en, r.contract.counterparty.ar)}
                           </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                             <span dir="ltr" className="font-mono-num">{r.contract.noticeCutoffDate}</span>
                             <span>· {locale === "ar" ? `${r.daysLeft} يوماً` : `${r.daysLeft}d left`}</span>
                             {r.hasMismatch && (
@@ -1070,7 +1070,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                               <div className="font-semibold" style={{ color: "var(--risk)" }}>
                                 <SarAmount amount={r.hikeSar} locale={locale} />
                               </div>
-                              <div className="text-[10.5px]" style={{ color: "var(--ink-subtle)" }}>
+                              <div className="text-[11.5px]" style={{ color: "var(--ink-subtle)" }}>
                                 {t(locale, `+${r.upliftPct}% × ${r.years}y`, `زيادة ${r.upliftPct}% × ${r.years} سنوات`)}
                               </div>
                             </div>
@@ -1090,7 +1090,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                 dueDate: r.contract.noticeCutoffDate ?? undefined,
                               })
                             }
-                            className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold hover:bg-[var(--ground)]"
+                            className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--ground)]"
                             style={{ borderColor: "var(--hairline-strong)", color: "var(--ink)" }}
                           >
                             <UserPlus size={11} strokeWidth={1.6} />
@@ -1130,7 +1130,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                               {" ← "}
                               {t(locale, g.vendor.counterparty.en, g.vendor.counterparty.ar)}
                             </div>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                               <span>{t(locale, "Customer cap", "سقف العميل")}</span>
                               <SarAmount amount={g.customerCapSar} locale={locale} />
                               <span>· {t(locale, "Vendor cap", "سقف المورّد")}</span>
@@ -1140,7 +1140,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                           <div className="flex shrink-0 items-center gap-3">
                             <div className="text-end font-semibold" style={{ color: "var(--risk)" }}>
                               <SarAmount amount={g.uncoveredSar} locale={locale} />
-                              <div className="text-[10.5px] font-normal" style={{ color: "var(--ink-subtle)" }}>
+                              <div className="text-[11.5px] font-normal" style={{ color: "var(--ink-subtle)" }}>
                                 {t(locale, "uncovered", "غير مغطّى")}
                               </div>
                             </div>
@@ -1159,7 +1159,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                   amountSar: g.uncoveredSar,
                                 })
                               }
-                              className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1.5 text-[11px] font-semibold hover:bg-[var(--ground)]"
+                              className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1.5 text-[12px] font-semibold hover:bg-[var(--ground)]"
                               style={{ borderColor: "var(--hairline-strong)", color: "var(--ink)" }}
                             >
                               <UserPlus size={12} strokeWidth={1.6} />
@@ -1237,7 +1237,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
 
                   {/* Quick 1-click scenario examples */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-medium" style={{ color: "var(--ink-subtle)" }}>
+                    <span className="text-[12px] font-medium" style={{ color: "var(--ink-subtle)" }}>
                       {t(locale, "Try a scenario:", "جرّب سيناريو جاهزاً:")}
                     </span>
                     {scenarioSuggestions.map((preset) => {
@@ -1251,7 +1251,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                             setCustomScenario(label);
                             void executeCustomScenario(label);
                           }}
-                          className="rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors hover:bg-[var(--ground)] disabled:opacity-50"
+                          className="rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors hover:bg-[var(--ground)] disabled:opacity-50"
                           style={{ borderColor: "var(--hairline-strong)", color: "var(--ink)" }}
                         >
                           {label}
@@ -1279,7 +1279,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                         <div className="font-medium" style={{ color: "var(--ink)" }}>
                           {t(locale, customResult.data.scenarioSummaryEn, customResult.data.scenarioSummaryAr)}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                        <div className="flex items-center gap-2 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                           <span
                             className="rounded px-2 py-0.5 font-semibold"
                             style={{
@@ -1326,7 +1326,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                   <p style={{ color: "var(--ink-muted)" }}>{t(locale, a.impactSummaryEn, a.impactSummaryAr)}</p>
                                   {a.quotedExcerpt && (
                                     <p
-                                      className="rounded border-s-2 px-2.5 py-1 text-[11px]"
+                                      className="rounded border-s-2 px-2.5 py-1 text-[12px]"
                                       style={{
                                         borderColor: "var(--hairline-strong)",
                                         backgroundColor: "var(--ground)",
@@ -1352,7 +1352,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                                           bodyAr: a.impactSummaryAr,
                                         })
                                       }
-                                      className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-semibold hover:bg-[var(--ground)]"
+                                      className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--ground)]"
                                       style={{ borderColor: "var(--hairline-strong)", color: "var(--ink)" }}
                                     >
                                       <UserPlus size={11} strokeWidth={1.6} />
@@ -1374,7 +1374,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                         </div>
                       )}
 
-                      <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                      <div className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                         {t(locale, customResult.data.disclaimerEn, customResult.data.disclaimerAr)}
                       </div>
                     </div>
@@ -1422,12 +1422,12 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                     <div className="font-semibold" style={{ color: "var(--ink)" }}>
                       {t(locale, c.counterparty.en, c.counterparty.ar)}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                       <span>{t(locale, c.title.en, c.title.ar)}</span>
                       <span>·</span>
                       <SarAmount amount={c.annualSar} locale={locale} perYear />
                     </div>
-                    <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: "var(--caution)" }}>
+                    <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium" style={{ color: "var(--caution)" }}>
                       <AlertTriangle size={12} strokeWidth={1.7} className="shrink-0" />
                       <span>{getReviewReason(c, locale)}</span>
                     </div>

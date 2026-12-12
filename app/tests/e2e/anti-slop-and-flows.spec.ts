@@ -13,6 +13,7 @@ const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 test.describe("Phase 4 — Anti-Slop Visual Audit, Cross-Persona E2E & Screenshot Capture", () => {
   test("1. Landing page & Login screen render cleanly (LTR + RTL), 0 emojis, 0 overflow, capture shots 00 & 01", async ({ page }) => {
     await page.goto("/");
+    await page.getByTestId("locale-toggle-landing").click(); // the site opens in Arabic; these steps start in English
     await expect(page.getByTestId("landing-page")).toBeVisible();
 
     const landingText = await page.locator("body").innerText();
@@ -56,6 +57,7 @@ test.describe("Phase 4 — Anti-Slop Visual Audit, Cross-Persona E2E & Screensho
 
   test("2. Cross-persona live state mutation & 3 distinct role dashboards", async ({ page }) => {
     await page.goto("/");
+    await page.getByTestId("locale-toggle-landing").click(); // the site opens in Arabic; these steps start in English
     await page.getByTestId("launch-workspace-cta").click();
     await page.getByTestId("login-as-noura").click();
     await expect(page.getByTestId("view-overview")).toBeVisible();
@@ -166,7 +168,7 @@ test.describe("Phase 4 — Anti-Slop Visual Audit, Cross-Persona E2E & Screensho
 
     // 1. Noura Arabic Legal Dashboard
     await page.goto("/");
-    await page.getByTestId("locale-toggle-landing").click();
+    // The site opens in Arabic by default.
     await page.getByTestId("launch-workspace-cta").click();
     await page.getByTestId("login-as-noura").click();
     await expect(page.getByTestId("dashboard-noura")).toBeVisible();
@@ -230,7 +232,7 @@ test.describe("Phase 4 — Anti-Slop Visual Audit, Cross-Persona E2E & Screensho
   test("4. Interactive Email Dispatch form (RTL), API security gate & Vercel ?dispatchSync handoff", async ({ page, request }) => {
     // 1. Open custom assignee email form in Actions Queue (Arabic RTL) & verify zero overflow
     await page.goto("/");
-    await page.getByTestId("locale-toggle-landing").click();
+    // The site opens in Arabic by default.
     await page.getByTestId("launch-workspace-cta").click();
     await page.getByTestId("login-as-noura").click();
     await page.getByTestId("nav-tab-actions").click();
@@ -303,5 +305,19 @@ test.describe("Phase 4 — Anti-Slop Visual Audit, Cross-Persona E2E & Screensho
     await page.getByTestId("clause-viewer-drawer").getByLabel("Close clause viewer").click();
     await page.getByTestId("nav-tab-portfolio").click();
     await expect(page.getByTestId("view-portfolio-time")).toContainText("17,860,000");
+  });
+
+  test("5. Today: a decision made by Legal reaches Procurement's Today screen", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("launch-workspace-cta").click(); // Arabic by default
+    await page.getByTestId("login-as-noura").click();
+    await expect(page.getByTestId("today-mismatch")).toBeVisible();
+    await page.getByTestId("today-mismatch").getByRole("button", { name: "اعتماد الموعد العربي" }).click();
+    await expect(page.getByTestId("today-progress")).toContainText("تم 1 من 4");
+
+    await page.getByTestId("profile-menu-btn").click();
+    await page.getByTestId("switch-account-khalid").click();
+    await expect(page.getByTestId("handoff-notice")).toContainText("من نورة");
+    await expect(page.getByTestId("handoff-notice")).toContainText("20 يناير 2027");
   });
 });

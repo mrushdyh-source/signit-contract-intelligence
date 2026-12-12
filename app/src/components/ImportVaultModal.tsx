@@ -205,7 +205,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
               {o.fileName}
             </span>
           </span>
-          <span dir="ltr" className="font-mono-num shrink-0 text-[11px] font-normal" style={{ color: "var(--ink-muted)" }}>
+          <span dir="ltr" className="font-mono-num shrink-0 text-[12px] font-normal" style={{ color: "var(--ink-muted)" }}>
             {o.result.meta.model.replace("openai/", "")} · {(o.result.meta.latencyMs / 1000).toFixed(1)}s
           </span>
         </div>
@@ -236,7 +236,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                 [t(locale, "Ends", "تاريخ الانتهاء"), c.endDate ? fmtDate(c.endDate) : t(locale, "Not stated", "غير مذكور")],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                  <dt className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                     {k}
                   </dt>
                   <dd className="font-mono-num font-semibold">{v}</dd>
@@ -489,7 +489,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                     {t(locale, "Upload your contracts: click or drop one or more PDFs here (up to 3 MB each)", "ارفع عقودك: اضغط أو أسقط ملف PDF واحداً أو أكثر هنا (حتى 3 ميجابايت للملف)")}
                   </span>
                 </button>
-                <p className="mt-1.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                <p className="mt-1.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                   {t(
                     locale,
                     "Choose your files, then confirm. The window closes and the AI reads every file in the background; the system then connects the contracts to each other and to your portfolio.",
@@ -532,7 +532,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
               </div>
 
               <details>
-                <summary className="cursor-pointer text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                <summary className="cursor-pointer text-[12px]" style={{ color: "var(--ink-muted)" }}>
                   {t(locale, "Paste contract text instead", "الصق نص العقد بدلاً من ذلك")}
                 </summary>
                 <textarea
@@ -587,7 +587,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
 
           {uploadNote && (
             <div
-              className="mt-4 whitespace-pre-line rounded-md border px-3 py-2 text-[11px]"
+              className="mt-4 whitespace-pre-line rounded-md border px-3 py-2 text-[12px]"
               style={{ backgroundColor: "var(--caution-tint)", borderColor: "var(--caution-border)", color: "var(--caution)" }}
               data-testid="upload-note"
             >

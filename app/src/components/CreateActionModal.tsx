@@ -382,7 +382,7 @@ export function CreateActionModal({ open, draft, onClose, onCreated }: Props) {
 
               {/* Owner & Email Dispatch */}
               <div className="rounded-lg border p-3.5" style={{ borderColor: "var(--hairline)", backgroundColor: "var(--ground)" }}>
-                <div className="mb-2 flex items-center gap-1.5 text-[11.5px] font-semibold" style={{ color: "var(--ink)" }}>
+                <div className="mb-2 flex items-center gap-1.5 text-[12.5px] font-semibold" style={{ color: "var(--ink)" }}>
                   <Mail size={13} strokeWidth={1.6} style={{ color: "var(--accent)" }} />
                   {t(locale, "Assign Owner & Notify via Email", "تعيين المسؤول وإرسال إشعار بالبريد الإلكتروني")}
                 </div>
@@ -419,7 +419,7 @@ export function CreateActionModal({ open, draft, onClose, onCreated }: Props) {
               </div>
 
               {error && (
-                <div className="text-[11.5px] font-medium" style={{ color: "var(--risk)" }}>
+                <div className="text-[12.5px] font-medium" style={{ color: "var(--risk)" }}>
                   {error}
                 </div>
               )}

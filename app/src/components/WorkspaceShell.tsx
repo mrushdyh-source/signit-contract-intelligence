@@ -15,7 +15,6 @@ import {
   Pin,
   RotateCcw,
   Search,
-  ShieldCheck,
   User,
 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
@@ -411,7 +410,7 @@ export function WorkspaceShell() {
     icon: typeof Clock;
     badge?: number;
   }> = [
-    { id: "overview", en: "Overview", ar: "الرئيسية", icon: LayoutDashboard },
+    { id: "overview", en: "Today", ar: "اليوم", icon: LayoutDashboard },
     { id: "portfolio", en: "Renewals & Timeline", ar: "التجديدات والمواعيد", icon: Clock, badge: needsReviewCount },
     { id: "handover", en: "Dependencies & Risk", ar: "ترابط العقود والمخاطر", icon: Activity, badge: pendingLinksCount },
     { id: "contracts", en: "Contracts", ar: "سجل العقود", icon: FolderKanban, badge: contracts.length },
@@ -447,23 +446,23 @@ export function WorkspaceShell() {
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-sm font-semibold text-white">Signit</span>
                   <span
-                    className="rounded px-1.5 py-0.5 text-[9.5px] font-semibold"
+                    className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
                     style={{ backgroundColor: "rgba(45,212,191,0.14)", color: "#2DD4BF" }}
                   >
                     {t(locale, "AI", "ذكي")}
                   </span>
                 </div>
-                <div className="truncate text-[10.5px]" style={{ color: "var(--rail-subtle)" }}>
+                <div className="truncate text-[11.5px]" style={{ color: "var(--rail-subtle)" }}>
                   {t(locale, "Post-Signature Intelligence", "ذكاء ما بعد التوقيع")}
                 </div>
               </div>
             </div>
             <div
               data-testid="workspace-tenant-badge"
-              className="mt-3 rounded-md border px-2.5 py-1.5 text-[10.5px]"
+              className="mt-3 rounded-md border px-2.5 py-1.5 text-[11.5px]"
               style={{ borderColor: "var(--rail-border)", backgroundColor: "var(--rail-surface)" }}
             >
-              <div className="text-[9.5px] font-medium" style={{ color: "var(--rail-subtle)" }}>
+              <div className="text-[10.5px] font-medium" style={{ color: "var(--rail-subtle)" }}>
                 {t(locale, "Active Workspace", "مساحة العمل")}
               </div>
               <div className="mt-0.5 truncate font-semibold text-slate-100">
@@ -483,11 +482,9 @@ export function WorkspaceShell() {
                   type="button"
                   data-testid={`nav-tab-${item.id}`}
                   onClick={() => setActiveTab(item.id)}
-                  className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-xs font-medium transition-colors"
-                  style={{
-                    backgroundColor: active ? "var(--rail-active)" : "transparent",
-                    color: active ? "#FFFFFF" : "var(--rail-muted)",
-                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-start text-xs font-medium transition-colors ${active ? "text-white" : "text-[var(--rail-muted)] hover:bg-white/5 hover:text-white"}`}
+                  style={{ backgroundColor: active ? "var(--rail-active)" : undefined }}
                 >
                   <span className="flex items-center gap-2.5">
                     <Icon size={15} strokeWidth={1.6} style={{ color: active ? "#2DD4BF" : "var(--rail-subtle)" }} />
@@ -496,7 +493,7 @@ export function WorkspaceShell() {
                   {item.badge !== undefined && item.badge > 0 && (
                     <span
                       dir="ltr"
-                      className="font-mono-num rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                      className="font-mono-num rounded px-1.5 py-0.5 text-[11px] font-semibold"
                       style={{
                         backgroundColor: active ? "rgba(45,212,191,0.16)" : "rgba(255,255,255,0.06)",
                         color: active ? "#2DD4BF" : "var(--rail-muted)",
@@ -514,10 +511,10 @@ export function WorkspaceShell() {
         {/* Bottom Quiet Date Stamp + Rail Actions */}
         <div className="border-t p-3 text-xs" style={{ borderColor: "var(--rail-border)" }}>
           <div className="mb-2.5 px-3">
-            <div className="font-mono-num text-[11px] font-medium text-slate-300">
+            <div className="font-mono-num text-[12px] font-medium text-slate-300">
               {t(locale, "10 Dec 2026", "10 ديسمبر 2026")}
             </div>
-            <div className="font-mono-num text-[10.5px] text-teal-400">
+            <div className="font-mono-num text-[11.5px] text-teal-400">
               {t(locale, TODAY_HIJRI, TODAY_HIJRI_AR)}
             </div>
           </div>
@@ -602,7 +599,7 @@ export function WorkspaceShell() {
               />
               <kbd
                 dir="ltr"
-                className="font-mono-num hidden shrink-0 rounded border bg-white px-1.5 py-0.5 text-[10px] font-medium xl:inline-block"
+                className="font-mono-num hidden shrink-0 rounded border bg-white px-1.5 py-0.5 text-[11px] font-medium xl:inline-block"
                 style={{ borderColor: "var(--hairline-strong)", color: "var(--ink-subtle)" }}
               >
                 Ctrl K
@@ -619,7 +616,7 @@ export function WorkspaceShell() {
                   boxShadow: "var(--shadow-md)",
                 }}
               >
-                <div className="border-b px-3.5 py-2 text-[11px] font-semibold" style={{ color: "var(--ink-subtle)", backgroundColor: "var(--ground)" }}>
+                <div className="border-b px-3.5 py-2 text-[12px] font-semibold" style={{ color: "var(--ink-subtle)", backgroundColor: "var(--ground)" }}>
                   {t(locale, "Saved Clause Searches", "عمليات البحث المحفوظة")}
                 </div>
                 <div className="divide-y" style={{ borderColor: "var(--hairline)" }}>
@@ -649,7 +646,7 @@ export function WorkspaceShell() {
                         </span>
                         <span
                           dir="ltr"
-                          className="font-mono-num rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
+                          className="font-mono-num rounded px-1.5 py-0.5 text-[11.5px] font-semibold"
                           style={{ backgroundColor: "var(--ground)", color: "var(--ink-muted)" }}
                         >
                           {hitCount}
@@ -663,7 +660,7 @@ export function WorkspaceShell() {
                     type="button"
                     data-testid="nav-tab-clauses"
                     onClick={() => handleOpenClauseSearch()}
-                    className="flex w-full items-center justify-between text-[11.5px] font-semibold hover:underline"
+                    className="flex w-full items-center justify-between text-[12.5px] font-semibold hover:underline"
                     style={{ color: "var(--accent)" }}
                   >
                     <span className="flex items-center gap-1.5">
@@ -699,14 +696,14 @@ export function WorkspaceShell() {
                 style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--sheet)" }}
               >
                 <span
-                  className="font-mono-num flex h-6 w-6 items-center justify-center rounded text-[10px] font-semibold text-white"
+                  className="font-mono-num flex h-6 w-6 items-center justify-center rounded text-[11px] font-semibold text-white"
                   style={{ backgroundColor: "var(--rail-bg)" }}
                 >
                   {persona.monogram}
                 </span>
                 <div className="hidden text-start sm:block">
                   <div className="text-xs font-semibold leading-none">{t(locale, persona.nameEn, persona.nameAr)}</div>
-                  <div className="mt-0.5 text-[10px] leading-none" style={{ color: "var(--ink-subtle)" }}>
+                  <div className="mt-0.5 text-[11px] leading-none" style={{ color: "var(--ink-subtle)" }}>
                     {t(locale, persona.roleEn, persona.roleAr)}
                   </div>
                 </div>
@@ -723,12 +720,12 @@ export function WorkspaceShell() {
                 >
                   <div className="border-b px-2.5 py-2">
                     <div className="font-semibold">{t(locale, persona.nameEn, persona.nameAr)}</div>
-                    <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    <div className="text-[12px]" style={{ color: "var(--ink-muted)" }}>
                       {persona.email}
                     </div>
                   </div>
                   <div className="py-1.5">
-                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>
+                    <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>
                       {t(locale, "Switch Account", "تغيير الحساب")}
                     </div>
                     {(["noura", "khalid", "faisal"] as PersonaId[]).map((pid) => {
@@ -748,7 +745,7 @@ export function WorkspaceShell() {
                             <User size={12} strokeWidth={1.5} />
                             {t(locale, p.nameEn, p.nameAr)}
                           </span>
-                          <span className="text-[10px]" style={{ color: "var(--ink-subtle)" }}>
+                          <span className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
                             {pid === "noura"
                               ? t(locale, "Legal", "قانونية")
                               : pid === "khalid"
@@ -822,7 +819,7 @@ export function WorkspaceShell() {
         )}
 
         {/* Spacious Main Workspace Canvas */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 lg:px-8">
           {activeTab === "overview" && (
             <OverviewView
               onNavigate={handleNavigate}
@@ -872,18 +869,11 @@ export function WorkspaceShell() {
 
         {/* Clean Institutional Footer */}
         <footer
-          className="border-t px-6 py-3 text-[11px]"
+          className="border-t px-6 py-3 text-[12px]"
           style={{ backgroundColor: "var(--sheet)", color: "var(--ink-subtle)" }}
         >
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck size={13} strokeWidth={1.5} style={{ color: "var(--verified)" }} />
-              {t(
-                locale,
-                "In-Kingdom KSA Deployment · Zero-Retention AI · Sawari Contract Intelligence",
-                "استضافة سحابية داخل المملكة · معالجة ذكية دون تخزين بيانات العقود · منصة سواري"
-              )}
-            </span>
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <span>{t(locale, "Signit · Contract intelligence", "Signit · ذكاء العقود")}</span>
             <span dir="ltr" className="font-mono-num">
               {t(locale, `Sawari Managed Services · ${TODAY_ISO}`, `سواري للخدمات المدارة · ${TODAY_ISO}`)}
             </span>

@@ -102,13 +102,13 @@ export function NoticeReadinessDrawer({
         {/* Governing Cutoff & Drift */}
         <div className="mt-5 grid grid-cols-3 divide-x rounded border" style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--ground)" }}>
           <div className="p-3">
-            <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+            <div className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
               {t(locale, "Governing Cutoff", "آخر موعد للإشعار")}
             </div>
             <div dir="ltr" className="font-mono-num mt-1 inline-block text-base font-semibold" style={{ color: "var(--risk)" }}>
               {report.governingCutoffDate ?? t(locale, "N/A", "غير محدد")}
             </div>
-            <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+            <div className="text-[12px]" style={{ color: "var(--ink-muted)" }}>
               {formatClauseRef(report.precedenceClause, locale)} (
               {report.governingLang === "ar"
                 ? t(locale, "AR", "عربي")
@@ -119,7 +119,7 @@ export function NoticeReadinessDrawer({
             </div>
           </div>
           <div className="p-3">
-            <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+            <div className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
               {alreadyPassed
                 ? t(locale, "Window Status", "حالة المهلة")
                 : t(locale, "Days Remaining", "المهلة المتبقية")}
@@ -135,7 +135,7 @@ export function NoticeReadinessDrawer({
                 : "—"}
             </div>
             {report.spreadsheetDriftDays && (
-              <div className="text-[11px] font-medium" style={{ color: "var(--risk)" }}>
+              <div className="text-[12px] font-medium" style={{ color: "var(--risk)" }}>
                 {t(
                   locale,
                   `${report.spreadsheetDriftDays}d earlier than EN spreadsheet`,
@@ -145,13 +145,13 @@ export function NoticeReadinessDrawer({
             )}
           </div>
           <div className="p-3">
-            <div className="text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+            <div className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
               {t(locale, "Honest Renewal Impact", "الأثر المالي المتوقّع")}
             </div>
             <div className="mt-1 text-base font-semibold" style={{ color: "var(--verified)" }}>
               <SarAmount amount={report.honestSavings.totalHikeAvoidedSar} locale={locale} />
             </div>
-            <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+            <div className="text-[12px]" style={{ color: "var(--ink-muted)" }}>
               {t(
                 locale,
                 `price-hike avoided + ${report.honestSavings.lockInYearsPrevented}y lock-in`,
@@ -317,7 +317,7 @@ export function NoticeReadinessDrawer({
                   setCopiedDraft(true);
                   window.setTimeout(() => setCopiedDraft(false), 2500);
                 }}
-                className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1 text-[11px] font-semibold hover:bg-[var(--ground)]"
+                className="inline-flex items-center gap-1 rounded border bg-white px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--ground)]"
                 style={{ borderColor: "var(--hairline-strong)", color: copiedDraft ? "var(--verified)" : "var(--ink)" }}
               >
                 {copiedDraft ? <Check size={12} strokeWidth={1.8} /> : <Copy size={12} strokeWidth={1.6} />}
@@ -327,7 +327,7 @@ export function NoticeReadinessDrawer({
             <pre className="mt-2 whitespace-pre-wrap font-sans leading-relaxed" style={{ color: "var(--ink)" }}>
               {t(locale, report.draftNoticePack.bodyEn, report.draftNoticePack.bodyAr)}
             </pre>
-            <div className="mt-3 border-t pt-2 text-[11px]" style={{ borderColor: "var(--hairline)", color: "var(--ink-subtle)" }}>
+            <div className="mt-3 border-t pt-2 text-[12px]" style={{ borderColor: "var(--hairline)", color: "var(--ink-subtle)" }}>
               {t(locale, report.draftNoticePack.handoffDisclaimerEn, report.draftNoticePack.handoffDisclaimerAr)}
             </div>
           </div>

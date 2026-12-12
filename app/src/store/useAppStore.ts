@@ -100,11 +100,14 @@ export interface AppState {
   recordQuery: (query: string, chips: FilterChip[]) => void;
   setTourRailOpen: (open: boolean) => void;
   resetDemoData: () => void;
+  /** Today-screen decisions finished, and by whom: how one role's decision reaches the next role. */
+  todayDone: Record<string, PersonaId>;
+  markTodayDone: (id: string) => void;
 }
 
 function makeInitialData() {
   return {
-    locale: "en" as Locale,
+    locale: "ar" as Locale, // Arabic first: the product is for Saudi teams
     activePersona: null as PersonaId | null,
     scrubDayOffset: 0,
     selectedOutageHours: 9 as 4 | 9 | 24,
@@ -126,6 +129,7 @@ function makeInitialData() {
       },
     ] as AuditEvent[],
     tourRailOpen: false,
+    todayDone: {} as Record<string, PersonaId>,
   };
 }
 
@@ -712,6 +716,8 @@ export const useAppStore = create<AppState>()(
         })),
 
       setTourRailOpen: (open) => set({ tourRailOpen: open }),
+
+      markTodayDone: (id) => set((s) => ({ todayDone: { ...s.todayDone, [id]: s.activePersona ?? "noura" } })),
 
       resetDemoData: () => {
         const currentPersona = get().activePersona;

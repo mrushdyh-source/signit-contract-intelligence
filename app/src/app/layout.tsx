@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang="ar"
+      dir="rtl"
       className={`${readexPro.variable} ${plexMono.variable} ${plexSerif.variable}`}
     >
       <body className="min-h-screen antialiased">{children}</body>

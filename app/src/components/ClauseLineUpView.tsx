@@ -450,7 +450,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
         </form>
 
         {/* Saved Watches + Quick Sweeps */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[11px]">
+        <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[12px]">
           <span className="font-medium" style={{ color: "var(--ink-subtle)" }}>
             {t(locale, "Saved watches:", "عمليات بحث محفوظة:")}
           </span>
@@ -513,7 +513,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
 
         {/* Recent Queries */}
         {recentQueries.length > 0 && (
-          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
             <span>{t(locale, "Recent:", "عمليات البحث الأخيرة:")}</span>
             {recentQueries.map((rq, idx) => (
               <button
@@ -571,7 +571,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
               {lastMeta && (
                 <span
                   data-testid="ai-live-meta-badge"
-                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold"
+                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11.5px] font-semibold"
                   style={{
                     borderColor: lastMeta.fallbackUsed ? "var(--hairline-strong)" : "var(--verified-border)",
                     backgroundColor: lastMeta.fallbackUsed ? "var(--ground)" : "var(--verified-tint)",
@@ -588,7 +588,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
               )}
             </div>
           )}
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[12px]" style={{ color: "var(--ink-muted)" }}>
             <span>
               {t(locale, "Active Filters (edit operator or value directly):", "فلاتر التصفية النشطة (يمكنك تعديل أي قيمة مباشرة):")}
             </span>
@@ -655,7 +655,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                     aria-label="Filter operator"
                     value={chip.operator}
                     onChange={(e) => updateChipOperator(chip.id, e.target.value as FilterOperator)}
-                    className="font-mono-num border-e bg-transparent px-2 py-1 text-[11px] outline-none"
+                    className="font-mono-num border-e bg-transparent px-2 py-1 text-[12px] outline-none"
                     style={{ borderColor: "var(--hairline)", color: "var(--accent)" }}
                   >
                     {meta.kind === "number" ? (
@@ -841,7 +841,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                   <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
                     {t(locale, contract.counterparty.en, contract.counterparty.ar)}
                   </span>
-                  <span className="inline-flex flex-wrap items-center gap-1 text-[11.5px]" style={{ color: "var(--ink-muted)" }}>
+                  <span className="inline-flex flex-wrap items-center gap-1 text-[12.5px]" style={{ color: "var(--ink-muted)" }}>
                     <span dir="ltr" className="font-mono-num">{contract.id}</span>
                     <span>·</span>
                     <span>{formatCategory(contract.category, locale, contract.categoryLabel)}</span>
@@ -850,7 +850,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                   </span>
                   {matchType === "exact" && (
                     <span
-                      className="rounded px-2 py-0.5 text-[10.5px] font-semibold"
+                      className="rounded px-2 py-0.5 text-[11.5px] font-semibold"
                       style={{ backgroundColor: "var(--verified-tint)", color: "var(--verified)" }}
                     >
                       {t(locale, "Exact clause match", "مطابقة حرفية في البند")}
@@ -858,7 +858,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                   )}
                   {matchType === "synonym" && (
                     <span
-                      className="rounded px-2 py-0.5 text-[10.5px] font-semibold"
+                      className="rounded px-2 py-0.5 text-[11.5px] font-semibold"
                       style={{ backgroundColor: "var(--caution-tint)", color: "var(--caution)" }}
                     >
                       {t(
@@ -885,13 +885,13 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                   style={{ backgroundColor: "var(--ground)", borderColor: "var(--hairline)" }}
                 >
                   <div dir="rtl" lang="ar" className="p-4 leading-relaxed">
-                    <div className="mb-1 text-[10.5px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
+                    <div className="mb-1 text-[11.5px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
                       {formatClauseRef(matchedClause.clauseNumber, "ar")} · النص العربي
                     </div>
                     {renderHighlightedClauseText(matchedClause.textAr, matchedTerms)}
                   </div>
                   <div dir="ltr" lang="en" className="p-4 leading-relaxed">
-                    <div className="mb-1 text-[10.5px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
+                    <div className="mb-1 text-[11.5px] font-semibold" style={{ color: "var(--ink-subtle)" }}>
                       {matchedClause.clauseNumber} · English
                     </div>
                     {renderHighlightedClauseText(matchedClause.textEn, matchedTerms)}

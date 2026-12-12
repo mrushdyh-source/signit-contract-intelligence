@@ -385,7 +385,7 @@ export function PortfolioTimeView({
                 type="button"
                 data-testid={`scrub-preset-${p.day}`}
                 onClick={() => setScrubDayOffset(p.day)}
-                className="font-mono-num whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                className="font-mono-num whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-semibold transition-colors"
                 style={{
                   borderColor: scrubDayOffset === p.day ? "var(--rail-bg)" : "var(--hairline-strong)",
                   backgroundColor: scrubDayOffset === p.day ? "var(--rail-bg)" : "#FFFFFF",
@@ -416,13 +416,13 @@ export function PortfolioTimeView({
               <span className="font-mono-num">{formatUmmAlQura(snap.scrubDateIso, locale)}</span>
             </span>
             <span
-              className="font-mono-num rounded bg-white px-2 py-0.5 text-[11px] font-semibold"
+              className="font-mono-num rounded bg-white px-2 py-0.5 text-[12px] font-semibold"
               style={{ color: "var(--ink-muted)", border: "1px solid var(--hairline)" }}
             >
               {locale === "ar" ? `+${snap.scrubDayOffset} يوماً` : `+${snap.scrubDayOffset}d`}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: "var(--caution)" }}>
+          <div className="flex items-center gap-1.5 text-[12.5px] font-medium" style={{ color: "var(--caution)" }}>
             <Sparkles size={13} strokeWidth={1.6} className="shrink-0" />
             <span>{t(locale, activeMilestoneHint.en, activeMilestoneHint.ar)}</span>
           </div>
@@ -560,7 +560,7 @@ export function PortfolioTimeView({
                 {t(locale, "Unverified contracts (tightens on verify)", "عقود بانتظار المراجعة القانونية")}
               </span>
             </div>
-            <span className="text-[11px] font-medium" style={{ color: "var(--ink-subtle)" }}>
+            <span className="text-[12px] font-medium" style={{ color: "var(--ink-subtle)" }}>
               {t(locale, "Click any milestone dot on the chart to jump directly", "اضغط على أي نقطة في الرسم للانتقال المباشر")}
             </span>
           </div>
@@ -603,7 +603,7 @@ export function PortfolioTimeView({
                   type="button"
                   data-testid={`renewal-filter-${tab.id}`}
                   onClick={() => setTableFilter(tab.id)}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-semibold transition-colors"
                   style={{
                     backgroundColor: active ? "var(--sheet)" : "transparent",
                     color: active ? "var(--ink)" : "var(--ink-muted)",
@@ -613,7 +613,7 @@ export function PortfolioTimeView({
                   <span>{t(locale, tab.en, tab.ar)}</span>
                   <span
                     dir="ltr"
-                    className="font-mono-num rounded px-1 py-0.2 text-[10px]"
+                    className="font-mono-num rounded px-1 py-0.2 text-[11px]"
                     style={{
                       backgroundColor: active ? "var(--ground)" : "rgba(15,23,42,0.05)",
                       color: active ? "var(--ink)" : "var(--ink-subtle)",
@@ -661,14 +661,14 @@ export function PortfolioTimeView({
                       >
                         {t(locale, item.counterpartyEn, item.counterpartyAr)}
                       </div>
-                      <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                      <div className="mt-0.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
                         {t(locale, item.titleEn, item.titleAr)}
                       </div>
                       {(item.hasArEnMismatch || item.cutoffHijri) && (
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           {item.hasArEnMismatch && (
                             <span
-                              className="inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
+                              className="inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11.5px] font-semibold"
                               style={{ backgroundColor: "var(--risk-tint)", color: "var(--risk)" }}
                             >
                               {t(locale, "Arabic 90d governs (EN says 60d)", "العربي 90 يوماً (الإنجليزي 60)")}
@@ -676,7 +676,7 @@ export function PortfolioTimeView({
                           )}
                           {item.cutoffHijri && (
                             <span
-                              className="inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
+                              className="inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11.5px] font-semibold"
                               style={{ backgroundColor: "var(--caution-tint)", color: "var(--caution)" }}
                             >
                               {t(
@@ -700,7 +700,7 @@ export function PortfolioTimeView({
                       </div>
                       {item.autoRenewHikeSar > 0 && (
                         <div
-                          className="mt-0.5 inline-flex items-center gap-1 whitespace-nowrap text-[11px]"
+                          className="mt-0.5 inline-flex items-center gap-1 whitespace-nowrap text-[12px]"
                           style={{ color: "var(--ink-subtle)" }}
                         >
                           <span>
@@ -723,7 +723,7 @@ export function PortfolioTimeView({
                         {item.cutoffDate}
                       </div>
                       <div
-                        className="font-mono-num mt-0.5 text-[11px]"
+                        className="font-mono-num mt-0.5 text-[12px]"
                         style={{
                           color: alreadyPassedToday
                             ? "var(--risk)"
@@ -770,7 +770,7 @@ export function PortfolioTimeView({
                         </span>
                       </div>
                       {item.verificationState === "needs_review" && (
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px]">
+                        <div className="mt-1 flex items-center gap-1.5 text-[12px]">
                           <span style={{ color: "var(--caution)" }}>
                             {t(locale, "Unverified", "بانتظار التأكيد")}
                           </span>
@@ -796,7 +796,7 @@ export function PortfolioTimeView({
                             type="button"
                             data-testid={`notice-gate-${item.contractId}`}
                             onClick={() => setNoticeContractId(item.contractId)}
-                            className="whitespace-nowrap rounded-md border px-3 py-1.5 text-[11px] font-medium hover:bg-[var(--ground)]"
+                            className="whitespace-nowrap rounded-md border px-3 py-1.5 text-[12px] font-medium hover:bg-[var(--ground)]"
                             style={{
                               borderColor: "var(--hairline-strong)",
                               color: "var(--ink-muted)",
@@ -810,7 +810,7 @@ export function PortfolioTimeView({
                             type="button"
                             data-testid={`notice-gate-${item.contractId}`}
                             onClick={() => setNoticeContractId(item.contractId)}
-                            className="whitespace-nowrap rounded-md border px-3 py-1.5 text-[11px] font-semibold transition-colors"
+                            className="whitespace-nowrap rounded-md border px-3 py-1.5 text-[12px] font-semibold transition-colors"
                             style={
                               isPrepared
                                 ? {
@@ -839,7 +839,7 @@ export function PortfolioTimeView({
                         <button
                           type="button"
                           onClick={() => onOpenClauseViewer(full, full.clauses[0]?.clauseNumber)}
-                          className="whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-medium hover:bg-[var(--ground)]"
+                          className="whitespace-nowrap rounded-md px-2 py-1.5 text-[12px] font-medium hover:bg-[var(--ground)]"
                           style={{ color: "var(--ink-muted)" }}
                         >
                           {t(locale, "Clauses", "البنود")}

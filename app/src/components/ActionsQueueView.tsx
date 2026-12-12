@@ -254,7 +254,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
           <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--ink)" }}>
             {openCount}
           </div>
-          <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
             {t(locale, "Active contract obligations", "التزامات قيد المتابعة")}
           </div>
         </div>
@@ -265,7 +265,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
           <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--caution)" }}>
             {awaitingCount}
           </div>
-          <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
             {t(locale, "Pending owner confirmation", "لم يُحدّثها المسؤول بعد")}
           </div>
         </div>
@@ -276,7 +276,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
           <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--accent)" }}>
             {inProgressCount}
           </div>
-          <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
             {t(locale, "Acknowledged by owners", "باشر المسؤولون تنفيذها")}
           </div>
         </div>
@@ -287,7 +287,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
           <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--verified)" }}>
             {doneCount}
           </div>
-          <div className="mt-1 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
             {t(locale, "Closed & recorded in audit log", "مكتملة وموثّقة في السجل")}
           </div>
         </div>
@@ -313,7 +313,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                 }}
               >
                 <span>{t(locale, tb.en, tb.ar)}</span>
-                <span dir="ltr" className="font-mono-num text-[10.5px] opacity-75">
+                <span dir="ltr" className="font-mono-num text-[11.5px] opacity-75">
                   {tb.count}
                 </span>
               </button>
@@ -374,7 +374,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           data-testid={`majed-status-${task.id}`}
-                          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
+                          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[12px] font-semibold"
                           style={{ backgroundColor: badge.bg, color: badge.color, borderColor: badge.border }}
                         >
                           {task.status === "done" && <CheckCircle2 size={11} strokeWidth={1.8} />}
@@ -384,7 +384,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                           <button
                             type="button"
                             onClick={() => onOpenClauseViewer(targetContract, task.clauseNumber)}
-                            className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-medium hover:bg-[var(--ground)]"
+                            className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[12px] font-medium hover:bg-[var(--ground)]"
                             style={{ borderColor: "var(--hairline-strong)", color: "var(--accent)" }}
                           >
                             <FileText size={11} strokeWidth={1.6} />
@@ -409,7 +409,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                       </p>
 
                       {/* Metadata row: Owner + Email + Due Date */}
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11.5px]" style={{ color: "var(--ink-subtle)" }}>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[12.5px]" style={{ color: "var(--ink-subtle)" }}>
                         <span className="inline-flex items-center gap-1.5 font-medium" style={{ color: "var(--ink)" }}>
                           {isEmailChannel ? (
                             <Mail size={12} strokeWidth={1.7} style={{ color: "var(--accent)" }} />
@@ -481,14 +481,14 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                       </div>
 
                       {/* Discreet Manual Status Override (for offline / internal updates) */}
-                      <label className="inline-flex items-center gap-1.5 text-[11px]" style={{ color: "var(--ink-subtle)" }}>
+                      <label className="inline-flex items-center gap-1.5 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
                         <span>{isEmailChannel ? t(locale, "Manual override:", "تحديث يدوي:") : t(locale, "Status:", "الحالة:")}</span>
                         <select
                           aria-label={t(locale, "Update action status", "تحديث حالة التكليف")}
                           data-testid={`majed-status-select-${task.id}`}
                           value={task.status}
                           onChange={(e) => updateMajedTaskStatus(task.id, e.target.value as MajedTask["status"])}
-                          className="rounded border px-2 py-0.5 text-[11px] font-medium outline-none focus:border-[var(--accent)]"
+                          className="rounded border px-2 py-0.5 text-[12px] font-medium outline-none focus:border-[var(--accent)]"
                           style={{
                             borderColor: "var(--hairline-strong)",
                             backgroundColor: "var(--sheet)",
@@ -553,7 +553,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                         />
                       </div>
                       {dispatchError && (
-                        <div className="text-[11px] font-medium" style={{ color: "var(--risk)" }}>
+                        <div className="text-[12px] font-medium" style={{ color: "var(--risk)" }}>
                           {dispatchError}
                         </div>
                       )}
@@ -584,7 +584,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                   {feedback && (
                     <div
                       data-testid="dispatch-feedback-banner"
-                      className="mt-3 rounded-md border p-3 text-[11.5px]"
+                      className="mt-3 rounded-md border p-3 text-[12.5px]"
                       style={{
                         borderColor: feedback.delivered ? "var(--verified-border)" : "var(--caution-border)",
                         backgroundColor: feedback.delivered ? "var(--verified-tint)" : "var(--caution-tint)",
