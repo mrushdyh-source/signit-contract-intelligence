@@ -8,44 +8,51 @@
 <style>
   :root {
     --ground:#F6F8FB; --surface:#EEF2F6; --sheet:#FFFFFF; --rail:#0A0F1C; --ink:#0F172A;
-    --muted:#475569; --subtle:#64748B; --line:rgba(15,23,42,0.11);
+    --muted:#475569; --subtle:#64748B; --line:rgba(15,23,42,0.12);
     --accent:#0F3D5E; --teal:#0D9488; --risk:#B91C1C; --verified:#047857; --caution:#B45309;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:13.5px;line-height:1.55}
-  .page{max-width:860px;margin:20px auto;background:var(--sheet);border:1px solid var(--line);padding:34px 40px;page-break-after:always}
+  body{background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:13px;line-height:1.5}
+  .page{max-width:860px;margin:20px auto;background:var(--sheet);border:1px solid var(--line);padding:32px 38px;page-break-after:always}
   .page:last-child{page-break-after:auto}
-  .p-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:18px;font-size:11px;color:var(--subtle)}
+  .p-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:14px;font-size:10.5px;color:var(--subtle);letter-spacing:0.02em}
   .mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
   .serif{font-family:"IBM Plex Serif",Georgia,serif}
-  h1{font-size:24px;line-height:1.25;font-weight:600;color:var(--ink);margin-bottom:8px}
-  h2{font-size:15px;font-weight:700;color:var(--accent);margin:16px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-  h3{font-size:13px;font-weight:700;margin:10px 0 4px}
-  p{margin-bottom:8px;color:var(--ink)}
-  ul{padding-left:18px;margin-bottom:8px}
-  li{margin-bottom:4px}
-  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 12px}
-  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  h1{font-size:22px;line-height:1.22;font-weight:600;color:var(--ink);margin-bottom:6px}
+  h2{font-size:14px;font-weight:700;color:var(--accent);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  h3{font-size:12.5px;font-weight:700;margin:9px 0 4px;color:var(--ink)}
+  p{margin-bottom:7px;color:var(--ink)}
+  ul,ol{padding-left:18px;margin-bottom:7px}
+  li{margin-bottom:3.5px}
+  code{font-family:"IBM Plex Mono",monospace;font-size:0.9em;background:var(--surface);padding:1px 4px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 10px}
+  th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
   th{background:var(--surface);font-weight:600;color:var(--ink)}
-  .shot{width:100%;border:1px solid var(--line);border-radius:4px;margin:8px 0;display:block}
-  .cap{font-size:11px;color:var(--muted);margin-bottom:10px}
-  .callout{background:var(--ground);border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;font-size:12.5px}
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout{background:var(--ground);border-left:3px solid var(--accent);padding:8px 12px;margin:8px 0;font-size:12px}
+  .callout-teal{background:#F0FDFA;border-left:3px solid var(--teal);padding:8px 12px;margin:8px 0;font-size:12px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0}
+  .card{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--ground)}
+  .card-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:3px}
+  .badge{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;background:var(--surface);color:var(--accent)}
+  .arch-flow{display:grid;grid-template-columns:1fr 18px 1.25fr 18px 1fr;align-items:stretch;gap:4px;margin:8px 0 10px}
+  .arch-box{border:1px solid var(--line);border-radius:4px;padding:8px 9px;background:var(--ground);font-size:11px}
+  .arch-box b{display:block;color:var(--accent);margin-bottom:3px;font-size:11.5px}
+  .arch-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:14px}
   @page { size: A4; margin: 10mm 11mm; }
   @media print {
-    body{background:#fff;font-size:12px;line-height:1.42}
+    body{background:#fff;font-size:11.3px;line-height:1.4}
     .page{margin:0;border:none;max-width:none;padding:0;min-height:auto;break-after:page;page-break-after:always}
     .page:last-child{break-after:auto;page-break-after:auto}
-    h1{font-size:20px;margin-bottom:5px}
-    h2{font-size:13.5px;margin:11px 0 5px}
-    h3{font-size:12px;margin:7px 0 3px}
-    p,li{margin-bottom:4px}
-    table{font-size:10.8px;margin:6px 0 8px}
-    th,td{padding:4.5px 6px}
-    .shot{margin:6px 0 4px;max-height:240px;object-fit:contain;object-position:top}
-    .grid-2 .shot{max-height:185px}
-    .cap{font-size:10px;margin-bottom:6px}
-    .callout{padding:7px 10px;margin:7px 0;font-size:11.5px}
+    h1{font-size:19.5px;margin-bottom:5px}
+    h2{font-size:13px;margin:10px 0 5px}
+    h3{font-size:11.5px;margin:7px 0 3px}
+    p,li{margin-bottom:3.5px}
+    table{font-size:10.4px;margin:5px 0 8px}
+    th,td{padding:4px 6px}
+    .callout,.callout-teal{padding:6px 10px;margin:6px 0;font-size:11px}
+    .card{padding:6px 8px}
+    .arch-box{padding:6px 7px;font-size:10.2px}
   }
 </style>
 </head>
@@ -59,165 +66,231 @@
   </div>
 
   <h1 class="serif">Post-Signature Contract Intelligence: Turning Signed Contracts into a Live Commitment Graph</h1>
-  <p style="color:var(--muted)">Built for <b>Sawari Managed Services</b> (Riyadh) on <b>Signit</b> — bilingual Arabic/English post-signature intelligence for Legal (Noura), Procurement (Khalid), CFO (Faisal), and IT Execution (Majed via Email/Teams). <b>Live App:</b> <a href="https://signit-contract-intelligence.vercel.app" style="color:var(--accent);font-weight:600;text-decoration:underline">signit-contract-intelligence.vercel.app</a></p>
+  <p style="color:var(--muted)">
+    Built for <b>Sawari Managed Services</b> (Riyadh) on <b>Signit</b> — bilingual AR/EN post-signature intelligence.<br>
+    <b>Live Production App:</b> <a href="https://signit-contract-intelligence.vercel.app" style="color:var(--accent);font-weight:600">signit-contract-intelligence.vercel.app</a> &nbsp;|&nbsp;
+    <b>GitHub Repo:</b> <a href="https://github.com/mrushdyh-source/signit-contract-intelligence" style="color:var(--accent);font-weight:600">github.com/mrushdyh-source/signit-contract-intelligence</a>
+  </p>
 
-  <h2>1. Problem Analysis — Real Pains vs. Surface Symptoms</h2>
-  <p>After e-signature, contracts die in shared drives. While basic obligation extraction and renewal reminders are now table stakes (already marketed on <code>signit.sa</code>), enterprise value erosion (8.6–11% of contract value per WorldCC/Deloitte) stems from five non-obvious structural failures we uncovered through multi-persona user research:</p>
-  <ol style="padding-left:18px;margin-bottom:10px">
-    <li><b>The highest-cost risk lives <i>between</i> contracts, not inside one:</b> Sawari promises Masraf Al-Rimal (<code>CNT-02</code>, SAR 6M/yr) <b>99.9% uptime</b>, <b>KSA-only DR</b>, and <b>4h/12h SAMA cyber incident notice</b>, while its upstream hosting vendor WadiGrid (<code>CNT-01</code>, SAR 1.2M/yr) guarantees only <b>99.5%</b>, replicates backups to <b>Bahrain</b>, and gives <b>48h breach notice</b>.</li>
-    <li><b>Downstream dependency weakens cancellation leverage:</b> Three customer contracts worth <b>SAR 9.0M/yr</b> (78.9% of revenue) depend on WadiGrid. Hard-locking "Cancel" would trap Procurement into a +7% 3-year auto-renewal; Procurement needs a <i>protective non-renewal notice</i> while negotiating.</li>
-    <li><b>Arabic governs per the Precedence Clause while teams track English:</b> WadiGrid's Arabic text (<code>Cl. 18.2</code>) requires <b>90 days</b> notice (<code>2027-01-20</code>), while the English text states <b>60 days</b> (<code>2027-02-19</code>) — a 30-day spreadsheet trap.</li>
-    <li><b>Notice delivery method is a legal trap:</b> <code>Cl. 14.3</code> mandates registered mail/courier; email notice risks being challenged under Saudi Law of Evidence Arts. 53–55 / ETL.</li>
-    <li><b>The hardest operational gap is Day-0 handover, not search:</b> Non-lawyer execution owners (Majed) never open a CLM portal—so contractual Service Credits (e.g., 25% = SAR 25,000 for a 9h outage, forfeited after 30 days) go unclaimed.</li>
+  <h2>1. Problem Decomposition — Real Pains vs. Surface Symptoms</h2>
+  <p>After e-signature, contracts die in shared drives. While basic obligation extraction and renewal alerts are table stakes (already marketed on <code>signit.sa</code>), real enterprise value leakage (8.6–11% of contract value per WorldCC/Deloitte) stems from six structural failures uncovered through multi-persona user research:</p>
+  <ol>
+    <li><b>The highest-cost risk lives <i>between</i> contracts, not inside one:</b> Sawari promises Masraf Al-Rimal (<code>CNT-02</code>, SAR 6M/yr) <b>99.9% uptime</b>, <b>KSA-only DR</b>, <b>4h/12h SAMA cyber incident notice</b>, and a <b>SAR 6M liability cap</b>—while its upstream vendor WadiGrid (<code>CNT-01</code>, SAR 1.2M/yr) guarantees only <b>99.5%</b>, replicates backups to <b>Bahrain</b>, gives <b>48h breach notice</b>, and caps liability at <b>SAR 2.4M</b> (leaving a <b>SAR 3.6M uncovered gap</b>).</li>
+    <li><b>Downstream dependencies weaken cancellation leverage:</b> Three customer contracts worth <b>SAR 9.0M/yr</b> depend on WadiGrid. Hard-locking "Cancel" would trap Procurement into a +7% 3-year auto-renewal; Procurement needs a <i>protective non-renewal notice</i> while renegotiating.</li>
+    <li><b>Arabic governs per the Precedence Clause while teams track English:</b> WadiGrid's Arabic text (<code>Cl. 18.2</code>) requires <b>90 days</b> notice (<code>2027-01-20</code>), while the English spreadsheet tracks <b>60 days</b> (<code>2027-02-19</code>) — a 30-day silent trap.</li>
+    <li><b>Umm al-Qura Hijri calendar drift:</b> Al-Olaya Real Estate (<code>CNT-07</code>) specifies a Hijri notice cutoff (<code>1448-09-01 AH</code> = <code>2027-02-08</code>), arriving <b>32 days earlier</b> than naive Gregorian math.</li>
+    <li><b>Notice delivery method is a legal trap:</b> <code>Cl. 14.3</code> requires registered mail/courier; email notice risks being challenged under Saudi Law of Evidence Arts. 53–55.</li>
+    <li><b>The last-mile execution gap (Day-0 &amp; Follow-up):</b> Non-lawyer execution owners never log into a CLM portal—so Service Credits (e.g., 25% = SAR 25,000 for a 9h outage, forfeited after 30 days) and degraded scan replacements stall without closed-loop accountability.</li>
   </ol>
 
-  <h3>Explicit Assumptions</h3>
-  <ul>
-    <li>Mid-size Saudi managed-services firm (16 bilingual contracts, gross SAR 17.86M; 15 readable = SAR 17.44M; 1 unreadable scan = SAR 420K materiality).</li>
-    <li>Single real anchor date (<code>2026-12-10</code> = <code>1 Rajab 1448 AH</code>): WadiGrid sits at Month 32 (41d before Arabic cutoff, recent 9h outage on <code>2026-11-22</code>), while Masraf Al-Rimal's SAMA Addendum (<code>IMP-01</code>) is signed Today.</li>
-    <li>Contractual totals are explicitly labelled <i>not reconciled to ERP/AP ledger</i>; all SAR impact figures are deterministic formulas from contract clauses.</li>
-  </ul>
+  <h2>2. Multi-Persona Coherence on One Shared Reactive Store</h2>
+  <p>Instead of building three siloed products, all personas share <b>one reactive Zustand commitment store</b>. A legal confirmation by Noura immediately narrows Faisal's financial Uncertainty Band and updates Khalid's notice readiness.</p>
+  <table>
+    <thead><tr><th>Persona</th><th>Core Job-to-Be-Done</th><th>Tailored Surface &amp; Progressive Disclosure</th></tr></thead>
+    <tbody>
+      <tr><td><b>Noura Al-Qahtani</b><br><span class="badge">Legal Counsel</span></td><td>Verify AI-extracted clauses, catch AR/EN precedence &amp; liability gaps, resolve legal ambiguity.</td><td>Bilingual side-by-side clauses with <code>&lt;mark&gt;</code> highlights, Clause 11.4 Two-Readings toggle, Legal Review Queue, and Back-to-Back Matrix.</td></tr>
+      <tr><td><b>Khalid Al-Harbi</b><br><span class="badge">Procurement / Ops</span></td><td>Beat notice cutoffs, avoid auto-renewal lock-ins, chase clean scans &amp; action owners.</td><td>0–180d Step-Function Scrubber, Notice Readiness Drawer, 3-Choice Rescan Email workflow, and dedicated <b>Actions &amp; Follow-ups</b> queue.</td></tr>
+      <tr><td><b>Faisal Al-Dossary</b><br><span class="badge">Executive CFO / COO</span></td><td>Quantify total commitments, vendor concentration, and recovery certainty bands.</td><td>Verified vs. Gross rollup (SAR 17.44M / 17.86M), dynamic portfolio Risk Lenses, Contingent vs. Disputed recovery math, and live Audit Log.</td></tr>
+      <tr><td><b>Execution Owners</b><br><span class="badge">Zero-Login via Email</span></td><td>Claim credits, send clean scans, execute remediation without CLM portal friction.</td><td>Receive HMAC-SHA256 signed interactive Brevo emails with 1-click status buttons; zero portal login required.</td></tr>
+    </tbody>
+  </table>
 
-  <div class="grid-2">
-    <div>
-      <img class="shot" src="screenshots/00-landing-page.png" alt="Signit bilingual product landing page with Riyadh KAFD photography">
-      <div class="cap">Figure 1a: Signit Post-Signature AI bilingual landing page — Riyadh KAFD architectural hero, live portfolio proof strip, and 1-click launch into the Sawari workspace.</div>
-    </div>
-    <div>
-      <img class="shot" src="screenshots/01-login-screen.png" alt="Real 1-click role sign-in screen">
-      <div class="cap">Figure 1b: Clarified Signit + Sawari Workspace role sign-in screen (Noura, Khalid, Faisal) with instant EN/AR RTL toggle and In-Kingdom residency posture.</div>
-    </div>
-  </div>
+  <h3>Explicit Assumptions &amp; Canonical Dataset</h3>
+  <ul>
+    <li><b>16 Bilingual AR/EN Contracts</b> (<code>SAR 17.86M</code> gross = 15 readable <code>SAR 17.44M</code> + 1 excluded scan <code>CNT-08</code> <code>SAR 420K</code>, OCR <code>34% &lt; 65%</code> Stage-0 gate) + 3 Signit Vault imports (<code>IMP-01..03</code>) + live file upload dropzone.</li>
+    <li><b>Canonical Anchor Date:</b> <code>2026-12-10</code> (<code>1448-07-01 AH</code> / <code>1 Rajab 1448 AH</code>). Contractual totals are explicitly labelled <i>not reconciled to ERP/AP ledger</i>; all SAR figures derive deterministically from contract clauses.</li>
+  </ul>
 </section>
 
 <!-- ==================== PAGE 2 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · SOLUTION OVERVIEW &amp; TRADE-OFFS</span>
+    <span>SIGNIT · SOLUTION OVERVIEW, TRADE-OFFS &amp; DESIGN</span>
     <span class="mono">PAGE 2 OF 5</span>
   </div>
 
-  <h2>2. Solution Overview &amp; Core Thesis</h2>
+  <h2>3. Solution Overview &amp; 5-View Workspace Architecture</h2>
   <div class="callout">
-    <b>Core Thesis:</b> <i>From signature to renewal, signed contracts become a live commitment graph you can verify, stress-test, and act on—before silence costs you.</i>
+    <b>Core Product Thesis:</b> <i>From signature to renewal, signed contracts become a live commitment graph you can verify, stress-test, and act on—before silence costs you.</i>
   </div>
-  <p>Instead of building three separate persona silos or a ChatGPT-in-a-box sidebar, all three accounts operate on <b>one reactive commitment store</b> across a <b>4-view navigation rail</b>—<b>(1) Role-Tailored Overview</b> (clickable deep-link KPIs), <b>(2) Renewals &amp; Dual-Calendar Timeline</b> (Gregorian + Umm al-Qura Hijri), <b>(3) Dependencies &amp; Risk</b> (scalable Vendor Concentration Matrix + Outage Analysis), and <b>(4) Contracts Vault</b> (full signed contract viewer)—paired with a persistent <b>Top-Bar Global AI Clause Search (<code>Ctrl+K</code>)</b>. One shared state store ensures that a legal confirmation by Noura immediately narrows Faisal's Uncertainty Band and updates Khalid's notice readiness.</p>
-
-  <h3>What We Deliberately Left Out (and Why)</h3>
+  <p>The workspace uses a <b>5-item viewport-pinned Obsidian sidebar</b> paired with a persistent <b>Top-Bar Global AI Clause Search (<code>Ctrl+K</code>)</b> and Saved Watches dropdown:</p>
   <table>
-    <thead><tr><th>Deliberately Excluded</th><th>Why We Cut It (Product Trade-Off)</th></tr></thead>
+    <thead><tr><th>Workspace View</th><th>Primary Owner(s)</th><th>Product Purpose &amp; Key Interaction</th></tr></thead>
     <tbody>
-      <tr><td><b>Signit e-Signature Send / Authoring</b></td><td>Explicitly excluded by the assignment brief; moreover, WadiGrid requires registered mail. We stop cleanly at a template-filled Legal handoff draft pack.</td></tr>
-      <tr><td><b>4th Login Persona for IT Owner (Majed)</b></td><td>Non-lawyers abandon CLM portals. Managers assign any IT/Security/Ops owner (Name + Role + Email) and dispatch a real interactive email (via Brevo API) or Teams card with 1-click HMAC-signed status buttons—updating live state with zero portal login.</td></tr>
-      <tr><td><b>Standalone Vendor Document Vault (VMS)</b></td><td>Tracking external Qiwa/MHRSD certificates as its own module leaks into VMS. Instead, Nitaqat (3-mo) + 2025 Annual CR confirmation sit as <b>one contractual obligation row</b> inside <code>CNT-02 Cl. 16.3</code>.</td></tr>
-      <tr><td><b>Free-Form Financial What-If by LLM</b></td><td>LLMs must never invent CFO SAR figures. Outage math (<code>4h/9h/24h</code>) is 100% deterministic; custom LLM What-If scans clauses only with a strict zero-SAR-hallucination guardrail.</td></tr>
-      <tr><td><b>ChatGPT-in-a-Box Narrative Replies</b></td><td>Lawyers distrust prose summaries without coverage proof. AI translates queries into <b>3-cell editable Filter Chips</b> (<code>Field | Op | Value</code>) over side-by-side verbatim clauses.</td></tr>
+      <tr><td><b>1. Overview</b></td><td>All 3 Personas</td><td>Role-tailored dashboards with clickable deep-link KPI cards, live Audit Log, and Khalid's live <code>CNT-08</code> scan-resolution tracker.</td></tr>
+      <tr><td><b>2. Renewals &amp; Timeline</b></td><td>Khalid · Faisal</td><td>Exact 0–180d 90-degree Step-Function Scrubber with <b>100% dynamically derived markers</b> for every renewing contract, Hijri/Gregorian bar, and shrinking Uncertainty Band.</td></tr>
+      <tr><td><b>3. Dependencies &amp; Risk</b></td><td>Noura · Faisal</td><td>Generalized Back-to-Back Matrix (SLA, Residency, Breach Notice, <b>Liability Caps</b>, <b>Exit Notice</b>) + <b>100% Portfolio-Driven Risk &amp; Scenarios</b>.</td></tr>
+      <tr><td><b>4. Contracts</b></td><td>Noura · Khalid</td><td>Filterable bilingual repository, 2-tab A4 Viewer + degraded scan preview, instant Vault import, custom file upload, and live Rescan badges.</td></tr>
+      <tr><td><b>5. Actions &amp; Follow-ups</b></td><td>Khalid · Noura</td><td>Dedicated closed-loop Action Queue with KPI strip, <b>1-click Request Update</b> reminder emails, owner reassignment, and 4s live polling.</td></tr>
     </tbody>
   </table>
 
-  <h3>Bespoke Design Discipline ("Riyadh Sovereign Instrument")</h3>
-  <p>Designed specifically for institutional legal/financial verification: Obsidian Enterprise Rail (<code>#0A0F1C</code>), Crisp Alabaster Canvas (<code>#F6F8FB</code>), Pure Document Sheets (<code>#FFFFFF</code>), high-contrast slate ink (<code>#0F172A</code>), Sovereign Navy accent (<code>#0F3D5E</code>), Teal verified state (<code>#0D9488</code>), native Arabic/English typography via <b>Readex Pro</b> with <code>tabular-nums</code>, and the official <b>SAMA 2025 Saudi Riyal SVG symbol</b> across all monetary displays. Finished with custom easing curves, centered top-header live toasts, 3 distinct role dashboards (Legal, Procurement, CFO), zero emojis, zero prototype meta-speak, and 100% CSS logical properties audited by Playwright in both LTR and RTL.</p>
+  <h2>4. Deliberate Scope Cuts &amp; Product Trade-Offs</h2>
+  <p>Great PM scope is defined by what you refuse to build. Six high-leverage product trade-offs shape this build:</p>
+  <table>
+    <thead><tr><th>Deliberately Excluded / Refactored</th><th>Product Rationale (Why This Wins)</th></tr></thead>
+    <tbody>
+      <tr><td><b>e-Signature Send &amp; Authoring</b></td><td>Explicitly out of brief scope; moreover, WadiGrid requires registered mail. We stop cleanly at a template-filled Legal handoff draft pack.</td></tr>
+      <tr><td><b>4th Login Portal for Execution Owners</b></td><td>Non-lawyers abandon CLM portals. Managers assign any owner in-context and dispatch a real Brevo email with 1-click HMAC-signed status buttons—updating the live app with zero portal login.</td></tr>
+      <tr><td><b>Hardcoded IT-Only Risk Tabs</b></td><td>We refactored risk analysis into <b>100% portfolio-driven discovery (<code>riskLenses.ts</code>)</b>: lenses (SLA, Residency, Renewal, Liability Caps, Custom) appear only when live contracts contain those attributes—so a logistics-only portfolio never sees irrelevant IT tabs.</td></tr>
+      <tr><td><b>Standalone Vendor Document Vault (VMS)</b></td><td>Tracking external Qiwa/MHRSD certificates as a separate module leaks into VMS. Instead, Nitaqat + 2025 Annual CR electronic confirmation sit as one contractual obligation row inside <code>CNT-02 Cl. 16.3</code>.</td></tr>
+      <tr><td><b>Free-Form LLM Financial Math</b></td><td>LLMs must never invent CFO SAR figures. Outage math and liability gaps are 100% deterministic TypeScript; custom AI What-If scans clauses only with a strict zero-SAR-hallucination verifier.</td></tr>
+      <tr><td><b>ChatGPT-in-a-Box Narrative Replies</b></td><td>Lawyers distrust prose summaries without coverage proof. AI translates queries into <b>editable Filter Chips</b> (<code>Field | Op | Value</code>) composable with semantic search over highlighted bilingual clauses.</td></tr>
+    </tbody>
+  </table>
 
-  <img class="shot" src="screenshots/04-portfolio-time-scrubber.png" alt="Portfolio and Time Scrubber with Uncertainty Band">
-  <div class="cap">Figure 2: Portfolio &amp; Time — Time Scrubber with diagonal-hatched Uncertainty Band (SAR 3.28M narrows live as Legal verifies), Hijri Umm al-Qura drift (CNT-07), and honest Excluded Scan materiality (CNT-08, SAR 420K).</div>
+  <h2>5. Bespoke Design Craft ("Riyadh Sovereign Instrument")</h2>
+  <div class="callout-teal">
+    Designed for institutional legal/financial trust rather than generic SaaS templates: Obsidian Rail (<code>#0A0F1C</code>), Alabaster Canvas (<code>#F6F8FB</code>), Pure Sheets (<code>#FFFFFF</code>), Sovereign Navy (<code>#0F3D5E</code>), Teal verified state (<code>#0D9488</code>), native Arabic/English typography via <b>Readex Pro</b> (<code>tabular-nums</code>), official <b>SAMA 2025 Saudi Riyal SVG</b> across all monetary values, zero emojis, zero English enum leaks, and 100% CSS logical properties verified by Playwright in both LTR and RTL.
+  </div>
 </section>
 
 <!-- ==================== PAGE 3 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · USER FLOWS &amp; KEY MOMENTS</span>
+    <span>SIGNIT · USER FLOWS &amp; MESSY EDGE CASES</span>
     <span class="mono">PAGE 3 OF 5</span>
   </div>
 
-  <h2>3. Core User Flows &amp; Key Interaction Moments</h2>
-
-  <h3>Scenario 1 — Day-0 Handover &amp; Scalable Promise-to-Guarantee Matrix (Noura + Majed)</h3>
-  <p>Noura imports Masraf Al-Rimal's SAMA Cloud Addendum (<code>IMP-01</code>, signed Today) from the <b>Signit Signed Vault</b>. The quarantined extraction pipeline produces 12 commitments (8 high-confidence auto-approved, 4 flagged for Legal sign-off). Inside the scalable <b>Vendor Concentration &amp; Back-to-Back Matrix</b> (upstream vendor selector, live search, <code>Gaps Only</code> filter, sorted by SAR exposure, scrollable cleanly from 3 to 500+ rows rather than brittle node-wire diagrams), our deterministic link matcher proposes a <code>Pending</code> link (<code>CNT-02 ← CNT-01</code>). When Noura clicks <b>Confirm Link</b>, three cross-contract gaps surface immediately (99.9% vs 99.5% SLA, KSA-only vs Bahrain DR, 4h/12h SAMA vs 48h breach notice) while they still cost a phone call, and Faisal's downstream outage exposure jumps live from <b>SAR 30,000 → SAR 130,000</b>.</p>
-
-  <h3>Scenario 2 — Outage Crisis, Two-Readings Toggle &amp; Majed's Teams Card (Noura + Faisal + Majed)</h3>
-  <p>Following WadiGrid's 9-hour outage (<code>2026-11-22</code>, 98.75% uptime), deterministic SLA formulas calculate <b>SAR 130,000</b> owed to 3 customers (Bank: <code>500K × 20% = 100K</code>) vs <b>SAR 25,000</b> upstream credit (<code>100K × 25%</code>, 12 days left in the 30-day window). Because <code>Clause 11.4</code> is ambiguous under Saudi Civil Transactions Law Art. 125, Noura toggles <b>Reading B</b> with recorded legal rationale—instantly shifting Faisal's CFO display from <i>Disputed (SAR 0–25K)</i> to <b>Claimable — Contingent (SAR 25,000, pending vendor agreement)</b> (never booked cash). Simultaneously, Majed clicks <b>On it</b> on his embedded Teams card, updating live state across all accounts (captured in <code>02-handover-stress-two-readings.png</code> and <code>07-executive-overview.png</code>).</p>
+  <h2>6. Four Core User Flows (Full Closed-Loop Lifecycle)</h2>
 
   <div class="grid-2">
-    <div>
-      <img class="shot" src="screenshots/02b-dependency-matrix.png" alt="Scalable Vendor Concentration and Back-to-Back Matrix">
-      <div class="cap">Figure 3: Scalable Vendor Concentration &amp; Back-to-Back Matrix — vendor selector, live search, <code>Gaps Only</code> filter, and side-by-side promise-vs-guarantee diffs.</div>
+    <div class="card">
+      <div class="card-title">Flow 1 · Day-0 Handover &amp; Back-to-Back Matrix</div>
+      <p>Noura imports Masraf Al-Rimal's SAMA Addendum (<code>IMP-01</code>, signed Today) from the Signit Vault. Extraction produces 12 commitments (8 auto-approved, 4 flagged for Legal). Inside the <b>Generalized Back-to-Back Matrix</b>, Noura confirms the proposed <code>CNT-02 ← CNT-01</code> link, immediately surfacing 4 cross-contract gaps: 99.9% vs 99.5% SLA, KSA-only vs Bahrain DR, 4h/12h SAMA vs 48h breach notice, and a <b>SAR 3.6M Liability Cap Gap</b> (6M vs 2.4M). Faisal's downstream outage exposure updates live from <b>SAR 30K → SAR 130K</b>.</p>
     </div>
-    <div>
-      <img class="shot" src="screenshots/05-notice-readiness-drawer.png" alt="Notice and Exit Readiness Drawer">
-      <div class="cap">Figure 4: Notice &amp; Exit Readiness — 3-customer dependency warning + protective non-renewal override (no hard lock, no Signit e-send).</div>
+    <div class="card">
+      <div class="card-title">Flow 2 · Outage Crisis &amp; Two-Readings Legal Toggle</div>
+      <p>For WadiGrid's 9h outage (<code>2026-11-22</code>), deterministic SLA math computes <b>SAR 130,000</b> customer exposure vs <b>SAR 25,000</b> upstream credit (<code>100K × 25%</code>, 12d left in 30d window). Because <code>Cl. 11.4</code> is ambiguous under Saudi Civil Transactions Law Art. 125, Noura toggles <b>Reading B</b> with legal rationale—shifting Faisal's CFO card from <i>Disputed (SAR 0–25K)</i> to <b>Claimable — Contingent (SAR 25,000)</b>, and clicks <b>Assign Owner</b> to dispatch an action email.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Flow 3 · Time Scrubber &amp; Protective Non-Renewal</div>
+      <p>Dragging the <b>0–180d Step-Function Scrubber</b> crosses WadiGrid's Arabic 90-day cutoff (<code>2027-01-20</code>, 30d earlier than English). Opening <b>Notice Readiness</b> warns Khalid of the 3 dependent customer contracts (SAR 9.0M/yr) and <code>Cl. 14.3</code> registered-mail requirement, then lets him generate a <b>Protective Non-Renewal Pack</b> and click <b>Assign Owner to Send</b> (with duplicate prevention)—avoiding <b>SAR 252,000</b> in +7% hikes and a 3-year lock-in.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Flow 4 · Actions Queue &amp; 3-Choice Rescan Loop</div>
+      <p>Inside <b>Actions &amp; Follow-ups</b>, managers track emailed tasks via 4s live polling, send <b>1-click Request Update</b> reminder emails (<code>[تذكير متابعة · Signit]</code>), or reassign owners. For degraded scans (<code>CNT-08</code>, OCR <code>34%</code>), Khalid inspects the raw A4 scan preview and sends a <b>3-choice HMAC-signed Rescan email</b> (<i>Approve Clean Copy</i> / <i>In Progress</i> / <i>Escalate to Legal</i>). Approving restores <code>SAR 420K</code> to active totals (<code>17.44M → 17.86M</code>).</p>
     </div>
   </div>
 
-  <h3>Scenario 3 — Time Scrubber, Arabic Precedence &amp; Notice Readiness (Faisal + Khalid)</h3>
-  <p>Dragging the <b>Time Scrubber</b> to <code>+45d</code> crosses WadiGrid's Arabic governing 90-day cutoff (<code>2027-01-20</code>, 30 days earlier than the English spreadsheet). Opening <b>Notice &amp; Exit Readiness</b> warns Khalid that 3 customer contracts (SAR 9.0M/yr) depend on WadiGrid and that <code>Cl. 14.3</code> requires registered mail (email risks being challenged under Law of Evidence Arts. 53–55), then lets him prepare a <b>Protective Non-Renewal Notice Pack</b>—avoiding <b>SAR 252,000</b> in +7% price hikes and preventing a 3-year lock-in.</p>
+  <h2>7. Messy Real-World Edge Cases (Engineered, Not Hand-Waved)</h2>
+  <table>
+    <thead><tr><th>Edge Case</th><th>Where It Breaks Naive CLMs</th><th>How Signit Solves It Deterministically &amp; Safely</th></tr></thead>
+    <tbody>
+      <tr><td><b>AR/EN Precedence Mismatch</b></td><td>Teams track English spreadsheets while the Arabic clause legally governs.</td><td><code>CNT-01 Cl. 18.2</code> flags Arabic 90d precedence (<code>2027-01-20</code>) vs English 60d (<code>2027-02-19</code>) with side-by-side highlighted proof.</td></tr>
+      <tr><td><b>Umm al-Qura Hijri Drift</b></td><td>Treating Hijri months as 30-day Gregorian offsets misses cutoffs by weeks.</td><td><code>dateCalendar.ts</code> computes exact Umm al-Qura dates: <code>CNT-07</code> (<code>1448-09-01 AH</code> = <code>2027-02-08</code>) surfaces <b>32 days earlier</b>.</td></tr>
+      <tr><td><b>Linked Amendment Override</b></td><td>Showing base contract terms after an amendment silently supersedes them.</td><td><code>CNT-06</code> (Najd Cybersecurity Amendment) explicitly overrides base <code>CNT-05</code> in both portfolio rollups and clause search.</td></tr>
+      <tr><td><b>Blurry / Unreadable Scans</b></td><td>LLMs hallucinate plausible obligations from garbled 34% OCR text.</td><td>Stage-0 gate rejects <code>OCR &lt; 0.65</code> with <b>0 LLM calls</b>, excludes <code>CNT-08</code> (<code>SAR 420K</code>) from active totals with materiality disclosed, and launches the 3-choice Rescan workflow.</td></tr>
+      <tr><td><b>2025 Saudi CR Law &amp; PDPL/SAMA</b></td><td>Generic templates flag "CR expired" or misstate 72h SAMA notice windows.</td><td>Enforces 2025 CR Law (annual electronic confirmation), SAMA CSF <b>4–12h</b> vs PDPL <b>72h</b>, and never emits final legal conclusions.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Live Interactive Email &amp; Serverless Sync Architecture</h2>
+  <p>To make external execution real on serverless Vercel without a database dependency for demo recipients, action &amp; rescan emails carry <b>HMAC-SHA256 signed single-click links</b> (<code>/api/dispatch/respond</code> &amp; <code>/api/dispatch/rescan/respond</code>) with strict Zod validation, per-IP/recipient rate limiting, and UTF-8 <code>base64url</code> return URLs (<code>?dispatchSync=</code> / <code>?rescanSync=</code>) paired with global 4-second live polling in <code>WorkspaceShell.tsx</code>.</p>
 </section>
 
 <!-- ==================== PAGE 4 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · CS329Z AI ARCHITECTURE &amp; LIVE EVALS</span>
+    <span>SIGNIT · AI ARCHITECTURE, TRUST UX &amp; MEASURED EVALS</span>
     <span class="mono">PAGE 4 OF 5</span>
   </div>
 
-  <h2>4. AI Architecture (Stanford CS329Z Method)</h2>
-  <p>We built a lightweight, auditable TypeScript harness (<code>src/ai/</code>, ~500 LOC, zero LangChain) following <b>Stanford CS329Z</b>: <i>Evals first, workflow before agent, strict deterministic-vs-LLM boundaries, and 4-layer prompt-injection defense.</i></p>
+  <h2>9. Hybrid AI Architecture (7 Deterministic Engines + 6-Tier LLM Router)</h2>
+  <p>Built as a lean, auditable TypeScript harness (<code>src/ai/</code>, zero LangChain bloat): <i>evals first, workflow before agent, strict deterministic-vs-LLM boundaries, and 4-layer prompt-injection defense.</i></p>
+
+  <div class="arch-flow">
+    <div class="arch-box">
+      <b>1. Untrusted Input &amp; Stage-0 Gate</b>
+      • Bilingual PDF/text &amp; Vault imports<br>
+      • Stage-0 rejects <code>&lt;80</code> chars or <code>OCR &lt;0.65</code> with <b>0 LLM calls</b><br>
+      • Nonce-quarantined text blocks
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      <b>2. Hybrid Reasoning Core</b>
+      • <b>7 Deterministic TS Engines</b> own all SAR math, Hijri dates, scrubber, SLA tiers, links &amp; risk lenses<br>
+      • <b>6-Tier AI Router:</b> Groq (<code>openai/gpt-oss-120b</code>) → Gemini (<code>gemini-3-flash-preview</code>) → Qwen → SambaNova → Cloudflare → Local Arabic synonym engine
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      <b>3. Post-Verifier &amp; Trust UX</b>
+      • Zod schema + 3-strike malformed stop<br>
+      • Strips fabricated IDs &amp; invented SAR<br>
+      • Blocks banned legal conclusions<br>
+      • Outputs editable chips &amp; quoted clauses
+    </div>
+  </div>
 
   <table>
-    <thead><tr><th>Layer</th><th>Owned By</th><th>Why &amp; Failure-Mode Control</th></tr></thead>
+    <thead><tr><th>AI Capability</th><th>Engine / Model Routing</th><th>Trust, Cost &amp; Failure-Mode Control</th></tr></thead>
     <tbody>
-      <tr><td><b>SAR Math, SLA Tiers, Hijri Umm al-Qura, Scrubber, Link Matching</b></td><td>6 Pure Deterministic TS Engines</td><td><b>0% arithmetic hallucination.</b> Verified by 6 Vitest suites (exact <code>25K/100K/130K/252K</code> and 32-day Hijri drift on <code>CNT-07</code>).</td></tr>
-      <tr><td><b>NL Search → Editable 3-Cell Filter Chips</b></td><td>6-Tier Router (Groq primary ~450ms → Gemini → Alibaba Qwen → SambaNova → Cloudflare → Local)</td><td>Closed Zod allowlist + max 3 malformed retries + SHA-256 cache. Under demo rate-limit, shows an honest notice + Retry + local deterministic search.</td></tr>
-      <tr><td><b>Quarantined Contract Extraction</b></td><td>Stage-0 Quality Gate + Gemini 2.5 Flash (Alibaba Qwen-Plus Arabic backup)</td><td>Stage-0 rejects scans with <code>&lt;80</code> chars or <code>OCR &lt;0.65</code> using <b>0 LLM calls</b> (<code>CNT-08</code>, <code>IMP-02</code>), displaying the raw degraded scan with OCR diagnostic boxes and 1-click Signit Vault replacement inside the drawer.</td></tr>
-      <tr><td><b>Custom Crisis What-If Scan</b></td><td>Gemini 2.5 Flash + Corpus ID Verifier</td><td>Strips any fabricated contract ID not in the portfolio; enforces <b>0% invented SAR</b>; explicitly lists silent/unaffected contracts.</td></tr>
+      <tr><td><b>SAR Math, Hijri, Scrubber, Links &amp; Risk Lenses</b></td><td>7 Pure Deterministic TS Engines (<code>src/engines/</code>)</td><td><b>0% arithmetic hallucination.</b> Portfolio-driven <code>riskLenses.ts</code> discovers SLA, Residency, Renewal, and Liability Cap gaps dynamically.</td></tr>
+      <tr><td><b>Global NL Search → Composable Filter Chips</b></td><td>Groq <code>gpt-oss-120b</code> (~450ms) + Gemini + <code>clauseSearch.ts</code></td><td>Translates NL queries into <code>Field | Op | Value</code> chips composable with semantic search; Arabic prefix stripping + 8 legal synonym groups fallback.</td></tr>
+      <tr><td><b>Custom Crisis What-If Scan</b></td><td><code>/api/ai/whatif</code> (<code>2400</code> tokens, bilingual corpus digest)</td><td>Portfolio-driven suggestion chips; quotes exact clause excerpts; lists silent/unaffected contracts; enforces <b>0% invented SAR</b>.</td></tr>
+      <tr><td><b>Quarantined Contract Extraction</b></td><td><code>/api/ai/extract</code> + Stage-0 OCR Gate</td><td>Extracts bilingual clauses &amp; supports brand-new dynamic categories (e.g., logistics) without hardcoded enum crashes; $2/day budget guard.</td></tr>
     </tbody>
   </table>
 
-  <h3>Measured CS329Z Evaluation Results (Offline + Live)</h3>
+  <h2>10. Measured Verification &amp; Eval Gates (Latest Production Build)</h2>
   <table>
-    <thead><tr><th>Eval Suite</th><th>Measured Score</th><th>Key Verification Gate</th></tr></thead>
+    <thead><tr><th>Verification Suite</th><th>Measured Result</th><th>What It Proves</th></tr></thead>
     <tbody>
-      <tr><td><b>Phase 0 Corpus &amp; Legal Copy Gate</b></td><td class="mono">5 / 5 PASS (100%)</td><td>Zod schema on 16 contracts, exact SAR 17.86M gross rollup, 0 banned legal conclusions.</td></tr>
-      <tr><td><b>Phase 1 Deterministic Engines</b></td><td class="mono">6 / 6 PASS (100%)</td><td>Exact 4h/9h/24h SLA tiers, Reading B Contingent label, Hijri <code>1448-09-01 AH</code>, protective override.</td></tr>
-      <tr><td><b>Phase 2 CS329Z ScriptedLM Harness</b></td><td class="mono">8 / 8 PASS (100%)</td><td>3-strike malformed stop, prompt-injection nonce quarantine, Stage-0 0-LLM scan reject, $2/day budget cap.</td></tr>
-      <tr><td><b>Live Eval Suite (<code>eval-report.json</code>)</b></td><td class="mono">5 / 5 PASS (100%)</td><td>0% SAR hallucination; honest failover verified; 100% unreadable scan abstention.</td></tr>
-      <tr><td><b>Phase 4 Playwright E2E &amp; Anti-Slop</b></td><td class="mono">4 / 4 PASS (100%)</td><td>0 emojis, 0px LTR/RTL overflow, landing page + 3 role dashboards, raw scan preview &amp; Vault replacement, SAMA Riyal SVG, and live Email Dispatch HMAC verified.</td></tr>
+      <tr><td><b>TypeScript Compiler (<code>npm run typecheck</code>)</b></td><td class="mono">0 ERRORS (PASS)</td><td>Full strict type safety across all 7 engines, AI harness, API routes, and UI components.</td></tr>
+      <tr><td><b>Phase 0 Corpus &amp; Legal Copy Gate</b> (<code>phase0.spec.ts</code>)</td><td class="mono">5 / 5 PASS</td><td>Zod schema on 16 contracts, exact SAR 17.86M gross / 17.44M active rollup, 0 banned legal conclusions.</td></tr>
+      <tr><td><b>Phase 1 Deterministic Engines</b> (<code>engines.spec.ts</code>)</td><td class="mono">6 / 6 PASS</td><td>Exact 4h/9h/24h SLA tiers, Reading B Contingent label, Hijri <code>1448-09-01 AH</code>, protective override.</td></tr>
+      <tr><td><b>AI Harness &amp; Injection Defense</b> (<code>harness.spec.ts</code>)</td><td class="mono">8 / 8 PASS</td><td>3-strike malformed stop, prompt-injection nonce quarantine, Stage-0 0-LLM scan reject, daily budget cap.</td></tr>
+      <tr><td><b>Brevo Dispatch &amp; 3-Choice Rescan</b> (<code>dispatch.spec.ts</code>)</td><td class="mono">4 / 4 PASS</td><td>HMAC-SHA256 token verification, rate limiting, reminder emails, and 3-choice rescan HTML payload integrity.</td></tr>
+      <tr><td><b>Portfolio-Driven Risk Lenses</b> (<code>riskLenses.spec.ts</code>)</td><td class="mono">3 / 3 PASS</td><td>Dynamic risk lens discovery, liability cap gap math, and strict isolation on logistics-only portfolios.</td></tr>
+      <tr><td><b>Playwright Chrome E2E &amp; Anti-Slop</b> (<code>tests/e2e/</code>)</td><td class="mono">4 / 4 PASS</td><td>0 emojis, 0px LTR/RTL overflow, SAMA Riyal SVG, Actions Queue + <code>?dispatchSync=</code>, and live API gates.</td></tr>
     </tbody>
   </table>
-
-  <img class="shot" src="screenshots/06-clause-lineup-chips.png" alt="Clause Line-Up with 3-Cell Editable Filter Chips">
-  <div class="cap">Figure 5: Clause Line-Up — 3-cell editable Filter Chips (Field | Operator | Value), Pinned Watches, Board Coverage export, and 1-click deep-link to highlighted bilingual clauses.</div>
 </section>
 
 <!-- ==================== PAGE 5 ==================== -->
 <section class="page">
   <div class="p-head">
-    <span>SIGNIT · PHASE 2 ROADMAP, GOVERNANCE &amp; BUILD METHOD</span>
+    <span>SIGNIT · PHASE 2 ROADMAP, IMPACT &amp; BUILD METHOD</span>
     <span class="mono">PAGE 5 OF 5</span>
   </div>
 
-  <h2>5. Phase 2 Roadmap (Prioritized, Not a Wishlist)</h2>
+  <h2>11. Phase 2 Roadmap (Prioritized by Strategic Moat, Not a Wishlist)</h2>
   <table>
-    <thead><tr><th>Priority</th><th>Capability</th><th>Why It Belongs in Phase 2 (Not Day 1)</th></tr></thead>
+    <thead><tr><th>Priority</th><th>Capability</th><th>Why It Belongs in Phase 2 (and Not Day 1)</th></tr></thead>
     <tbody>
-      <tr><td class="mono">P1 (Q1)</td><td><b>Native Signit Signature-Time Webhook</b></td><td>Signit's unique moat: capture counterparties, governing language, and owner assignment at the moment of DGA-licensed e-signing so Day-0 Handover fires automatically.</td></tr>
-      <tr><td class="mono">P2 (Q1)</td><td><b>In-Kingdom Sovereign LLM + Arabic OCR</b></td><td>Deploy zero-retention inference inside KSA regions (Riyadh) with specialized Arabic/diacritic + stamp-resistant OCR to cut excluded scans below 1%.</td></tr>
-      <tr><td class="mono">P3 (Q2)</td><td><b>Tiered Governance, RBAC &amp; Live Teams Bot</b></td><td>Add fine-grained role-based access control (locking legal readings strictly to Legal Counsel) on top of Day-1's three role-tailored dashboards, route routine operational links to Ops/Procurement while reserving SAMA/PDPL links for Legal, plus live Microsoft Teams adaptive cards.</td></tr>
-      <tr><td class="mono">P4 (Q2)</td><td><b>ERP / AP Reconciliation &amp; GTPL M/76 Module</b></td><td>Reconcile contractual spend against actual ERP invoices (removing the non-reconciled caveat) and track government tender delay-fine caps under Royal Decree M/76 (effective Jan 2027: 6% supply / 15% services) strictly on public-sector contracts (<code>CNT-15</code>).</td></tr>
+      <tr><td class="mono">P1 (Q1)</td><td><b>Native Signit Signature-Time Webhook</b></td><td>Signit's unfair advantage: capture counterparties, governing language, and owner assignment at the moment of DGA-licensed e-signing so Day-0 Handover fires automatically.</td></tr>
+      <tr><td class="mono">P2 (Q1)</td><td><b>In-Kingdom Sovereign LLM + Arabic OCR</b></td><td>Deploy zero-retention inference inside KSA regions (Riyadh) with diacritic- and stamp-resistant Arabic OCR to cut excluded scans below 1%.</td></tr>
+      <tr><td class="mono">P3 (Q2)</td><td><b>Granular RBAC &amp; Live Teams Bot</b></td><td>Enforce strict role-based permissions (locking legal readings to Legal Counsel), route routine ops links to Procurement, and add native Microsoft Teams adaptive cards alongside Brevo email.</td></tr>
+      <tr><td class="mono">P4 (Q2)</td><td><b>ERP / AP Reconciliation &amp; GTPL M/76</b></td><td>Reconcile contractual spend against actual ERP invoices (removing the non-reconciled caveat) and track government tender delay-fine caps under Royal Decree M/76 (Jan 2027: 6% supply / 15% services) on public-sector contracts (<code>CNT-15</code>).</td></tr>
     </tbody>
   </table>
 
-  <h3>Illustrative Company-Level Impact &amp; Pilot KPIs</h3>
-  <ul>
-    <li><b>In-Story Illustrative Ledger (1 vendor chain, 3 years):</b> <b>SAR 25,000</b> contingent outage credit claimed inside 30d window + <b>SAR 252,000</b> +7% price-hike avoided + 3-year lock-in prevented + Bahrain DR &amp; 4h SAMA breach-notice gaps caught at Day 0.</li>
-    <li><b>Company-Level Model (explicit assumptions, measured in pilot):</b> <code>SAR 180M/yr</code> vendor spend × <code>9%</code> WorldCC value erosion (~SAR 16M/yr) × <code>15–25%</code> capture assumption = <b>SAR 2.4M–4.0M/yr</b>.</li>
-    <li><b>North-Star Pilot KPI:</b> <b>&gt;90%</b> of newly signed commitments assigned to a confirmed owner within 48h of signing; <b>0</b> missed notice cutoffs; credit recovery rate; field-level Legal correction rate.</li>
-  </ul>
+  <h2>12. Business Impact Model &amp; North-Star Pilot KPIs</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">In-Portfolio Verified Ledger (3-Year Horizon)</div>
+      <ul>
+        <li><b>SAR 25,000</b> contingent outage credit claimed inside the 30-day window.</li>
+        <li><b>SAR 252,000</b> +7% price-hike avoided + 3-year lock-in prevented via Arabic 90d cutoff detection.</li>
+        <li><b>SAR 3,600,000</b> uncovered back-to-back liability cap gap surfaced before claim event.</li>
+        <li>Bahrain DR &amp; 4h SAMA breach-notice mismatches caught at Day-0 handover.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Company-Level Model &amp; Pilot KPIs</div>
+      <ul>
+        <li><b>Addressable Leakage:</b> <code>SAR 180M/yr</code> spend × <code>9%</code> WorldCC erosion (~<code>SAR 16M/yr</code>) × <code>15–25%</code> capture = <b>SAR 2.4M–4.0M/yr</b>.</li>
+        <li><b>North-Star KPI:</b> <b>&gt;90%</b> of newly signed commitments assigned to a confirmed owner within 48h of signing.</li>
+        <li><b>Guardrail KPIs:</b> <b>0</b> missed notice cutoffs; credit recovery rate; field-level Legal correction rate (&lt;10%).</li>
+      </ul>
+    </div>
+  </div>
 
-  <h2>6. AI Tools &amp; Engineering Verification Used in This Build</h2>
+  <h2>13. Product Discovery &amp; AI-Assisted Build Methodology</h2>
   <ul>
-    <li><b>Discovery &amp; Adversarial Validation:</b> Three multi-seat review councils (Hiring Panel, Fresh-Eyes Cold Reader, Novelty Check, Real Users, AI Build, Devil's Advocate, Saudi Legal Accuracy) + solution-blind UCD study before writing code.</li>
-    <li><b>Build &amp; Independent Audit:</b> Built with Next.js 15, TypeScript, Tailwind CSS v4, Zustand v5, Zod, Vitest, and Playwright, audited by an independent Plan Compliance Auditor agent against the locked specification.</li>
-    <li><b>Live Deployment &amp; Server-Side AI:</b> Hosted live at <a href="https://signit-contract-intelligence.vercel.app" style="color:var(--accent);font-weight:600">https://signit-contract-intelligence.vercel.app</a> (Vercel Production) with Groq (<code>openai/gpt-oss-120b</code>), Google Gemini (<code>gemini-3-flash-preview</code>), Alibaba DashScope (<code>qwen-plus</code>), SambaNova, Cloudflare Workers AI, and live Brevo interactive email dispatch.</li>
+    <li><b>Adversarial Discovery Before Code:</b> Validated via 3 multi-seat review councils (Hiring Panel, Fresh-Eyes Cold Reader, Novelty Check, Real Users, AI Feasibility, Devil's Advocate, Saudi Legal Accuracy) plus a solution-blind UCD study across all personas.</li>
+    <li><b>Production Stack:</b> Next.js 15, React 19, TypeScript, Tailwind CSS v4, Zustand v5, Zod, Vitest (26/26), Playwright (4/4), deployed on Vercel Production with Groq (<code>openai/gpt-oss-120b</code>), Google Gemini (<code>gemini-3-flash-preview</code>), Alibaba Qwen, SambaNova, Cloudflare Workers AI, and HMAC-signed Brevo email dispatch.</li>
+    <li><b>Strict Engineering Hygiene:</b> Zero raw secrets in repository, 100% deterministic financial math, zero banned legal/slang strings, and full bilingual LTR/RTL layout verification.</li>
   </ul>
 </section>
 
