@@ -182,20 +182,48 @@ function pickBestClause(
     const notice = contract.clauses.find((cl) => cl.hasArEnMismatch || cl.topic === "notice");
     if (notice) return notice;
   }
+  // A review-status filter shows the clause behind the reason the contract was flagged
+  if (chips.some((c) => c.field === "verificationState")) {
+    const reason = reviewReason(contract);
+    const cl =
+      reason === "mismatch" ? contract.clauses.find((x) => x.hasArEnMismatch)
+      : reason === "hijri" ? contract.clauses.find((x) => x.topic === "notice")
+      : reason === "residency" ? contract.clauses.find((x) => x.topic === "residency")
+      : contract.clauses.find((x) => x.flaggedForLegal);
+    if (cl) return cl;
+  }
   return contract.clauses[0];
 }
+
+/** Why a contract sits in the Legal queue, in the same order the queue explains it. */
+function reviewReason(contract: Contract): "mismatch" | "hijri" | "residency" | null {
+  if (contract.clauses.some((cl) => cl.hasArEnMismatch)) return "mismatch";
+  if (contract.noticeCutoffHijri) return "hijri";
+  if (contract.dataResidency === "outside_ksa") return "residency";
+  return null;
+}
+
+// ponytail: one distinctive word per Hijri month (normalized), enough to mark a cutoff month in a clause.
+const HIJRI_MONTH_WORDS = [
+  ["محرم", "muharram"], ["صفر", "safar"], ["ربيع", "rabi"], ["ربيع", "rabi"], ["جمادي", "jumada"], ["جمادي", "jumada"],
+  ["رجب", "rajab"], ["شعبان", "shaban"], ["رمضان", "ramadan"], ["شوال", "shawwal"], ["القعده", "qadah"], ["الحجه", "hijjah"],
+];
 
 // ponytail: words that describe KSA itself or are filler; extend if new contracts surface noise.
 const RESIDENCY_NOISE = new Set(["riyadh", "الرياض", "ksa", "المملكه", "داخل", "فقط", "only", "primary", "اساسي", "بيانات", "data"]);
 
-/** Words to highlight for a hit found by filters alone: the contract's own residency place names or notice day counts, kept only if they occur in the shown clause. */
+/** Words to highlight for a hit found by filters alone: the contract's own residency place names, notice day counts or Hijri cutoff month (for the review filter, whichever explains the flag), kept only if they occur in the shown clause. */
 export function chipHighlightTerms(contract: Contract, chips: FilterChip[], clause: BilingualClause): string[] {
   const terms: string[] = [];
-  if (chips.some((c) => c.field === "dataResidency")) {
+  const reason = chips.some((c) => c.field === "verificationState") ? reviewReason(contract) : null;
+  if (reason === "hijri" && contract.noticeCutoffHijri) {
+    terms.push(...(HIJRI_MONTH_WORDS[Number(contract.noticeCutoffHijri.slice(5, 7)) - 1] ?? []));
+  }
+  if (chips.some((c) => c.field === "dataResidency") || reason === "residency") {
     const words = normalizeText(`${contract.residencyDetail.en} ${contract.residencyDetail.ar}`).split(/[^\p{L}\p{N}-]+/u);
     terms.push(...words.filter((w) => w.length >= 3 && !RESIDENCY_NOISE.has(w)));
   }
-  if (chips.some((c) => c.field === "hasArEnMismatch" || c.field === "noticeDaysGoverning" || c.field === "daysToNoticeCutoff")) {
+  if (chips.some((c) => c.field === "hasArEnMismatch" || c.field === "noticeDaysGoverning" || c.field === "daysToNoticeCutoff") || reason === "mismatch") {
     for (const d of [contract.noticeDaysGoverning, contract.noticeDaysAlternate]) if (d) terms.push(String(d));
   }
   const hay = normalizeText(`${clause.textAr} ${clause.textEn}`);

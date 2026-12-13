@@ -175,4 +175,13 @@ describe("filter-only search hits still highlight words", () => {
     expect(terms).toEqual(expect.arrayContaining(["bahrain", "البحرين", "frankfurt", "dubai"]));
     expect(terms).not.toContain("riyadh");
   });
+
+  it("the needs-review filter highlights why each contract was flagged", () => {
+    const res = runClauseSearch(INITIAL_CONTRACTS, [
+      { id: "v", field: "verificationState", operator: "eq", value: "needs_review", source: "user" },
+    ]);
+    expect(res.hits.length).toBe(5);
+    for (const h of res.hits) expect(h.matchedTerms.length, h.contract.id).toBeGreaterThan(0);
+    expect(res.hits.flatMap((h) => h.matchedTerms)).toEqual(expect.arrayContaining(["رمضان", "ramadan", "90", "60"]));
+  });
 });

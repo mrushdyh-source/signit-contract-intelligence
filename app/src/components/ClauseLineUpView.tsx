@@ -771,7 +771,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
           {t(
             locale,
             `Showing ${searchRes.hits.length} matching contracts (out of ${searchRes.totalSearched} total)`,
-            `عرض ${searchRes.hits.length} عقود مطابقة من أصل ${searchRes.totalSearched} عقداً`
+            `عرض ${arCount(searchRes.hits.length, "عقد واحد مطابق", "عقدين مطابقين", "عقود مطابقة", "عقداً مطابقاً")} من أصل ${searchRes.totalSearched} عقداً`
           )}
         </span>
         <span className="inline-flex flex-wrap items-center gap-1 font-medium" style={{ color: "var(--risk)" }}>
