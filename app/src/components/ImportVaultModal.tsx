@@ -334,7 +334,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                     setStatusOpen(false);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-white"
-                  style={{ backgroundColor: "var(--rail-bg)" }}
+                  style={{ backgroundColor: "var(--teal)" }}
                 >
                   {t(locale, "See it in Dependencies & Risk", "شاهدها في ترابط العقود والمخاطر")}
                   <ArrowRight size={13} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
@@ -522,7 +522,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                         disabled={busyId !== null}
                         onClick={() => void startAnalysis()}
                         className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
-                        style={{ backgroundColor: "var(--rail-bg)" }}
+                        style={{ backgroundColor: "var(--teal)" }}
                       >
                         {t(locale, `Upload and analyze (${staged.length})`, `رفع وتحليل (${staged.length})`)}
                       </button>
@@ -555,7 +555,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                     void analyze([{ name: "Pasted_Contract.txt", id: uploadId(localText.slice(0, 200)), text: localText }]);
                   }}
                   className="mt-2 inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold text-white disabled:opacity-45"
-                  style={{ backgroundColor: "var(--rail-bg)" }}
+                  style={{ backgroundColor: "var(--teal)" }}
                 >
                   {t(locale, "Analyse this text", "تحليل هذا النص")}
                 </button>
@@ -626,7 +626,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                           onClose();
                         }}
                         className="mt-2.5 inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold text-white"
-                        style={{ backgroundColor: "var(--rail-bg)" }}
+                        style={{ backgroundColor: "var(--teal)" }}
                       >
                         {t(locale, "See it in Dependencies & Risk", "شاهدها في ترابط العقود والمخاطر")}
                         <ArrowRight size={13} strokeWidth={1.8} className="rtl:scale-x-[-1]" />

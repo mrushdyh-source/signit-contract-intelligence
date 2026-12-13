@@ -104,3 +104,10 @@ export function formatActorName(actor: AuditEvent["actor"], locale: Locale): str
   const entry = names[actor];
   return locale === "ar" ? entry.ar : entry.en;
 }
+
+// ponytail: Arabic counted noun (1, 2, 3-10, 11+); enough for the counts this app shows.
+export function arCount(n: number, one: string, two: string, few: string, many: string): string {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  return `${n} ${n >= 3 && n <= 10 ? few : many}`;
+}

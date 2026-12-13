@@ -286,7 +286,7 @@ export function CreateActionModal({ open, draft, onClose, onCreated }: Props) {
                     onCreated?.(true);
                   }}
                   className="rounded-md px-4 py-2 text-xs font-semibold text-white"
-                  style={{ backgroundColor: "var(--rail-bg)" }}
+                  style={{ backgroundColor: "var(--teal)" }}
                 >
                   {t(locale, "Open Actions & Follow-ups", "عرض سجل التكليفات")}
                 </button>
@@ -438,7 +438,7 @@ export function CreateActionModal({ open, draft, onClose, onCreated }: Props) {
                   disabled={busy || !title.trim() || !body.trim()}
                   data-testid="create-action-submit"
                   className="inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
-                  style={{ backgroundColor: "var(--rail-bg)" }}
+                  style={{ backgroundColor: "var(--teal)" }}
                 >
                   {busy ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} strokeWidth={1.6} />}
                   {assigneeEmail.trim()

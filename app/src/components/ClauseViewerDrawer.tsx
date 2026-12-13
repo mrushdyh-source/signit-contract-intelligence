@@ -290,7 +290,7 @@ export function ClauseViewerDrawer({
                 onClick={() => setViewMode("clauses")}
                 className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-colors"
                 style={{
-                  backgroundColor: viewMode === "clauses" ? "var(--rail-bg)" : "transparent",
+                  backgroundColor: viewMode === "clauses" ? "var(--teal)" : "transparent",
                   color: viewMode === "clauses" ? "#FFFFFF" : "var(--ink-muted)",
                 }}
               >
@@ -303,7 +303,7 @@ export function ClauseViewerDrawer({
                 onClick={() => setViewMode("full")}
                 className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition-colors"
                 style={{
-                  backgroundColor: viewMode === "full" ? "var(--rail-bg)" : "transparent",
+                  backgroundColor: viewMode === "full" ? "var(--teal)" : "transparent",
                   color: viewMode === "full" ? "#FFFFFF" : "var(--ink-muted)",
                 }}
               >

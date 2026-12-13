@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { CheckCircle2, Clock, FileText, FolderPlus, Search, ShieldAlert } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { Contract } from "@/types/domain";
+import { Contract, TODAY_ISO } from "@/types/domain";
+import { computeScrubberSnapshot } from "@/engines/timeScrubber";
 import { t } from "@/lib/i18n";
 import { formatCategory, formatClauseRef, formatVerificationState } from "@/lib/formatters";
 import { SarAmount } from "./SarCurrency";
@@ -32,6 +33,10 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
     return true;
   });
 
+  const readableSar = computeScrubberSnapshot(contracts, 0, TODAY_ISO).readablePortfolioSar; // same figure as Renewals
+  const reviewCount = contracts.filter((c) => c.verificationState === "needs_review").length;
+  const excludedCount = contracts.filter((c) => c.verificationState === "excluded_scan").length;
+
   const tabs: Array<{ id: typeof filterTab; en: string; ar: string; count: number }> = [
     { id: "all", en: "All", ar: "الكل", count: contracts.length },
     { id: "revenue", en: "Customers", ar: "العملاء", count: contracts.filter((c) => c.direction === "revenue").length },
@@ -42,6 +47,30 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
 
   return (
     <div className="space-y-6" data-testid="view-contracts-vault">
+      {/* One sentence: what is in the vault, and what still needs a person */}
+      <section className="lp-rise">
+        <h2 className="today-h text-[clamp(1.6rem,2.8vw,2.4rem)]" style={{ color: "var(--ink)" }}>
+          {t(locale, `${contracts.length} signed contracts, `, `${contracts.length} عقداً موقّعاً، `)}
+          <span className="inline-block whitespace-nowrap" style={{ color: "var(--teal)" }}>
+            <SarAmount amount={readableSar} locale={locale} />
+          </span>
+          {t(locale, " a year", " سنوياً")}
+        </h2>
+        <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-base" style={{ color: "var(--ink-muted)" }}>
+          {reviewCount > 0 && (
+            <button type="button" onClick={() => setFilterTab("needs_review")} className="hover:underline" style={{ color: "var(--caution)" }}>
+              {t(locale, `${reviewCount} still need Legal to confirm what the AI read`, `${reviewCount} بانتظار تأكيد الإدارة القانونية لما قرأه الذكاء الاصطناعي`)}
+            </button>
+          )}
+          {excludedCount > 0 && (
+            <button type="button" onClick={() => setFilterTab("excluded_scan")} className="hover:underline" style={{ color: "var(--risk)" }}>
+              {t(locale, `${excludedCount} scan cannot be read, so it is left out of totals`, `${excludedCount} ملف غير مقروء، لذلك هو خارج المجاميع`)}
+            </button>
+          )}
+          {reviewCount === 0 && excludedCount === 0 && <span>{t(locale, "Every contract is confirmed.", "كل العقود مؤكدة.")}</span>}
+        </p>
+      </section>
+
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
@@ -57,7 +86,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                 onClick={() => setFilterTab(tb.id)}
                 className="flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium"
                 style={{
-                  backgroundColor: active ? "var(--rail-bg)" : "transparent",
+                  backgroundColor: active ? "var(--teal)" : "transparent",
                   color: active ? "#FFFFFF" : "var(--ink-muted)",
                 }}
               >
@@ -88,7 +117,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
             type="button"
             onClick={onOpenImport}
             className="flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold text-white"
-            style={{ backgroundColor: "var(--rail-bg)" }}
+            style={{ backgroundColor: "var(--teal)" }}
           >
             <FolderPlus size={14} strokeWidth={1.6} />
             {t(locale, "Import Contract", "إضافة عقد")}

@@ -63,6 +63,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
   const inProgressCount = majedTasks.filter((tk) => tk.status === "on_it").length;
   const doneCount = majedTasks.filter((tk) => tk.status === "done").length;
   const escalatedCount = majedTasks.filter((tk) => tk.status === "escalated" || tk.status === "reassigned").length;
+  const nextDue = majedTasks.filter((tk) => tk.status !== "done").sort((x, y) => x.dueDate.localeCompare(y.dueDate))[0];
 
   const filteredTasks = majedTasks.filter((tk) => {
     if (statusFilter === "open" && tk.status === "done") return false;
@@ -245,52 +246,47 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
 
   return (
     <div className="space-y-6" data-testid="view-actions-queue">
-      {/* Header & Summary Strip */}
-      <section className="surface-card grid grid-cols-2 divide-y md:grid-cols-4 md:divide-x md:divide-y-0">
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "Open Actions", "التكليفات المفتوحة")}
-          </div>
-          <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--ink)" }}>
-            {openCount}
-          </div>
-          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-            {t(locale, "Active contract obligations", "التزامات قيد المتابعة")}
-          </div>
-        </div>
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "Awaiting Response", "بانتظار الرد")}
-          </div>
-          <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--caution)" }}>
-            {awaitingCount}
-          </div>
-          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-            {t(locale, "Pending owner confirmation", "لم يُحدّثها المسؤول بعد")}
-          </div>
-        </div>
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "In Progress", "قيد التنفيذ")}
-          </div>
-          <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--accent)" }}>
-            {inProgressCount}
-          </div>
-          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-            {t(locale, "Acknowledged by owners", "باشر المسؤولون تنفيذها")}
-          </div>
-        </div>
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "Completed", "منجزة")}
-          </div>
-          <div className="font-mono-num mt-1.5 text-2xl font-semibold" style={{ color: "var(--verified)" }}>
-            {doneCount}
-          </div>
-          <div className="mt-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-            {t(locale, "Closed & recorded in audit log", "مكتملة وموثّقة في السجل")}
-          </div>
-        </div>
+      {/* One sentence: what is out with owners, and what is closest to its due date */}
+      <section className="lp-rise">
+        <h2 className="today-h text-[clamp(1.6rem,2.8vw,2.4rem)]" style={{ color: "var(--ink)" }}>
+          {openCount === 0
+            ? t(locale, "Every follow-up is closed.", "كل التكليفات مغلقة.")
+            : locale === "ar"
+            ? `${openCount === 1 ? "تكليف واحد" : openCount === 2 ? "تكليفان" : `${openCount} تكليفات`} لدى المسؤولين الآن`
+            : `${openCount} ${openCount === 1 ? "follow-up is" : "follow-ups are"} out with owners`}
+        </h2>
+        {nextDue && (
+          <p className="mt-2 text-base" style={{ color: "var(--ink-muted)" }}>
+            {t(locale, "Closest due: ", "الأقرب موعداً: ")}
+            <span className="font-semibold" style={{ color: "var(--ink)" }}>
+              {t(locale, nextDue.title.en, nextDue.title.ar)}
+            </span>
+            {nextDue.assigneeName ? ` · ${nextDue.assigneeName}` : ""} ·{" "}
+            <span dir="ltr" className="font-mono-num" style={{ color: "var(--caution)" }}>
+              {nextDue.dueDate}
+            </span>
+          </p>
+        )}
+        <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          {(
+            [
+              { id: "pending", n: awaitingCount, en: "waiting for a reply", ar: "بانتظار الرد", color: "var(--caution)" },
+              { id: "on_it", n: inProgressCount, en: "in progress", ar: "قيد التنفيذ", color: "var(--accent)" },
+              { id: "escalated", n: escalatedCount, en: "escalated", ar: "مرفوعة", color: "var(--risk)" },
+              { id: "done", n: doneCount, en: "done", ar: "منجزة", color: "var(--verified)" },
+            ] as const
+          ).map((x) => (
+            <button
+              key={x.id}
+              type="button"
+              onClick={() => setStatusFilter(x.id)}
+              className="font-medium hover:underline"
+              style={{ color: x.n > 0 ? x.color : "var(--ink-subtle)" }}
+            >
+              <span className="font-mono-num">{x.n}</span> {t(locale, x.en, x.ar)}
+            </button>
+          ))}
+        </p>
       </section>
 
       {/* Toolbar: Status Filters + Search + Create Action CTA */}
@@ -308,7 +304,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                 onClick={() => setStatusFilter(tb.id)}
                 className="flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium"
                 style={{
-                  backgroundColor: active ? "var(--rail-bg)" : "transparent",
+                  backgroundColor: active ? "var(--teal)" : "transparent",
                   color: active ? "#FFFFFF" : "var(--ink-muted)",
                 }}
               >
@@ -340,7 +336,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
             data-testid="new-action-btn"
             onClick={onOpenCreateAction}
             className="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold text-white"
-            style={{ backgroundColor: "var(--rail-bg)" }}
+            style={{ backgroundColor: "var(--teal)" }}
           >
             <Plus size={14} strokeWidth={1.8} />
             {t(locale, "New Action", "تكليف جديد")}
@@ -450,7 +446,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                             data-testid={`request-update-${task.id}`}
                             onClick={() => void handleRequestUpdate(task)}
                             className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
-                            style={{ backgroundColor: "var(--rail-bg)" }}
+                            style={{ backgroundColor: "var(--teal)" }}
                           >
                             {reminderBusyId === task.id ? (
                               <Loader2 size={13} className="animate-spin" />
@@ -571,7 +567,7 @@ export function ActionsQueueView({ onOpenClauseViewer, onOpenCreateAction }: Pro
                           disabled={dispatchBusy}
                           data-testid="dispatch-send-btn"
                           className="inline-flex items-center gap-1.5 rounded-md px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
-                          style={{ backgroundColor: "var(--rail-bg)" }}
+                          style={{ backgroundColor: "var(--teal)" }}
                         >
                           {dispatchBusy ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} strokeWidth={1.6} />}
                           {t(locale, "Send Action Email", "إرسال التكليف بالبريد")}

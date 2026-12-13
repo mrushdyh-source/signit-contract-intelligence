@@ -25,7 +25,7 @@ import {
 import { ApiEnvelope, WhatIfScanOutput } from "@/ai/types";
 import { Contract, ContractLink } from "@/types/domain";
 import { t } from "@/lib/i18n";
-import { formatClauseRef } from "@/lib/formatters";
+import { arCount, formatClauseRef } from "@/lib/formatters";
 import type { HandoverSubTab } from "./WorkspaceShell";
 import type { ActionDraft } from "./CreateActionModal";
 import { RichRiyalText, SarAmount, SarRange } from "./SarCurrency";
@@ -375,7 +375,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
             onClick={() => setSubTab("dependencies")}
             className="flex items-center gap-2 rounded-md px-4 py-2 font-semibold transition-colors"
             style={{
-              backgroundColor: subTab === "dependencies" ? "var(--rail-bg)" : "transparent",
+              backgroundColor: subTab === "dependencies" ? "var(--teal)" : "transparent",
               color: subTab === "dependencies" ? "#FFFFFF" : "var(--ink-muted)",
             }}
           >
@@ -400,7 +400,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
             onClick={() => setSubTab("outage")}
             className="rounded-md px-4 py-2 font-semibold transition-colors"
             style={{
-              backgroundColor: subTab === "outage" ? "var(--rail-bg)" : "transparent",
+              backgroundColor: subTab === "outage" ? "var(--teal)" : "transparent",
               color: subTab === "outage" ? "#FFFFFF" : "var(--ink-muted)",
             }}
           >
@@ -413,7 +413,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
             onClick={() => setSubTab("triage")}
             className="flex items-center gap-2 rounded-md px-4 py-2 font-semibold transition-colors"
             style={{
-              backgroundColor: subTab === "triage" ? "var(--rail-bg)" : "transparent",
+              backgroundColor: subTab === "triage" ? "var(--teal)" : "transparent",
               color: subTab === "triage" ? "#FFFFFF" : "var(--ink-muted)",
             }}
           >
@@ -438,7 +438,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
           data-testid="open-import-vault-btn"
           onClick={onOpenImport}
           className="flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold text-white"
-          style={{ backgroundColor: "var(--rail-bg)" }}
+          style={{ backgroundColor: "var(--teal)" }}
         >
           <FolderPlus size={14} strokeWidth={1.6} />
           {t(locale, "Import Contract", "إضافة عقد")}
@@ -499,8 +499,8 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                     onClick={() => setSelectedVendorId(v.id)}
                     className="flex items-center gap-2 rounded-md border px-3 py-1.5 font-medium"
                     style={{
-                      borderColor: active ? "var(--rail-bg)" : "var(--hairline-strong)",
-                      backgroundColor: active ? "var(--rail-bg)" : "#FFFFFF",
+                      borderColor: active ? "var(--teal)" : "var(--hairline-strong)",
+                      backgroundColor: active ? "var(--teal)" : "#FFFFFF",
                       color: active ? "#FFFFFF" : "var(--ink)",
                     }}
                   >
@@ -744,8 +744,8 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                             onClick={() => setStressVendorId(v.id)}
                             className="rounded-md border px-2.5 py-1 text-xs font-semibold"
                             style={{
-                              borderColor: stressVendor?.id === v.id ? "var(--rail-bg)" : "var(--hairline-strong)",
-                              backgroundColor: stressVendor?.id === v.id ? "var(--rail-bg)" : "#FFFFFF",
+                              borderColor: stressVendor?.id === v.id ? "var(--teal)" : "var(--hairline-strong)",
+                              backgroundColor: stressVendor?.id === v.id ? "var(--teal)" : "#FFFFFF",
                               color: stressVendor?.id === v.id ? "#FFFFFF" : "var(--ink)",
                             }}
                           >
@@ -793,8 +793,8 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                           onClick={() => setOutageHours(h)}
                           className="font-mono-num rounded-md border px-3 py-1.5 text-xs font-semibold"
                           style={{
-                            borderColor: effectiveHours === h ? "var(--rail-bg)" : "var(--hairline-strong)",
-                            backgroundColor: effectiveHours === h ? "var(--rail-bg)" : "#FFFFFF",
+                            borderColor: effectiveHours === h ? "var(--teal)" : "var(--hairline-strong)",
+                            backgroundColor: effectiveHours === h ? "var(--teal)" : "#FFFFFF",
                             color: effectiveHours === h ? "#FFFFFF" : "var(--ink)",
                           }}
                         >
@@ -806,37 +806,21 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                     </div>
                   </div>
 
-                  {/* Clean 2-Column Exposure Strip */}
-                  <div
-                    className="grid grid-cols-1 divide-y rounded-lg border sm:grid-cols-2 sm:divide-x sm:divide-y-0"
-                    style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--ground)" }}
-                  >
-                    <div className="p-4">
-                      <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                        {t(locale, "Owed to Confirmed Customers", "تعويضات مستحقة للعملاء")}
-                      </div>
-                      <div className="mt-1 inline-block text-2xl font-semibold" style={{ color: "var(--risk)" }} data-testid="cfo-downstream-sar">
+                  {/* The exposure as one sentence: what we owe, what we can claim back */}
+                  <div className="rounded-xl border px-5 py-5" style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--ground)" }}>
+                    <p className="today-h text-xl leading-relaxed sm:text-2xl" style={{ color: "var(--ink)" }}>
+                      {locale === "ar"
+                        ? `انقطاع ${effectiveHours} ساعات لدى ${vendorNameAr}: نَدين بـ `
+                        : `A ${effectiveHours}-hour outage at ${vendorNameEn}: we owe `}
+                      <span className="inline-block" style={{ color: "var(--risk)" }} data-testid="cfo-downstream-sar">
                         <SarAmount amount={stress.confirmedDownstreamSar} locale={locale} />
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1 text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-                        <span>{stress.dependentCustomerCount} {t(locale, "confirmed contracts", "عقود مؤكدة")}</span>
-                        {stress.pendingDownstreamSar > 0 && (
-                          <span className="inline-flex items-center gap-1">
-                            <span>· +</span>
-                            <SarAmount amount={stress.pendingDownstreamSar} locale={locale} />
-                            <span>{t(locale, "pending link", "بانتظار الاعتماد")}</span>
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="p-4">
-                      <div className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                        {t(locale, `Recoverable from ${vendorNameEn}`, `التعويض المتوقع من ${vendorNameAr}`)}
-                      </div>
-                      <div
-                        className="mt-1 inline-block text-2xl font-semibold"
-                        style={{ color: ambiguousReading.selectedReading === "B" ? "var(--caution)" : "var(--ink)" }}
+                      </span>
+                      {locale === "ar"
+                        ? ` ${stress.dependentCustomerCount <= 2 ? "ل" : "لـ "}${arCount(stress.dependentCustomerCount, "عميل واحد", "عميلين", "عملاء", "عميلاً")}، ويمكننا استرداد `
+                        : ` to ${stress.dependentCustomerCount} customers, and can claim back `}
+                      <span
+                        className="inline-block"
+                        style={{ color: ambiguousReading.selectedReading === "B" ? "var(--caution)" : "var(--teal)" }}
                         data-testid="cfo-recovery-sar"
                       >
                         {ambiguousReading.selectedReading === "undecided" ? (
@@ -844,10 +828,20 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                         ) : (
                           <SarAmount amount={stress.cfoRecoverySarMax} locale={locale} />
                         )}
-                      </div>
-                      <div className="mt-1 text-[12px] font-medium" style={{ color: "var(--caution)" }} data-testid="cfo-recovery-label">
+                      </span>
+                      .
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                      <span className="font-medium" style={{ color: "var(--caution)" }} data-testid="cfo-recovery-label">
                         <RichRiyalText text={t(locale, stress.cfoRecoveryStatusLabel.en, stress.cfoRecoveryStatusLabel.ar)} />
-                      </div>
+                      </span>
+                      {stress.pendingDownstreamSar > 0 && (
+                        <span className="inline-flex items-center gap-1" style={{ color: "var(--ink-subtle)" }}>
+                          <span>+</span>
+                          <SarAmount amount={stress.pendingDownstreamSar} locale={locale} />
+                          <span>{t(locale, "more if the pending link is approved", "إضافية عند اعتماد الربط المعلّق")}</span>
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1228,7 +1222,7 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
                       disabled={customBusy || !customScenario.trim()}
                       data-testid="custom-whatif-submit"
                       className="flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
-                      style={{ backgroundColor: "var(--rail-bg)" }}
+                      style={{ backgroundColor: "var(--teal)" }}
                     >
                       {customBusy ? <Loader2 size={13} className="animate-spin" /> : <FileSearch size={13} strokeWidth={1.6} />}
                       {t(locale, "Scan Clauses", "فحص البنود")}
@@ -1388,26 +1382,29 @@ export function HandoverStressView({ initialSubTab = "dependencies", focusVendor
       {/* SUB-TAB 3: DEDICATED LEGAL REVIEW QUEUE */}
       {subTab === "triage" && (
         <section className="surface-card overflow-hidden" data-testid="day0-triage-strip">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b px-6 py-4">
-            <div>
-              <h3 className="text-sm font-semibold">
-                {t(
-                  locale,
-                  "Signed Contracts — Confirm AI-Extracted Data",
-                  "عقود موقّعة — تأكيد صحة البيانات المستخرجة"
-                )}
-              </h3>
-              <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
-                {t(
-                  locale,
-                  "These contracts are already signed. Review the flagged AI-extracted terms below and confirm they match the contract so Finance totals update.",
-                  "هذه العقود موقّعة بالفعل؛ راجع البنود التي رصدها النظام أدناه وأكّد صحة البيانات المستخرجة لتُعتمد في تقارير الإدارة المالية."
-                )}
-              </p>
-            </div>
-            <span className="text-xs font-semibold" style={{ color: "var(--caution)" }}>
-              {needsReviewContracts.length} {t(locale, "remaining", "متبقية")}
-            </span>
+          <div className="border-b px-6 py-5">
+            <h2 className="today-h text-xl leading-snug sm:text-2xl" style={{ color: "var(--ink)" }}>
+              {needsReviewContracts.length === 0 ? (
+                t(locale, "Every readable contract is confirmed.", "تم تأكيد جميع العقود المقروءة.")
+              ) : (
+                <>
+                  {locale === "ar"
+                    ? `${arCount(needsReviewContracts.length, "عقد واحد موقّع", "عقدان موقّعان", "عقود موقّعة", "عقداً موقّعاً")} بانتظار مراجعة بشرية، بقيمة `
+                    : `${needsReviewContracts.length} signed ${needsReviewContracts.length === 1 ? "contract is" : "contracts are"} waiting for a human check, worth `}
+                  <span className="inline-block" style={{ color: "var(--caution)" }}>
+                    <SarAmount amount={needsReviewContracts.reduce((sum, c) => sum + c.annualSar, 0)} locale={locale} />
+                  </span>
+                  {t(locale, " a year.", " في السنة.")}
+                </>
+              )}
+            </h2>
+            <p className="mt-1.5 text-xs" style={{ color: "var(--ink-muted)" }}>
+              {t(
+                locale,
+                "Their figures were read by the AI. Confirm the flagged terms match the signed text so Finance can rely on them.",
+                "أرقامها مستخرجة آلياً. أكّد تطابق البنود المرصودة مع النص الموقّع لتعتمدها الإدارة المالية."
+              )}
+            </p>
           </div>
 
           {needsReviewContracts.length === 0 ? (

@@ -236,7 +236,7 @@ export function NoticeReadinessDrawer({
                 setShowDraftPack(true);
               }}
               className="flex items-center gap-2 rounded px-4 py-2 text-xs font-semibold text-white"
-              style={{ backgroundColor: alreadyPassed ? "var(--rail-bg)" : "var(--accent)" }}
+              style={{ backgroundColor: alreadyPassed ? "var(--teal)" : "var(--accent)" }}
             >
               <FileText size={14} strokeWidth={1.5} />
               {alreadyPassed

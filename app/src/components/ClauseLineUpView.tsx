@@ -20,7 +20,7 @@ import { runClauseSearch } from "@/engines/clauseSearch";
 import { ApiEnvelope, SearchParseOutput } from "@/ai/types";
 import { Contract, FilterChip, FilterField, FilterOperator } from "@/types/domain";
 import { formatSar, t } from "@/lib/i18n";
-import { formatCategory, formatClauseRef } from "@/lib/formatters";
+import { arCount, formatCategory, formatClauseRef } from "@/lib/formatters";
 import { SarAmount } from "./SarCurrency";
 
 export interface ClauseSearchIntent {
@@ -391,10 +391,12 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
       {/* Header + Board Export Action */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-            {t(locale, "Search Clauses & Export Coverage", "البحث في البنود وتصدير تقرير الإدارة")}
+          <h2 className="today-h text-xl leading-snug sm:text-2xl" style={{ color: "var(--ink)" }}>
+            {locale === "ar"
+              ? `اسأل ${arCount(contracts.length, "عقداً موقّعاً واحداً", "عقدين موقّعين", "عقود موقّعة", "عقداً موقّعاً")}، بنداً بنداً.`
+              : `Ask ${contracts.length} signed contracts, clause by clause.`}
           </h2>
-          <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
+          <p className="mt-1.5 text-xs" style={{ color: "var(--ink-muted)" }}>
             {t(
               locale,
               "Ask a question in plain Arabic or English, then inspect or adjust the structured filters below.",
@@ -420,7 +422,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
       <section className="surface-card p-6">
         <form onSubmit={handleSubmit} className="flex gap-2.5">
           <div
-            className="flex flex-1 items-center gap-2.5 rounded-md border px-3.5 py-2.5"
+            className="flex flex-1 items-center gap-2.5 rounded-lg border px-4 py-3 focus-within:border-[var(--teal)]"
             style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--ground)" }}
           >
             <Search size={15} strokeWidth={1.6} style={{ color: "var(--ink-subtle)" }} />
@@ -434,7 +436,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
                 "Ask in Arabic or English (e.g., contracts with data outside Saudi Arabia)...",
                 "اكتب ما تبحث عنه (مثال: العقود التي تخزّن بيانات خارج المملكة)..."
               )}
-              className="w-full bg-transparent text-xs outline-none"
+              className="w-full bg-transparent text-sm outline-none"
             />
           </div>
           <button
@@ -442,7 +444,7 @@ export function ClauseLineUpView({ searchIntent, onOpenClauseViewer }: Props) {
             disabled={busy}
             data-testid="clause-search-submit"
             className="flex items-center gap-1.5 rounded-md px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50"
-            style={{ backgroundColor: "var(--rail-bg)" }}
+            style={{ backgroundColor: "var(--teal)" }}
           >
             {busy && <Loader2 size={13} className="animate-spin" />}
             {t(locale, "Search & Filter", "بحث وتصفية")}

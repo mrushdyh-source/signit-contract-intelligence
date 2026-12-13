@@ -148,7 +148,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
               onClick={() => setTab("email")}
               className="flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors"
               style={{
-                backgroundColor: tab === "email" ? "var(--rail-bg)" : "transparent",
+                backgroundColor: tab === "email" ? "var(--teal)" : "transparent",
                 color: tab === "email" ? "#FFFFFF" : "var(--ink-muted)",
               }}
             >
@@ -161,7 +161,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
               onClick={() => setTab("replace")}
               className="flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors"
               style={{
-                backgroundColor: tab === "replace" ? "var(--rail-bg)" : "transparent",
+                backgroundColor: tab === "replace" ? "var(--teal)" : "transparent",
                 color: tab === "replace" ? "#FFFFFF" : "var(--ink-muted)",
               }}
             >
@@ -327,7 +327,7 @@ export function RescanRequestModal({ contract, onClose, onResolvedOpenClauses }:
                   disabled={busy}
                   data-testid="rescan-send-btn"
                   className="inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
-                  style={{ backgroundColor: "var(--rail-bg)" }}
+                  style={{ backgroundColor: "var(--teal)" }}
                 >
                   {busy ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} strokeWidth={1.6} />}
                   {t(locale, "Send Request Email", "إرسال طلب النسخة بالبريد")}

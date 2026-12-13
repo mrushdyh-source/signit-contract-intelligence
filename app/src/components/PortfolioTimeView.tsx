@@ -632,8 +632,8 @@ export function PortfolioTimeView({
                                   }
                                 : isUrgentAction
                                 ? {
-                                    borderColor: "var(--rail-bg)",
-                                    backgroundColor: "var(--rail-bg)",
+                                    borderColor: "var(--teal)",
+                                    backgroundColor: "var(--teal)",
                                     color: "#FFFFFF",
                                   }
                                 : {
