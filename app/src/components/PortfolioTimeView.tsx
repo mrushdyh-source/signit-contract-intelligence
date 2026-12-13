@@ -47,13 +47,13 @@ export function PortfolioTimeView({
     setTableFilter(initialTableFilter);
   }, [initialTableFilter]);
 
-  // When the headline scrolls away, a slim bar keeps the live numbers in view while the slider moves.
-  const heroRef = useRef<HTMLElement>(null);
-  const [heroOut, setHeroOut] = useState(false);
+  // The headline stays pinned under the header while scrolling, and gets compact once it is pinned.
+  const markerRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
-    const el = heroRef.current;
+    const el = markerRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setHeroOut(!e.isIntersecting), { rootMargin: "-70px 0px 0px 0px" });
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting), { rootMargin: "-70px 0px 0px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -111,54 +111,21 @@ export function PortfolioTimeView({
 
   return (
     <div className="space-y-6" data-testid="view-portfolio-time">
-      {/* Sticky summary: zero height in the flow, so it takes no space until it shows */}
-      <div className="sticky top-[68px] z-20 h-0" aria-hidden={!heroOut}>
-        <div
-          data-testid="renewals-sticky-summary"
-          className="absolute inset-x-0 top-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border px-4 py-2.5 backdrop-blur transition-[opacity,transform] duration-200"
-          style={{
-            opacity: heroOut ? 1 : 0,
-            transform: heroOut ? "none" : "translateY(-8px)",
-            pointerEvents: heroOut ? "auto" : "none",
-            backgroundColor: "rgba(255,255,255,0.94)",
-            borderColor: "var(--hairline-strong)",
-            boxShadow: "var(--shadow-md)",
-          }}
-        >
-          <span className="text-base font-semibold" style={{ color: "var(--risk)" }}>
-            <SarAmount amount={snap.lockedInSar} locale={locale} />
-          </span>
-          <span className="text-sm font-medium" style={{ color: "var(--ink)" }}>
-            {t(
-              locale,
-              `renews on its own by ${formatGregorianReadable(snap.scrubDateIso, "en")}`,
-              `تتجدد تلقائياً بحلول ${formatGregorianReadable(snap.scrubDateIso, "ar")}`
-            )}
-          </span>
-          <span className="font-mono-num rounded-full px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: "#F0FDFA", color: "var(--teal)" }}>
-            {locale === "ar" ? `+${snap.scrubDayOffset} يوماً` : `+${snap.scrubDayOffset} days`}
-          </span>
-          {snap.uncertaintyBandSar > 0 && (
-            <span className="inline-flex items-center gap-1 text-sm" style={{ color: "var(--caution)" }}>
-              +<SarAmount amount={snap.uncertaintyBandSar} locale={locale} />
-              {t(locale, "unconfirmed", "غير مؤكدة")}
-            </span>
-          )}
-          {nextWindow && (
-            <span className="text-sm" style={{ color: "var(--ink-muted)" }}>
-              {t(
-                locale,
-                `Next window: ${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} days`,
-                `أقرب مهلة: ${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} يوماً`
-              )}
-            </span>
-          )}
-        </div>
-      </div>
+      <div ref={markerRef} className="h-0" aria-hidden />
 
       {/* One sentence: what renews on its own if nobody acts, and when the next window closes */}
-      <section ref={heroRef} className="lp-rise">
-        <h2 className="today-h text-[clamp(1.7rem,3vw,2.6rem)]" style={{ color: "var(--ink)" }}>
+      <section
+        data-testid="renewals-headline"
+        className="sticky top-[68px] z-20 -mx-6 px-6 pb-4 pt-2 transition-shadow duration-200 lg:-mx-8 lg:px-8"
+        style={{
+          backgroundColor: "var(--ground)",
+          boxShadow: stuck ? "0 1px 0 var(--hairline-strong), 0 10px 24px -12px rgba(15,23,42,0.18)" : "none",
+        }}
+      >
+        <h2
+          className="today-h transition-[font-size] duration-200"
+          style={{ color: "var(--ink)", fontSize: stuck ? "clamp(1.05rem,2.2vw,1.35rem)" : "clamp(1.7rem,3vw,2.6rem)" }}
+        >
           {scrubDayOffset > 0 && <span>{t(locale, "If nobody acts, ", "إن لم يتحرك أحد، ")}</span>}
           <span data-testid="scrubber-locked-sar" className="inline-block whitespace-nowrap" style={{ color: "var(--risk)" }}>
             <SarAmount amount={snap.lockedInSar} locale={locale} />
@@ -169,7 +136,10 @@ export function PortfolioTimeView({
             `${scrubDayOffset > 0 ? "تتجدد" : "تجددت"} تلقائياً بحلول ${formatGregorianReadable(snap.scrubDateIso, "ar")}`
           )}
         </h2>
-        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-base" style={{ color: "var(--ink-muted)" }}>
+        <div
+          className={`flex-wrap items-center gap-x-6 gap-y-1 ${stuck ? "mt-1.5 hidden text-sm sm:flex" : "mt-3 flex text-base"}`}
+          style={{ color: "var(--ink-muted)" }}
+        >
           {snap.uncertaintyBandSar > 0 && (
             <span className="inline-flex flex-wrap items-center gap-1.5" data-testid="scrubber-uncertainty-sar" style={{ color: "var(--caution)" }}>
               <span>+</span>
@@ -205,7 +175,7 @@ export function PortfolioTimeView({
               type="button"
               data-testid="kpi-excluded-scans-btn"
               onClick={() => onOpenRescan(excludedScans[0])}
-              className="inline-flex items-center gap-1 font-medium hover:underline"
+              className={`items-center gap-1 font-medium hover:underline ${stuck ? "hidden sm:inline-flex" : "inline-flex"}`}
               style={{ color: "var(--risk)" }}
             >
               · {t(locale, `${excludedScans.length} unreadable scan,`, `${excludedScans.length} ملف غير مقروء بقيمة`)}
