@@ -548,12 +548,12 @@ export function WorkspaceShell() {
           className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-6 py-3.5"
           style={{ backgroundColor: "var(--sheet)", borderColor: "var(--hairline)" }}
         >
-          <div className="flex shrink-0 items-center gap-4">
-            <h1 className="whitespace-nowrap text-base font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
+          <div className="flex min-w-0 items-center gap-4">
+            <h1 className="hidden whitespace-nowrap sm:block text-base font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
               {t(locale, activeNavMeta.en, activeNavMeta.ar)}
             </h1>
             {/* Mobile compact nav */}
-            <div className="flex items-center gap-1 lg:hidden">
+            <div className="flex min-w-0 items-center gap-1 overflow-x-auto lg:hidden">
               {navItems.map((item) => (
                 <button
                   key={item.id}

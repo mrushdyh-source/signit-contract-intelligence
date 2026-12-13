@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { computeScrubberSnapshot } from "@/engines/timeScrubber";
-import { computeOutageStressTest } from "@/engines/slaCredit";
 import { computeHijriDrift, formatGregorianReadable, formatUmmAlQura } from "@/engines/dateCalendar";
 import { Contract, TODAY_ISO } from "@/types/domain";
 import { t } from "@/lib/i18n";
 import { NoticeReadinessDrawer } from "./NoticeReadinessDrawer";
 import type { ActionDraft } from "./CreateActionModal";
-import { RichRiyalText, SAMA_RIYAL_PATHS, SarAmount } from "./SarCurrency";
+import { SarAmount } from "./SarCurrency";
 
 export type RenewalTableFilter = "all" | "actionable" | "locked" | "unverified";
 
@@ -26,7 +25,6 @@ interface Props {
 export function PortfolioTimeView({
   initialTableFilter = "all",
   onOpenClauseViewer,
-  onNavigateToRisk,
   onNavigateToActions,
   onCreateAction,
   onOpenRescan,
@@ -35,8 +33,6 @@ export function PortfolioTimeView({
     locale,
     contracts,
     links,
-    ambiguousReading,
-    selectedOutageHours,
     scrubDayOffset,
     setScrubDayOffset,
     verifyContract,
@@ -52,138 +48,19 @@ export function PortfolioTimeView({
   }, [initialTableFilter]);
 
   const snap = computeScrubberSnapshot(contracts, scrubDayOffset, TODAY_ISO);
-  const stress = computeOutageStressTest(contracts, links, ambiguousReading, selectedOutageHours, "CNT-01");
   const hijriDrift = computeHijriDrift("2024-07-07", "2027-06-05", "2027-02-08", "1448-09-01 AH");
   const excludedScans = contracts.filter((c) => c.verificationState === "excluded_scan");
   const noticeContract = noticeContractId ? contracts.find((c) => c.id === noticeContractId) ?? null : null;
 
-  // Build exact day-by-day Step Function across 0..180 days (flat plateaus + sharp vertical cliffs on exact cutoff days)
-  const timelinePoints = Array.from({ length: 181 }, (_, d) => {
-    const s = computeScrubberSnapshot(contracts, d, TODAY_ISO);
-    return { day: d, locked: s.lockedInSar, upper: s.lockedInWithUncertaintySar };
-  });
-  const maxY = Math.max(8_000_000, ...timelinePoints.map((p) => p.upper));
-  const chartW = 780;
-  const chartH = 216;
-  const padL = 62;
-  const padR = 24;
-  const padT = 28;
-  const padB = 66;
-  const plotW = chartW - padL - padR;
-  const plotH = chartH - padT - padB;
-
-  const xForDay = (d: number) => padL + (Math.max(0, Math.min(180, d)) / 180) * plotW;
-  const yForSar = (sar: number) => padT + plotH - (sar / maxY) * plotH;
-
-  const buildStepVertices = (getter: (p: (typeof timelinePoints)[number]) => number) => {
-    const verts: Array<{ x: string; y: string }> = [];
-    for (let i = 0; i < timelinePoints.length; i++) {
-      const currVal = getter(timelinePoints[i]);
-      const prevVal = i > 0 ? getter(timelinePoints[i - 1]) : currVal;
-      const x = xForDay(timelinePoints[i].day).toFixed(1);
-      const y = yForSar(currVal).toFixed(1);
-      if (i > 0 && currVal !== prevVal) {
-        verts.push({ x, y: yForSar(prevVal).toFixed(1) });
-        verts.push({ x, y });
-      } else if (i === 0 || i === timelinePoints.length - 1) {
-        verts.push({ x, y });
-      }
-    }
-    return verts;
-  };
-
-  const lockedStepVerts = buildStepVertices((p) => p.locked);
-  const upperStepVerts = buildStepVertices((p) => p.upper);
-
-  const lockedLine = lockedStepVerts.map((v, i) => `${i === 0 ? "M" : "L"} ${v.x} ${v.y}`).join(" ");
-  const upperBandArea = [
-    ...upperStepVerts.map((v, i) => `${i === 0 ? "M" : "L"} ${v.x} ${v.y}`),
-    ...[...lockedStepVerts].reverse().map((v) => `L ${v.x} ${v.y}`),
-    "Z",
-  ].join(" ");
-  const lockedArea = [
-    ...lockedStepVerts.map((v, i) => `${i === 0 ? "M" : "L"} ${v.x} ${v.y}`),
-    `L ${xForDay(180).toFixed(1)} ${(padT + plotH).toFixed(1)}`,
-    `L ${xForDay(0).toFixed(1)} ${(padT + plotH).toFixed(1)}`,
-    "Z",
-  ].join(" ");
-
-  const scrubX = xForDay(scrubDayOffset);
-  const tooltipX = Math.max(padL + 88, Math.min(chartW - padR - 88, scrubX));
-
-  // Dynamically derive a marker for EVERY renewal step-up in days 1..180 so no step is ever unexplained
-  const shortCounterparty = (name: string, lang: "en" | "ar") => {
-    const cleaned = name
-      .replace(/^مؤسسة\s+/, "")
-      .replace(/^شركة\s+/, "")
-      .replace(/\s+(Insurance|Technologies|Facilities|Systems|Analytics|Communications|Real Estate|Field Ops|HR|Legal)$/i, "")
-      .trim();
-    const parts = cleaned.split(/\s+/);
-    if (lang === "ar") {
-      return parts.length > 2 ? parts.slice(0, 2).join(" ") : cleaned;
-    }
-    return parts[0] || cleaned;
-  };
-
-  const groupedStepDays = new Map<number, typeof snap.items>();
-  for (const item of snap.items) {
-    const d = item.daysUntilCutoffFromToday;
-    if (d < 1 || d > 180) continue;
-    const list = groupedStepDays.get(d) ?? [];
-    list.push(item);
-    groupedStepDays.set(d, list);
-  }
-
-  const sortedStepDays = [...groupedStepDays.keys()].sort((a, b) => a - b);
-  const lastXByRow = [-999, -999];
-  const milestoneDots = sortedStepDays.map((day) => {
-    const dayItems = groupedStepDays.get(day)!;
-    const primary = [...dayItems].sort((a, b) => b.annualSar - a.annualSar)[0];
-    const totalAddedSar = dayItems.reduce((sum, it) => sum + it.annualSar, 0);
-    const hasMismatch = dayItems.some((it) => it.hasArEnMismatch);
-    const hasHijri = dayItems.some((it) => Boolean(it.cutoffHijri));
-
-    const baseAr = shortCounterparty(primary.counterpartyAr, "ar");
-    const baseEn = shortCounterparty(primary.counterpartyEn, "en");
-    const suffixAr =
-      dayItems.length > 1
-        ? ` (+${dayItems.length - 1})`
-        : hasMismatch
-        ? " (90 يوماً)"
-        : hasHijri
-        ? " (هجري)"
-        : "";
-    const suffixEn =
-      dayItems.length > 1
-        ? ` (+${dayItems.length - 1})`
-        : hasMismatch
-        ? " (90d)"
-        : hasHijri
-        ? " (Hijri)"
-        : "";
-
-    const mx = xForDay(day);
-    let row = 0;
-    if (mx - lastXByRow[0] < 66) {
-      row = mx - lastXByRow[1] >= 66 ? 1 : lastXByRow[0] <= lastXByRow[1] ? 0 : 1;
-    }
-    lastXByRow[row] = mx;
-
-    const color = hasMismatch ? "#C81E1E" : hasHijri || totalAddedSar >= 500_000 ? "#B45309" : "#0F3D5E";
-    return {
-      day,
-      labelEn: `${baseEn}${suffixEn}`,
-      labelAr: `${baseAr}${suffixAr}`,
-      fullNamesEn: dayItems.map((it) => it.counterpartyEn).join(", "),
-      fullNamesAr: dayItems.map((it) => it.counterpartyAr).join("، "),
-      cutoffDate: primary.cutoffDate,
-      cutoffHijri: primary.cutoffHijri,
-      totalAddedSar,
-      color,
-      row,
-      isKey: hasMismatch || hasHijri,
-    };
-  });
+  // ---- Notice windows: one row per contract whose notice cutoff falls in the next 180 days ----
+  const DAYS = 180;
+  const pct = (d: number) => `${(Math.max(0, Math.min(DAYS, d)) / DAYS) * 100}%`;
+  const runway = snap.items
+    .filter((i) => i.daysUntilCutoffFromToday >= 0 && i.daysUntilCutoffFromToday <= DAYS)
+    .sort((x, y) => x.daysUntilCutoffFromToday - y.daysUntilCutoffFromToday);
+  const renewedBeforeToday = snap.items.filter((i) => i.daysUntilCutoffFromToday < 0);
+  const nextWindow = runway.find((i) => i.daysUntilCutoffFromToday > scrubDayOffset);
+  const crossedNow = runway.filter((i) => i.daysUntilCutoffFromToday <= scrubDayOffset);
 
   const dualMonthTicks = [
     { day: 8, en: "Dec / Rajab", ar: "ديسمبر / رجب" },
@@ -201,42 +78,6 @@ export function PortfolioTimeView({
     { day: 60, en: "Al-Olaya Hijri (+60d)", ar: "العليا هجري (+60)" },
     { day: 100, en: "Al-Bayan (+100d)", ar: "البيان (+100)" },
   ];
-
-  const latestCrossedMilestone = [...milestoneDots].reverse().find((m) => scrubDayOffset >= m.day);
-  const nextUpcomingMilestone = milestoneDots.find((m) => m.day > scrubDayOffset);
-
-  const activeMilestoneHint = (() => {
-    if (!latestCrossedMilestone) {
-      if (nextUpcomingMilestone) {
-        const daysAway = nextUpcomingMilestone.day - scrubDayOffset;
-        return {
-          en: `Next notice cutoff: ${nextUpcomingMilestone.fullNamesEn} in ${daysAway}d (${formatGregorianReadable(nextUpcomingMilestone.cutoffDate, "en")}).`,
-          ar: `أقرب موعد إشعار قادم: ${nextUpcomingMilestone.fullNamesAr} بعد ${daysAway} أيام (${formatGregorianReadable(nextUpcomingMilestone.cutoffDate, "ar")}).`,
-        };
-      }
-      return {
-        en: "No upcoming notice cutoffs in the next 180 days.",
-        ar: "لا توجد مواعيد إشعارات قادمة خلال الـ 180 يوماً القادمة.",
-      };
-    }
-    if (latestCrossedMilestone.day === 60) {
-      return {
-        en: `Al-Olaya Lease Hijri cutoff crossed: 8 Feb 2027 = 1 Ramadan 1448 AH (${hijriDrift.naiveDriftDays}d earlier than Gregorian).`,
-        ar: `عقد العليا العقارية (هجري): 8 فبراير 2027 = 1 رمضان 1448 هـ (أبكر بـ ${hijriDrift.naiveDriftDays} يوماً من الميلادي).`,
-      };
-    }
-    if (latestCrossedMilestone.day === 41) {
-      return {
-        en: "WadiGrid Arabic 90d cutoff crossed (20 Jan 2027) — triggers +7% 3-year lock-in without notice.",
-        ar: "تم تجاوز موعد إشعار وادي جريد العربي (20 يناير 2027) — يدخل التجديد التلقائي بزيادة +7% لـ 3 سنوات.",
-      };
-    }
-    const addedFormatted = latestCrossedMilestone.totalAddedSar.toLocaleString("en-US");
-    return {
-      en: `Auto-renewed: ${latestCrossedMilestone.fullNamesEn} (${formatGregorianReadable(latestCrossedMilestone.cutoffDate, "en")}, +SAR ${addedFormatted}).`,
-      ar: `تجدّد تلقائياً: ${latestCrossedMilestone.fullNamesAr} (${formatGregorianReadable(latestCrossedMilestone.cutoffDate, "ar")} · +${addedFormatted} ريال).`,
-    };
-  })();
 
   const formatArYears = (years: number) => {
     if (years === 1) return "سنة";
@@ -259,311 +100,256 @@ export function PortfolioTimeView({
 
   return (
     <div className="space-y-6" data-testid="view-portfolio-time">
-      {/* Clean 3-Column Financial Snapshot (1 Concept per Tile) */}
-      <section className="surface-card grid grid-cols-1 divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(
-              locale,
-              `Auto-Renewing by ${snap.scrubDateIso}`,
-              `التزامات تتجدد تلقائياً بحلول ${snap.scrubDateIso}`
-            )}
-          </div>
-          <div
-            className="mt-1.5 inline-block whitespace-nowrap text-2xl font-semibold tracking-tight"
-            style={{ color: "var(--ink)" }}
-            data-testid="scrubber-locked-sar"
-          >
+      {/* One sentence: what renews on its own if nobody acts, and when the next window closes */}
+      <section className="lp-rise">
+        <h2 className="today-h text-[clamp(1.7rem,3vw,2.6rem)]" style={{ color: "var(--ink)" }}>
+          {scrubDayOffset > 0 && <span>{t(locale, "If nobody acts, ", "إن لم يتحرك أحد، ")}</span>}
+          <span data-testid="scrubber-locked-sar" className="inline-block whitespace-nowrap" style={{ color: "var(--risk)" }}>
             <SarAmount amount={snap.lockedInSar} locale={locale} />
-          </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs" style={{ color: "var(--caution)" }} data-testid="scrubber-uncertainty-sar">
-            <span>+</span>
-            <SarAmount amount={snap.uncertaintyBandSar} locale={locale} />
-            <span>{t(locale, "in Legal review", "بانتظار الاعتماد القانوني")}</span>
-          </div>
+          </span>{" "}
+          {t(
+            locale,
+            `${scrubDayOffset > 0 ? "renews" : "has renewed"} on its own by ${formatGregorianReadable(snap.scrubDateIso, "en")}`,
+            `${scrubDayOffset > 0 ? "تتجدد" : "تجددت"} تلقائياً بحلول ${formatGregorianReadable(snap.scrubDateIso, "ar")}`
+          )}
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-base" style={{ color: "var(--ink-muted)" }}>
+          {snap.uncertaintyBandSar > 0 && (
+            <span className="inline-flex flex-wrap items-center gap-1.5" data-testid="scrubber-uncertainty-sar" style={{ color: "var(--caution)" }}>
+              <span>+</span>
+              <SarAmount amount={snap.uncertaintyBandSar} locale={locale} />
+              <span>{t(locale, "more if the unconfirmed contracts hold", "إضافية إن ثبتت العقود غير المؤكدة")}</span>
+            </span>
+          )}
+          {nextWindow && (
+            <span>
+              {t(locale, "Next window closes in ", "أقرب مهلة تُغلق بعد ")}
+              <span className="font-semibold" style={{ color: "var(--teal)" }}>
+                {t(
+                  locale,
+                  `${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} days`,
+                  `${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} يوماً`
+                )}
+              </span>
+              {t(locale, `: ${nextWindow.counterpartyEn}`, `: ${nextWindow.counterpartyAr}`)}
+            </span>
+          )}
         </div>
-
-        <div className="p-5">
-          <div className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "Active Portfolio", "إجمالي العقود النشطة")}
-          </div>
-          <div className="mt-1.5 inline-block whitespace-nowrap text-2xl font-semibold">
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" style={{ color: "var(--ink-subtle)" }}>
+          <span>{t(locale, "Active portfolio", "إجمالي العقود النشطة")}</span>
+          <span className="font-semibold" style={{ color: "var(--ink)" }}>
             <SarAmount amount={snap.readablePortfolioSar} locale={locale} />
-          </div>
-          <div className="mt-1.5 text-xs" style={{ color: "var(--ink-subtle)" }}>
-            {snap.readableCount} / {snap.totalCount} {t(locale, "contracts", "عقداً")} · {snap.verifiedCount}{" "}
-            {t(locale, "verified", "معتمداً")}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          disabled={excludedScans.length === 0}
-          onClick={() => {
-            if (excludedScans[0]) onOpenRescan(excludedScans[0]);
-          }}
-          data-testid="kpi-excluded-scans-btn"
-          className={`group p-5 text-start transition-colors ${excludedScans.length > 0 ? "cursor-pointer hover:bg-[var(--row-hover)]" : ""}`}
-        >
-          <div className="flex items-center justify-between text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-            <span>{t(locale, "Excluded Scans", "ملفات غير واضحة")}</span>
-            {excludedScans.length > 0 && (
-              <ArrowUpRight
-                size={14}
-                strokeWidth={1.6}
-                className="opacity-50 transition-opacity group-hover:opacity-100 rtl:scale-x-[-1]"
-                style={{ color: "var(--risk)" }}
-              />
-            )}
-          </div>
-          <div
-            className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap text-2xl font-semibold"
-            style={{ color: snap.excludedScanCount > 0 ? "var(--risk)" : "var(--verified)" }}
-          >
-            {snap.excludedScanCount > 0 ? (
-              <>
-                <span>{snap.excludedScanCount} {t(locale, "·", "ملف ·")}</span>
-                <SarAmount amount={snap.excludedMaterialitySar} locale={locale} />
-              </>
-            ) : (
-              <span>{t(locale, "0 Excluded", "الكل مقروء")}</span>
-            )}
-          </div>
-          <div className="mt-1.5 text-xs" style={{ color: "var(--ink-subtle)" }}>
-            {snap.excludedScanCount > 0
-              ? t(locale, "Click to request or replace clean scan", "اضغط لطلب أو استبدال النسخة الواضحة")
-              : t(locale, "All contracts included in active totals", "جميع العقود مدرجة في إجمالي المحفظة")}
-          </div>
-        </button>
+          </span>
+          <span>
+            · {snap.readableCount}/{snap.totalCount} {t(locale, "contracts readable", "عقود مقروءة")} · {snap.verifiedCount}{" "}
+            {t(locale, "confirmed", "مؤكدة")}
+          </span>
+          {excludedScans.length > 0 && (
+            <button
+              type="button"
+              data-testid="kpi-excluded-scans-btn"
+              onClick={() => onOpenRescan(excludedScans[0])}
+              className="inline-flex items-center gap-1 font-medium hover:underline"
+              style={{ color: "var(--risk)" }}
+            >
+              · {t(locale, `${excludedScans.length} unreadable scan,`, `${excludedScans.length} ملف غير مقروء بقيمة`)}
+              <SarAmount amount={snap.excludedMaterialitySar} locale={locale} />
+              {t(locale, "· request a clean copy", "· اطلب نسخة واضحة")}
+            </button>
+          )}
+        </p>
       </section>
 
-      {/* Slim Outage Recovery Status Bar */}
-      <div
-        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-5 py-3 text-xs"
-        style={{ backgroundColor: "var(--sheet)", borderColor: "var(--hairline)" }}
-      >
-        <div className="flex items-center gap-2">
-          <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-            {t(locale, "WadiGrid Outage Credit:", "تعويض انقطاع وادي جريد:")}
-          </span>
-          <span data-testid="cfo-credit-status-badge" className="font-semibold" style={{ color: "var(--caution)" }}>
-            <RichRiyalText text={t(locale, stress.cfoRecoveryStatusLabel.en, stress.cfoRecoveryStatusLabel.ar)} />
-          </span>
-        </div>
-        {onNavigateToRisk && (
-          <button
-            type="button"
-            onClick={onNavigateToRisk}
-            className="inline-flex items-center gap-1 font-semibold hover:underline"
-            style={{ color: "var(--accent)" }}
-          >
-            {t(locale, "View Impact Analysis", "عرض تحليل أثر الانقطاع")}
-            <ArrowRight size={12} className="rtl:scale-x-[-1]" />
-          </button>
-        )}
-      </div>
-
-      {/* Hero Visualization: Dual-Calendar Interactive SVG Time Scrubber */}
-      <section className="surface-card p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Notice windows: each contract is a row; teal = time to act, red = renews on its own */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold tracking-tight">
-              {t(locale, "Renewal Lock-In Timeline", "الجدول الزمني لتجديد العقود")}
-            </h2>
-            <p className="mt-1 text-xs" style={{ color: "var(--ink-muted)" }}>
-              {t(
-                locale,
-                "Move the slider across the next 180 days (Gregorian & Umm al-Qura Hijri) to preview automatic renewals.",
-                "حرّك المؤشر خلال الـ 180 يوماً القادمة لمعاينة العقود التي ستتجدد تلقائياً بالتقويمين الميلادي والهجري."
-              )}
-            </p>
+            <h3 className="text-base font-semibold" style={{ color: "var(--ink)" }}>
+              {t(locale, "Notice windows, next 180 days", "مهل الإشعار خلال 180 يوماً")}
+            </h3>
+            <div className="mt-1.5 flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--ink-muted)" }}>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-2.5 w-5 rounded-sm" style={{ backgroundColor: "rgba(15,118,110,0.22)" }} />
+                {t(locale, "Time to send notice", "وقت متاح لإرسال الإشعار")}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-2.5 w-5 rounded-sm" style={{ backgroundColor: "rgba(200,30,30,0.14)" }} />
+                {t(locale, "Renews on its own", "يتجدد تلقائياً")}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-3 w-3 rounded-full border-2 border-white" style={{ backgroundColor: "var(--ink)", boxShadow: "0 0 0 1px var(--hairline-strong)" }} />
+                {t(locale, "Notice deadline", "آخر موعد للإشعار")}
+              </span>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            {presetMilestones.map((p) => (
-              <button
-                key={p.day}
-                type="button"
-                data-testid={`scrub-preset-${p.day}`}
-                onClick={() => setScrubDayOffset(p.day)}
-                className="font-mono-num whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-semibold transition-colors"
-                style={{
-                  borderColor: scrubDayOffset === p.day ? "var(--rail-bg)" : "var(--hairline-strong)",
-                  backgroundColor: scrubDayOffset === p.day ? "var(--rail-bg)" : "#FFFFFF",
-                  color: scrubDayOffset === p.day ? "#FFFFFF" : "var(--ink)",
-                }}
-              >
-                {t(locale, p.en, p.ar)}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {presetMilestones.map((p) => {
+              const on = scrubDayOffset === p.day;
+              return (
+                <button
+                  key={p.day}
+                  type="button"
+                  data-testid={`scrub-preset-${p.day}`}
+                  onClick={() => setScrubDayOffset(p.day)}
+                  aria-pressed={on}
+                  className="font-mono-num whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
+                  style={{
+                    borderColor: on ? "var(--teal)" : "var(--hairline-strong)",
+                    backgroundColor: on ? "var(--teal)" : "#FFFFFF",
+                    color: on ? "#FFFFFF" : "var(--ink)",
+                  }}
+                >
+                  {t(locale, p.en, p.ar)}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Live Dual-Calendar Readout Bar (Gregorian + Umm al-Qura Hijri side-by-side) */}
+        {/* The day you are looking at, in both calendars */}
         <div
           data-testid="dual-calendar-readout"
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-xs"
-          style={{ backgroundColor: "var(--ground)", borderColor: "var(--hairline)" }}
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-6 py-3 text-sm"
+          style={{ backgroundColor: "var(--ground)" }}
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: "var(--ink)" }}>
-              <Calendar size={14} strokeWidth={1.6} style={{ color: "var(--accent)" }} />
-              <span>{t(locale, "Gregorian:", "الميلادي:")}</span>
-              <span className="font-mono-num">{formatGregorianReadable(snap.scrubDateIso, locale)}</span>
+          <span className="inline-flex items-center gap-2 font-semibold" style={{ color: "var(--ink)" }}>
+            <Calendar size={15} strokeWidth={1.7} style={{ color: "var(--teal)" }} />
+            {formatGregorianReadable(snap.scrubDateIso, locale)}
+          </span>
+          <span style={{ color: "var(--ink-muted)" }}>{formatUmmAlQura(snap.scrubDateIso, locale)}</span>
+          <span className="font-mono-num rounded-full px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: "#F0FDFA", color: "var(--teal)" }}>
+            {locale === "ar" ? `+${snap.scrubDayOffset} يوماً` : `+${snap.scrubDayOffset} days`}
+          </span>
+          {crossedNow.length > 0 && scrubDayOffset > 0 && (
+            <span className="text-sm" style={{ color: "var(--risk)" }}>
+              {t(
+                locale,
+                `${crossedNow.length} ${crossedNow.length === 1 ? "window has" : "windows have"} closed by this day`,
+                `${crossedNow.length === 1 ? "أُغلقت مهلة واحدة" : `أُغلقت ${crossedNow.length} مهل`} بحلول هذا اليوم`
+              )}
             </span>
-            <span style={{ color: "var(--hairline-strong)" }}>|</span>
-            <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: "var(--accent)" }}>
-              <span>{t(locale, "Hijri (Umm al-Qura):", "الهجري (أم القرى):")}</span>
-              <span className="font-mono-num">{formatUmmAlQura(snap.scrubDateIso, locale)}</span>
-            </span>
-            <span
-              className="font-mono-num rounded bg-white px-2 py-0.5 text-[12px] font-semibold"
-              style={{ color: "var(--ink-muted)", border: "1px solid var(--hairline)" }}
-            >
-              {locale === "ar" ? `+${snap.scrubDayOffset} يوماً` : `+${snap.scrubDayOffset}d`}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[12.5px] font-medium" style={{ color: "var(--caution)" }}>
-            <Sparkles size={13} strokeWidth={1.6} className="shrink-0" />
-            <span>{t(locale, activeMilestoneHint.en, activeMilestoneHint.ar)}</span>
-          </div>
+          )}
         </div>
 
-        {/* SVG Cumulative Lock-In Chart (Clean Y-axis separation + Dual Month Axis + Staggered Milestones) */}
-        <div className="mt-3 rounded-lg border p-3" style={{ backgroundColor: "var(--ground)" }}>
-          <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full" aria-label="Time scrubber cumulative lock-in chart">
-            <defs>
-              <pattern id="uncertaintyHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                <rect width="8" height="8" fill="rgba(180,83,9,0.08)" />
-                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(180,83,9,0.24)" strokeWidth="2" />
-              </pattern>
-            </defs>
-
-            {yTicks.map((val) => {
-              const y = yForSar(val);
-              return (
-                <g key={val}>
-                  <line x1={padL} y1={y} x2={chartW - padR} y2={y} stroke="rgba(15,23,42,0.07)" strokeWidth="1" />
-                  <text x={padL - 12} y={y + 3} fontSize="9.5" fontFamily="sans-serif" textAnchor="end" fill="#64748B">
-                    {val === 0 ? "0" : locale === "ar" ? `${val / 1_000_000} م` : `${val / 1_000_000}M`}
-                  </text>
-                </g>
-              );
-            })}
-
-            <path d={upperBandArea} fill="url(#uncertaintyHatch)" />
-            <path d={lockedArea} fill="rgba(200,30,30,0.08)" />
-            <path d={lockedLine} fill="none" stroke="#C81E1E" strokeWidth="2" />
-
-            {milestoneDots.map((m) => {
-              const mx = xForDay(m.day);
-              const stepY = yForSar(timelinePoints[m.day]?.locked ?? 0);
-              const passed = scrubDayOffset >= m.day;
-              const labelY = m.row === 1 ? padT + plotH + 29 : padT + plotH + 15;
-              return (
-                <g key={m.day} onClick={() => setScrubDayOffset(m.day)} style={{ cursor: "pointer" }}>
-                  <title>
-                    {locale === "ar"
-                      ? `${m.fullNamesAr} — موعد الإشعار ${m.cutoffDate} (+${m.totalAddedSar.toLocaleString("en-US")} ريال)`
-                      : `${m.fullNamesEn} — Cutoff ${m.cutoffDate} (+SAR ${m.totalAddedSar.toLocaleString("en-US")})`}
-                  </title>
-                  <line
-                    x1={mx}
-                    y1={padT}
-                    x2={mx}
-                    y2={padT + plotH}
-                    stroke={passed ? m.color : "rgba(15,23,42,0.16)"}
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
-                  />
-                  <circle cx={mx} cy={stepY} r="3" fill={passed ? m.color : "#C81E1E"} stroke="#FFFFFF" strokeWidth="1" />
-                  <circle cx={mx} cy={padT + plotH} r="3" fill={passed ? m.color : "#94A3B8"} />
-                  <text
-                    x={mx}
-                    y={labelY}
-                    fontSize="8.8"
-                    fontFamily="sans-serif"
-                    textAnchor="middle"
-                    fill={passed ? m.color : "#64748B"}
-                    fontWeight={m.isKey ? "700" : "500"}
-                  >
-                    {locale === "ar" ? m.labelAr : m.labelEn}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Dual-Calendar Month Ticks along the bottom rail */}
-            {dualMonthTicks.map((mt) => {
-              const mx = xForDay(mt.day);
-              return (
-                <text
+        <div className="px-6 pb-5 pt-3">
+          {/* month axis, aligned with the tracks */}
+          <div className="hidden gap-4 sm:grid sm:grid-cols-[minmax(0,14rem)_1fr_8.5rem]">
+            <span />
+            <div className="relative h-5">
+              {dualMonthTicks.map((mt) => (
+                <span
                   key={mt.day}
-                  x={mx}
-                  y={chartH - 5}
-                  fontSize="8.5"
-                  fontFamily="sans-serif"
-                  textAnchor="middle"
-                  fill="#94A3B8"
+                  className="absolute -translate-x-1/2 whitespace-nowrap text-[11px] rtl:translate-x-1/2"
+                  style={{ insetInlineStart: pct(mt.day), color: "var(--ink-subtle)" }}
                 >
-                  {locale === "ar" ? mt.ar : mt.en}
-                </text>
+                  {t(locale, mt.en, mt.ar)}
+                </span>
+              ))}
+            </div>
+            <span />
+          </div>
+
+          <ol className="divide-y" aria-label={t(locale, "Contracts by notice deadline", "العقود حسب آخر موعد للإشعار")}>
+            {runway.map((item) => {
+              const day = item.daysUntilCutoffFromToday;
+              const closed = day <= scrubDayOffset;
+              const unconfirmed = item.verificationState === "needs_review";
+              return (
+                <li key={item.contractId} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,14rem)_1fr_8.5rem]">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold" style={{ color: closed ? "var(--ink-muted)" : "var(--ink)" }}>
+                      {t(locale, item.counterpartyEn, item.counterpartyAr)}
+                    </p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs" style={{ color: "var(--ink-subtle)" }}>
+                      <span dir="ltr" className="font-mono-num">{formatGregorianReadable(item.cutoffDate, locale)}</span>
+                      {item.hasArEnMismatch && (
+                        <span className="font-semibold" style={{ color: "var(--risk)" }}>
+                          · {t(locale, "Arabic date is earlier", "الموعد العربي أبكر")}
+                        </span>
+                      )}
+                      {item.cutoffHijri && <span style={{ color: "var(--caution)" }}>· {t(locale, "Hijri date", "تاريخ هجري")}</span>}
+                      {unconfirmed && <span>· {t(locale, "unconfirmed", "غير مؤكد")}</span>}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setScrubDayOffset(day)}
+                    aria-label={t(locale, `Jump to ${item.counterpartyEn}'s deadline`, `الانتقال إلى موعد ${item.counterpartyAr}`)}
+                    className="group relative order-last col-span-2 h-8 w-full sm:order-none sm:col-span-1"
+                  >
+                    <span
+                      className="absolute inset-y-1.5 start-0 rounded-s-md transition-colors"
+                      style={{ width: pct(day), backgroundColor: closed ? "rgba(200,30,30,0.10)" : "rgba(15,118,110,0.18)" }}
+                    />
+                    <span
+                      className="absolute inset-y-1.5 end-0 rounded-e-md"
+                      style={{
+                        width: pct(DAYS - day),
+                        backgroundColor: "rgba(200,30,30,0.12)",
+                        backgroundImage: unconfirmed
+                          ? "repeating-linear-gradient(-45deg, transparent 0 5px, rgba(255,255,255,0.7) 5px 8px)"
+                          : undefined,
+                      }}
+                    />
+                    <span
+                      className="absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-white transition-transform group-hover:scale-125"
+                      style={{
+                        insetInlineStart: `calc(${pct(day)} - 7px)`,
+                        backgroundColor: closed ? "var(--risk)" : "var(--ink)",
+                        boxShadow: "0 0 0 1px rgba(15,23,42,0.18)",
+                      }}
+                    />
+                    {/* the day you are looking at */}
+                    <span
+                      className="pointer-events-none absolute -inset-y-1.5 w-0.5 rounded-full"
+                      style={{ insetInlineStart: pct(scrubDayOffset), backgroundColor: "var(--ink)" }}
+                    />
+                  </button>
+
+                  <div className="text-end">
+                    <div className="text-sm font-semibold" style={{ color: closed ? "var(--risk)" : "var(--ink)" }}>
+                      <SarAmount amount={item.annualSar} locale={locale} />
+                    </div>
+                    <div className="text-xs" style={{ color: closed ? "var(--risk)" : "var(--teal)" }}>
+                      {closed
+                        ? t(locale, "renews on its own", "يتجدد تلقائياً")
+                        : t(locale, `${day - scrubDayOffset} days to act`, `متبقٍ ${day - scrubDayOffset} يوماً`)}
+                    </div>
+                  </div>
+                </li>
               );
             })}
+          </ol>
 
-            <line x1={scrubX} y1={padT - 4} x2={scrubX} y2={padT + plotH + 2} stroke="#0A0F1C" strokeWidth="1.75" />
-            <circle cx={scrubX} cy={yForSar(snap.lockedInSar)} r="5" fill="#C81E1E" stroke="#FFFFFF" strokeWidth="2" />
-            <circle cx={scrubX} cy={yForSar(snap.lockedInWithUncertaintySar)} r="4" fill="#B45309" stroke="#FFFFFF" strokeWidth="1.5" />
-
-            <rect x={tooltipX - 88} y="2" width="176" height="20" rx="4" fill="#0A0F1C" />
-            {locale === "ar" ? (
-              <>
-                <g transform={`translate(${tooltipX - 78}, 6.5) scale(0.0085)`} fill="#FFFFFF">
-                  <path d={SAMA_RIYAL_PATHS[0]} />
-                  <path d={SAMA_RIYAL_PATHS[1]} />
-                </g>
-                <text x={tooltipX + 7} y="15" fontSize="9.5" fontFamily="sans-serif" fontWeight="600" textAnchor="middle" fill="#FFFFFF">
-                  {(snap.lockedInSar / 1_000_000).toFixed(2)} مليون · {formatGregorianReadable(snap.scrubDateIso, "ar")}
-                </text>
-              </>
-            ) : (
-              <text x={tooltipX} y="15" fontSize="9.5" fontFamily="sans-serif" fontWeight="600" textAnchor="middle" fill="#FFFFFF">
-                SAR {(snap.lockedInSar / 1_000_000).toFixed(2)}M · {formatGregorianReadable(snap.scrubDateIso, "en")}
-              </text>
-            )}
-          </svg>
-        </div>
-
-        {/* Tactile Scrubber Slider (LTR-aligned with SVG time axis 0 -> 180d so thumb tracks cursor 1:1 in Arabic & English) */}
-        <div className="mt-4">
-          <div dir="ltr" className="px-3">
-            <div style={{ paddingLeft: `${(padL / chartW) * 100}%`, paddingRight: `${(padR / chartW) * 100}%` }}>
-              <input
-                type="range"
-                dir="ltr"
-                min={0}
-                max={180}
-                value={scrubDayOffset}
-                data-testid="time-scrubber-slider"
-                onChange={(e) => setScrubDayOffset(Number(e.target.value))}
-                className="elite-scrubber w-full"
-              />
-            </div>
-          </div>
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 text-xs" style={{ color: "var(--ink-muted)" }}>
-            <div className="flex flex-wrap items-center gap-5">
-              <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: "var(--risk)" }} />
-                {t(locale, "Auto-renewed spend", "عقود تدخل التجديد التلقائي")}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="hatch-caution inline-block h-2.5 w-2.5 rounded-xs border" style={{ borderColor: "var(--caution-border)" }} />
-                {t(locale, "Unverified contracts (tightens on verify)", "عقود بانتظار المراجعة القانونية")}
-              </span>
-            </div>
-            <span className="text-[12px] font-medium" style={{ color: "var(--ink-subtle)" }}>
-              {t(locale, "Click any milestone dot on the chart to jump directly", "اضغط على أي نقطة في الرسم للانتقال المباشر")}
+          {/* the slider sits under the tracks, so it lines up with the days */}
+          <div className="mt-3 grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,14rem)_1fr_8.5rem] sm:gap-4">
+            <span className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
+              {t(locale, "Move through time", "تحرّك عبر الزمن")}
             </span>
+            <input
+              type="range"
+              dir={locale === "ar" ? "rtl" : "ltr"}
+              min={0}
+              max={DAYS}
+              value={scrubDayOffset}
+              data-testid="time-scrubber-slider"
+              aria-label={t(locale, "Day to look at", "اليوم المعروض")}
+              onChange={(e) => setScrubDayOffset(Number(e.target.value))}
+              className="elite-scrubber w-full"
+            />
+            <span />
           </div>
+
+          {renewedBeforeToday.length > 0 && (
+            <p className="mt-4 border-t pt-3 text-xs" style={{ color: "var(--ink-subtle)" }}>
+              {t(
+                locale,
+                `Already renewed before today: ${renewedBeforeToday.map((i) => i.counterpartyEn).join(", ")}.`,
+                `تجددت قبل اليوم: ${renewedBeforeToday.map((i) => i.counterpartyAr).join("، ")}.`
+              )}
+            </p>
+          )}
         </div>
       </section>
 
