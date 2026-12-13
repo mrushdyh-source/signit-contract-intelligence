@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Calendar } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { computeScrubberSnapshot } from "@/engines/timeScrubber";
@@ -46,6 +46,17 @@ export function PortfolioTimeView({
   useEffect(() => {
     setTableFilter(initialTableFilter);
   }, [initialTableFilter]);
+
+  // When the headline scrolls away, a slim bar keeps the live numbers in view while the slider moves.
+  const heroRef = useRef<HTMLElement>(null);
+  const [heroOut, setHeroOut] = useState(false);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHeroOut(!e.isIntersecting), { rootMargin: "-70px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const snap = computeScrubberSnapshot(contracts, scrubDayOffset, TODAY_ISO);
   const hijriDrift = computeHijriDrift("2024-07-07", "2027-06-05", "2027-02-08", "1448-09-01 AH");
@@ -100,8 +111,53 @@ export function PortfolioTimeView({
 
   return (
     <div className="space-y-6" data-testid="view-portfolio-time">
+      {/* Sticky summary: zero height in the flow, so it takes no space until it shows */}
+      <div className="sticky top-[68px] z-20 h-0" aria-hidden={!heroOut}>
+        <div
+          data-testid="renewals-sticky-summary"
+          className="absolute inset-x-0 top-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border px-4 py-2.5 backdrop-blur transition-[opacity,transform] duration-200"
+          style={{
+            opacity: heroOut ? 1 : 0,
+            transform: heroOut ? "none" : "translateY(-8px)",
+            pointerEvents: heroOut ? "auto" : "none",
+            backgroundColor: "rgba(255,255,255,0.94)",
+            borderColor: "var(--hairline-strong)",
+            boxShadow: "var(--shadow-md)",
+          }}
+        >
+          <span className="text-base font-semibold" style={{ color: "var(--risk)" }}>
+            <SarAmount amount={snap.lockedInSar} locale={locale} />
+          </span>
+          <span className="text-sm font-medium" style={{ color: "var(--ink)" }}>
+            {t(
+              locale,
+              `renews on its own by ${formatGregorianReadable(snap.scrubDateIso, "en")}`,
+              `تتجدد تلقائياً بحلول ${formatGregorianReadable(snap.scrubDateIso, "ar")}`
+            )}
+          </span>
+          <span className="font-mono-num rounded-full px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: "#F0FDFA", color: "var(--teal)" }}>
+            {locale === "ar" ? `+${snap.scrubDayOffset} يوماً` : `+${snap.scrubDayOffset} days`}
+          </span>
+          {snap.uncertaintyBandSar > 0 && (
+            <span className="inline-flex items-center gap-1 text-sm" style={{ color: "var(--caution)" }}>
+              +<SarAmount amount={snap.uncertaintyBandSar} locale={locale} />
+              {t(locale, "unconfirmed", "غير مؤكدة")}
+            </span>
+          )}
+          {nextWindow && (
+            <span className="text-sm" style={{ color: "var(--ink-muted)" }}>
+              {t(
+                locale,
+                `Next window: ${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} days`,
+                `أقرب مهلة: ${nextWindow.daysUntilCutoffFromToday - scrubDayOffset} يوماً`
+              )}
+            </span>
+          )}
+        </div>
+      </div>
+
       {/* One sentence: what renews on its own if nobody acts, and when the next window closes */}
-      <section className="lp-rise">
+      <section ref={heroRef} className="lp-rise">
         <h2 className="today-h text-[clamp(1.7rem,3vw,2.6rem)]" style={{ color: "var(--ink)" }}>
           {scrubDayOffset > 0 && <span>{t(locale, "If nobody acts, ", "إن لم يتحرك أحد، ")}</span>}
           <span data-testid="scrubber-locked-sar" className="inline-block whitespace-nowrap" style={{ color: "var(--risk)" }}>
