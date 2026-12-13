@@ -25,6 +25,44 @@ import {
 import { suggestLinksForContract } from "@/engines/linkMatcher";
 import { formatTaskStatus } from "@/lib/formatters";
 
+/** An archived contract keeps its dependency links, so restoring it brings everything back. */
+export interface ArchivedContract {
+  contract: Contract;
+  links: ContractLink[];
+  archivedAt: string;
+}
+
+// ponytail: the Today decisions and the outage numbers are built on these two contracts; a real build would
+// derive the anchors from the open decisions instead of naming them.
+const SCENARIO_ANCHORS = ["CNT-01", "CNT-02"];
+
+/** Why a contract cannot be archived right now, or null when it can. */
+export function archiveBlock(contract: Contract, majedTasks: MajedTask[]): { en: string; ar: string } | null {
+  if (SCENARIO_ANCHORS.includes(contract.id)) {
+    return { en: "Part of today's open decisions", ar: "جزء من قرارات اليوم المفتوحة" };
+  }
+  const open = majedTasks.filter((tk) => tk.contractId === contract.id && tk.status !== "done").length;
+  if (open > 0) {
+    return { en: `Has ${open} open follow-up${open === 1 ? "" : "s"}`, ar: `عليه ${open === 1 ? "تكليف مفتوح" : `${open} تكليفات مفتوحة`}` };
+  }
+  return null;
+}
+
+const normName = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(co|company|ltd|llc|inc|the)\b/g, "").trim();
+
+/** The older contract this one most likely repeats: same counterparty, and the same value or the same title. */
+export function duplicateOf(contract: Contract, contracts: Contract[]): Contract | undefined {
+  const name = normName(contract.counterparty.en);
+  return contracts.find(
+    (o) =>
+      o.id !== contract.id &&
+      !o.amendsContractId &&
+      !contract.amendsContractId &&
+      normName(o.counterparty.en) === name &&
+      (o.annualSar === contract.annualSar || normName(o.title.en) === normName(contract.title.en))
+  );
+}
+
 export interface AppState {
   locale: Locale;
   activePersona: PersonaId | null;
@@ -32,6 +70,7 @@ export interface AppState {
   selectedOutageHours: 4 | 9 | 24;
   contracts: Contract[];
   links: ContractLink[];
+  archived: ArchivedContract[];
   ambiguousReading: AmbiguousReading;
   majedTasks: MajedTask[];
   watches: PinnedWatch[];
@@ -95,6 +134,9 @@ export interface AppState {
   ) => void;
   prepareProtectiveNotice: (contractId: string) => void;
   importContract: (contract: Contract) => { suggestedLinks: ContractLink[] };
+  archiveContract: (contractId: string) => void;
+  restoreContract: (contractId: string) => void;
+  deleteArchivedContract: (contractId: string) => void;
   pinWatch: (title: string, query: string, chips: FilterChip[]) => void;
   removeWatch: (watchId: string) => void;
   recordQuery: (query: string, chips: FilterChip[]) => void;
@@ -113,6 +155,7 @@ function makeInitialData() {
     selectedOutageHours: 9 as 4 | 9 | 24,
     contracts: structuredClone(INITIAL_CONTRACTS),
     links: structuredClone(INITIAL_LINKS),
+    archived: [] as ArchivedContract[],
     ambiguousReading: structuredClone(INITIAL_AMBIGUOUS_READING),
     majedTasks: structuredClone(INITIAL_MAJED_TASKS),
     watches: structuredClone(INITIAL_WATCHES),
@@ -686,6 +729,71 @@ export const useAppStore = create<AppState>()(
         });
 
         return { suggestedLinks };
+      },
+
+      archiveContract: (contractId) => {
+        const s = get();
+        const contract = s.contracts.find((c) => c.id === contractId);
+        if (!contract || archiveBlock(contract, s.majedTasks)) return;
+        const own = (l: ContractLink) => l.upstreamContractId === contractId || l.downstreamContractId === contractId;
+        set({
+          contracts: s.contracts.filter((c) => c.id !== contractId),
+          links: s.links.filter((l) => !own(l)),
+          archived: [{ contract, links: s.links.filter(own), archivedAt: TODAY_ISO }, ...s.archived], // the workspace runs on its own "today"
+          auditLog: [
+            {
+              id: `AUD-${Date.now()}`,
+              timestamp: new Date().toISOString(),
+              actor: s.activePersona ?? "noura",
+              action: "CONTRACT_ARCHIVED",
+              detail: `Archived ${contract.counterparty.en} (${contract.id}); it no longer counts in totals.`,
+              detailAr: `أُرشف عقد ${contract.counterparty.ar} (${contract.id}) ولم يعد يُحتسب في المجاميع.`,
+            },
+            ...s.auditLog,
+          ].slice(0, 50),
+        });
+      },
+
+      restoreContract: (contractId) => {
+        const s = get();
+        const entry = s.archived.find((a) => a.contract.id === contractId);
+        if (!entry) return;
+        set({
+          contracts: [entry.contract, ...s.contracts.filter((c) => c.id !== contractId)],
+          links: [...entry.links.filter((l) => !s.links.some((x) => x.id === l.id)), ...s.links],
+          archived: s.archived.filter((a) => a.contract.id !== contractId),
+          auditLog: [
+            {
+              id: `AUD-${Date.now()}`,
+              timestamp: new Date().toISOString(),
+              actor: s.activePersona ?? "noura",
+              action: "CONTRACT_RESTORED",
+              detail: `Restored ${entry.contract.counterparty.en} (${contractId}).`,
+              detailAr: `استُعيد عقد ${entry.contract.counterparty.ar} (${contractId}).`,
+            },
+            ...s.auditLog,
+          ].slice(0, 50),
+        });
+      },
+
+      deleteArchivedContract: (contractId) => {
+        const s = get();
+        const entry = s.archived.find((a) => a.contract.id === contractId);
+        if (!entry) return;
+        set({
+          archived: s.archived.filter((a) => a.contract.id !== contractId),
+          auditLog: [
+            {
+              id: `AUD-${Date.now()}`,
+              timestamp: new Date().toISOString(),
+              actor: s.activePersona ?? "noura",
+              action: "CONTRACT_DELETED",
+              detail: `Deleted ${entry.contract.counterparty.en} (${contractId}) for good.`,
+              detailAr: `حُذف عقد ${entry.contract.counterparty.ar} (${contractId}) نهائياً.`,
+            },
+            ...s.auditLog,
+          ].slice(0, 50),
+        });
       },
 
       pinWatch: (title, query, chips) =>

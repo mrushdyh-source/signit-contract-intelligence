@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   Activity,
   BookOpen,
+  Building2,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
   Clock,
@@ -15,10 +17,12 @@ import {
   Pin,
   RotateCcw,
   Search,
+  Signature,
   User,
 } from "lucide-react";
-import { useAppStore } from "@/store/useAppStore";
+import { duplicateOf, useAppStore } from "@/store/useAppStore";
 import { runClauseSearch } from "@/engines/clauseSearch";
+import { computeScrubberSnapshot } from "@/engines/timeScrubber";
 import { PERSONAS, t } from "@/lib/i18n";
 import { Contract, FilterChip, PersonaId, TODAY_HIJRI, TODAY_HIJRI_AR, TODAY_ISO } from "@/types/domain";
 import { LoginView } from "./LoginView";
@@ -344,7 +348,6 @@ export function WorkspaceShell() {
   const persona = PERSONAS[activePersona];
   const viewerContract = viewerContractId ? contracts.find((c) => c.id === viewerContractId) ?? null : null;
   const pendingLinksCount = links.filter((l) => l.status === "pending").length;
-  const needsReviewCount = contracts.filter((c) => c.verificationState === "needs_review").length;
   const openActionsCount = majedTasks.filter((tk) => tk.status !== "done").length;
 
   function openCreateAction(draft: ActionDraft | null = null) {
@@ -403,18 +406,27 @@ export function WorkspaceShell() {
     handleOpenClauseSearch({ query: q, runAi: true });
   }
 
+  // Renewals badge: notice windows that close in the next 180 days (the same window the Renewals screen shows)
+  const upcomingNoticeCount = computeScrubberSnapshot(contracts, 0, TODAY_ISO).items.filter(
+    (i) => i.daysUntilCutoffFromToday >= 0 && i.daysUntilCutoffFromToday <= 180
+  ).length;
+
   const navItems: Array<{
     id: ActiveTab;
     en: string;
     ar: string;
     icon: typeof Clock;
+    group: "work" | "portfolio";
     badge?: number;
+    badgeTone?: "alert" | "count";
+    badgeHint?: { en: string; ar: string };
   }> = [
-    { id: "overview", en: "Today", ar: "اليوم", icon: LayoutDashboard },
-    { id: "portfolio", en: "Renewals & Timeline", ar: "التجديدات والمواعيد", icon: Clock, badge: needsReviewCount },
-    { id: "handover", en: "Dependencies & Risk", ar: "ترابط العقود والمخاطر", icon: Activity, badge: pendingLinksCount },
-    { id: "contracts", en: "Contracts", ar: "سجل العقود", icon: FolderKanban, badge: contracts.length },
-    { id: "actions", en: "Actions & Follow-ups", ar: "التكليفات والمتابعة", icon: ClipboardCheck, badge: openActionsCount },
+    { id: "overview", en: "Today", ar: "اليوم", icon: LayoutDashboard, group: "work" },
+    { id: "actions", en: "Actions & Follow-ups", ar: "التكليفات والمتابعة", icon: ClipboardCheck, group: "work", badge: openActionsCount, badgeTone: "alert", badgeHint: { en: "open follow-ups", ar: "تكليفات مفتوحة" } },
+    { id: "portfolio", en: "Renewals & Timeline", ar: "التجديدات والمواعيد", icon: Clock, group: "portfolio", badge: upcomingNoticeCount, badgeTone: "alert", badgeHint: { en: "notice windows in 180 days", ar: "مواعيد إشعار خلال 180 يوماً" } },
+    { id: "handover", en: "Dependencies & Risk", ar: "ترابط العقود والمخاطر", icon: Activity, group: "portfolio", badge: pendingLinksCount, badgeTone: "alert", badgeHint: { en: "links awaiting a decision", ar: "روابط بانتظار القرار" } },
+    { id: "contracts", en: "Contracts", ar: "سجل العقود", icon: FolderKanban, group: "portfolio", badge: contracts.length, badgeTone: "count", badgeHint: { en: "signed contracts", ar: "عقود موقّعة" } },
+    { id: "clauses", en: "Clause Search", ar: "البحث في البنود", icon: FileSearch, group: "portfolio" },
   ];
 
   const activeNavMeta =
@@ -429,115 +441,144 @@ export function WorkspaceShell() {
     <div className="flex min-h-screen" style={{ backgroundColor: "var(--ground)" }} data-testid="workspace-shell">
       {/* LEFT OBSIDIAN NAVIGATION RAIL (Viewport-pinned, independent of main page scroll) */}
       <aside
-        className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between overflow-y-auto border-e lg:flex"
+        className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-e lg:flex"
         style={{ backgroundColor: "var(--rail-bg)", borderColor: "var(--rail-border)", color: "var(--rail-ink)" }}
       >
         <div className="p-4">
-          {/* Brand: Clear Product (Signit) vs Customer Tenant (Sawari Workspace) */}
-          <div className="px-2 py-2">
-            <div className="flex items-center gap-3">
-              <div
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-xs font-bold"
-                style={{ borderColor: "rgba(45,212,191,0.28)", backgroundColor: "var(--rail-surface)", color: "#2DD4BF" }}
-              >
-                S
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="truncate text-sm font-semibold text-white">Signit</span>
-                  <span
-                    className="rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
-                    style={{ backgroundColor: "rgba(45,212,191,0.14)", color: "#2DD4BF" }}
-                  >
-                    {t(locale, "AI", "ذكي")}
-                  </span>
-                </div>
-                <div className="truncate text-[11.5px]" style={{ color: "var(--rail-subtle)" }}>
-                  {t(locale, "Post-Signature Intelligence", "ذكاء ما بعد التوقيع")}
-                </div>
+          {/* Brand: the product (Signit) above the customer's workspace (Sawari) */}
+          <div className="flex items-center gap-3 px-2 pt-1">
+            <div
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
+              style={{ background: "linear-gradient(135deg, #14B8A6, var(--teal))", boxShadow: "0 6px 16px -6px rgba(20,184,166,0.55)" }}
+              aria-hidden
+            >
+              <Signature size={18} strokeWidth={1.9} />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[15px] font-bold tracking-tight text-white">Signit</div>
+              <div className="truncate text-[11.5px]" style={{ color: "var(--rail-muted)" }}>
+                {t(locale, "Contract intelligence", "ذكاء العقود بعد التوقيع")}
               </div>
             </div>
-            <div
-              data-testid="workspace-tenant-badge"
-              className="mt-3 rounded-md border px-2.5 py-1.5 text-[11.5px]"
-              style={{ borderColor: "var(--rail-border)", backgroundColor: "var(--rail-surface)" }}
-            >
+          </div>
+
+          <div
+            data-testid="workspace-tenant-badge"
+            className="mt-4 flex items-center gap-2.5 rounded-lg border px-3 py-2.5"
+            style={{ borderColor: "var(--rail-border)", backgroundColor: "var(--rail-surface)" }}
+          >
+            <Building2 size={15} strokeWidth={1.6} className="shrink-0" style={{ color: "var(--rail-muted)" }} />
+            <div className="min-w-0">
               <div className="text-[10.5px] font-medium" style={{ color: "var(--rail-subtle)" }}>
-                {t(locale, "Active Workspace", "مساحة العمل")}
+                {t(locale, "Workspace", "مساحة العمل")}
               </div>
-              <div className="mt-0.5 truncate font-semibold text-slate-100">
+              <div className="truncate text-[12.5px] font-semibold text-slate-100">
                 {t(locale, "Sawari Managed Services", "سواري للخدمات المدارة")}
               </div>
             </div>
           </div>
 
-          {/* Primary Navigation */}
-          <nav className="mt-6 space-y-1" aria-label="Workspace views">
-            {navItems.map((item) => {
-              const active = activeTab === item.id;
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-testid={`nav-tab-${item.id}`}
-                  onClick={() => setActiveTab(item.id)}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 text-start text-xs font-medium transition-colors ${active ? "text-white" : "text-[var(--rail-muted)] hover:bg-white/5 hover:text-white"}`}
-                  style={{ backgroundColor: active ? "var(--rail-active)" : undefined }}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon size={15} strokeWidth={1.6} style={{ color: active ? "#2DD4BF" : "var(--rail-subtle)" }} />
-                    <span>{t(locale, item.en, item.ar)}</span>
-                  </span>
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span
-                      dir="ltr"
-                      className="font-mono-num rounded px-1.5 py-0.5 text-[11px] font-semibold"
-                      style={{
-                        backgroundColor: active ? "rgba(45,212,191,0.16)" : "rgba(255,255,255,0.06)",
-                        color: active ? "#2DD4BF" : "var(--rail-muted)",
-                      }}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+          {/* Primary navigation, in two groups: my work, then the portfolio */}
+          <nav className="mt-6" aria-label={t(locale, "Workspace views", "أقسام مساحة العمل")}>
+            {(["work", "portfolio"] as const).map((group) => (
+              <div key={group} className={group === "portfolio" ? "mt-5" : ""}>
+                <div className="mb-1.5 px-3 text-[11px] font-semibold" style={{ color: "var(--rail-subtle)" }}>
+                  {group === "work" ? t(locale, "My work", "عملي") : t(locale, "Portfolio", "المحفظة")}
+                </div>
+                <div className="space-y-0.5">
+                  {navItems.filter((item) => item.group === group).map((item) => {
+                    const active = activeTab === item.id;
+                    const Icon = item.icon;
+                    const showBadge = item.badge !== undefined && item.badge > 0;
+                    const alert = item.badgeTone === "alert";
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        data-testid={item.id === "clauses" ? "nav-rail-clauses" : `nav-tab-${item.id}`}
+                        onClick={() => setActiveTab(item.id)}
+                        aria-current={active ? "page" : undefined}
+                        className={`group relative flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-start text-[13px] font-medium transition-colors ${active ? "text-white" : "text-[var(--rail-muted)] hover:bg-white/5 hover:text-white"}`}
+                        style={{ backgroundColor: active ? "rgba(20,184,166,0.13)" : undefined }}
+                      >
+                        {active && (
+                          <span
+                            className="absolute inset-y-2 start-0 w-[3px] rounded-full"
+                            style={{ backgroundColor: "#2DD4BF" }}
+                            aria-hidden
+                          />
+                        )}
+                        <span className="flex min-w-0 items-center gap-3">
+                          <Icon
+                            size={16}
+                            strokeWidth={1.7}
+                            className="shrink-0 transition-colors group-hover:text-white"
+                            style={{ color: active ? "#2DD4BF" : undefined }}
+                          />
+                          <span className="truncate">{t(locale, item.en, item.ar)}</span>
+                        </span>
+                        {showBadge && (
+                          <span
+                            dir="ltr"
+                            title={item.badgeHint ? t(locale, item.badgeHint.en, item.badgeHint.ar) : undefined}
+                            aria-label={item.badgeHint ? `${item.badge} ${t(locale, item.badgeHint.en, item.badgeHint.ar)}` : undefined}
+                            className="font-mono-num min-w-[1.5rem] rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold"
+                            style={{
+                              backgroundColor: alert ? "rgba(251,191,36,0.16)" : "rgba(255,255,255,0.06)",
+                              color: alert ? "#FBBF24" : "var(--rail-muted)",
+                            }}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
         </div>
 
-        {/* Bottom Quiet Date Stamp + Rail Actions */}
-        <div className="border-t p-3 text-xs" style={{ borderColor: "var(--rail-border)" }}>
-          <div className="mb-2.5 px-3">
-            <div className="font-mono-num text-[12px] font-medium text-slate-300">
-              {t(locale, "10 Dec 2026", "10 ديسمبر 2026")}
-            </div>
-            <div className="font-mono-num text-[11.5px] text-teal-400">
-              {t(locale, TODAY_HIJRI, TODAY_HIJRI_AR)}
+        {/* Today's date in both calendars, then the quiet rail actions */}
+        <div className="p-4 pt-0">
+          <div
+            className="flex items-center gap-3 rounded-lg border px-3 py-2.5"
+            style={{ borderColor: "var(--rail-border)", backgroundColor: "var(--rail-surface)" }}
+          >
+            <CalendarDays size={16} strokeWidth={1.6} className="shrink-0" style={{ color: "#2DD4BF" }} />
+            <div className="min-w-0 leading-tight">
+              <div className="font-mono-num text-[12.5px] font-semibold text-slate-100">
+                {t(locale, "10 Dec 2026", "10 ديسمبر 2026")}
+              </div>
+              <div className="font-mono-num mt-0.5 text-[11.5px]" style={{ color: "var(--rail-muted)" }}>
+                {t(locale, TODAY_HIJRI, TODAY_HIJRI_AR)}
+              </div>
             </div>
           </div>
-          <button
-            type="button"
-            data-testid="tour-rail-toggle"
-            onClick={() => setTourRailOpen(!tourRailOpen)}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start font-medium hover:bg-white/5"
-            style={{ color: tourRailOpen ? "#2DD4BF" : "var(--rail-muted)" }}
-          >
-            <BookOpen size={14} strokeWidth={1.5} />
-            <span>{t(locale, "Guided Walkthrough", "جولة سريعة")}</span>
-          </button>
-          <button
-            type="button"
-            data-testid="reset-demo-btn"
-            onClick={resetDemoData}
-            className="mt-0.5 flex w-full items-center gap-2 rounded-md px-3 py-2 text-start font-medium hover:bg-white/5"
-            style={{ color: "var(--rail-muted)" }}
-          >
-            <RotateCcw size={14} strokeWidth={1.5} />
-            <span>{t(locale, "Reset Workspace", "إعادة ضبط البيانات")}</span>
-          </button>
+          <div className="mt-2 grid grid-cols-2 gap-1 text-[12px]">
+            <button
+              type="button"
+              data-testid="tour-rail-toggle"
+              onClick={() => setTourRailOpen(!tourRailOpen)}
+              aria-pressed={tourRailOpen}
+              className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-medium transition-colors hover:bg-white/5 hover:text-white"
+              style={{ color: tourRailOpen ? "#2DD4BF" : "var(--rail-muted)" }}
+            >
+              <BookOpen size={14} strokeWidth={1.6} />
+              <span>{t(locale, "Walkthrough", "جولة سريعة")}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="reset-demo-btn"
+              onClick={resetDemoData}
+              className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-medium transition-colors hover:bg-white/5 hover:text-white"
+              style={{ color: "var(--rail-muted)" }}
+            >
+              <RotateCcw size={14} strokeWidth={1.6} />
+              <span>{t(locale, "Reset", "إعادة ضبط")}</span>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -903,11 +944,13 @@ export function WorkspaceShell() {
         locale={locale}
         importedIds={contracts.map((c) => c.id)}
         onImportComplete={(c) => importContract(c)}
-        onOpen={() => setImportOpen(true)}
         onOpenDependencies={(vendorId) => {
           setFocusVendorId(vendorId);
           handleNavigate("handover", "dependencies");
         }}
+        onOpenContracts={() => handleNavigate("contracts")}
+        onOpenLegalQueue={() => handleNavigate("handover", "triage")}
+        findDuplicate={(c) => duplicateOf(c, useAppStore.getState().contracts)}
         onClose={() => setImportOpen(false)}
       />
 

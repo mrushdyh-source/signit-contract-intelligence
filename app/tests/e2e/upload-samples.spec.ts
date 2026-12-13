@@ -40,9 +40,11 @@ async function confirmAndWait(page: Page) {
   await expect(page.getByTestId("analysis-done")).toBeVisible({ timeout: 90_000 });
 }
 
-async function openDetails(page: Page) {
-  await page.getByTestId("view-details-btn").click();
-  await expect(page.getByTestId("import-findings")).toBeVisible();
+// The upload window only uploads: the results are listed where they are handled, starting with the Contracts register.
+async function openContracts(page: Page) {
+  await page.getByTestId("view-in-contracts-btn").click();
+  await expect(page.getByTestId("view-contracts-vault")).toBeVisible();
+  return page.getByTestId("view-contracts-vault");
 }
 
 test.describe("Upload: files are chosen and confirmed, then analysed and connected in the background", () => {
@@ -64,29 +66,23 @@ test.describe("Upload: files are chosen and confirmed, then analysed and connect
     await expect(page.getByTestId("view-contracts-vault")).toBeVisible();
     await expect(page.getByTestId("analysis-done")).toBeVisible({ timeout: 90_000 });
     const card = page.getByTestId("analysis-status");
-    await expect(card).toContainText("2 contracts analysed");
+    await expect(card).toContainText("2 contracts added");
+    await expect(card).toContainText("Thamd");
+    await expect(card).toContainText("Arid");
     await expect(card).toContainText("Connected: 4 gaps found");
+    await expect(page.getByTestId("view-details-btn")).toHaveCount(0);
     await page.screenshot({ path: path.join(SHOTS_DIR, "10-upload-status-card.png"), fullPage: false });
 
-    await openDetails(page);
-    const findings = page.getByTestId("import-findings");
-    await expect(findings).toContainText("Thamd");
-    await expect(findings).toContainText("customer contract");
-    for (const fact of ["SAR 2,100,000", "99.95%", "4h", "SAR 4,000,000", "Inside Saudi Arabia only", "1 Nov 2027"]) {
-      await expect(findings).toContainText(fact);
+    // The terms the AI read are in the register, on the contracts' own rows
+    const vault = await openContracts(page);
+    for (const fact of ["Thamd", "2,100,000", "2027-11-01", "Arid", "780,000", "2027-01-30", "Mismatch", "Uploaded"]) {
+      await expect(vault).toContainText(fact);
     }
-    await expect(findings).toContainText("Arid");
-    await expect(findings).toContainText("vendor contract");
-    for (const fact of ["SAR 780,000", "99.5%", "72h", "SAR 1,000,000", "30 Jan 2027"]) {
-      await expect(findings).toContainText(fact);
-    }
-    await expect(findings).toContainText("from the Arabic text");
-    await expect(findings).toContainText("The other language says 60 days. Counting from it would be 30 days late.");
-    await expect(findings).toContainText("Connected to another contract: 4 gaps found");
-    await expect(findings).toContainText("SLA gap");
-    await expect(findings).toContainText("KSA-only");
-    await expect(findings).toContainText("68h breach-notice gap");
-    await expect(findings).toContainText("SAR 3,000,000 liability gap");
+    // Reopening the upload window shows an empty upload form, not the last results
+    await page.getByTestId("vault-filter-all").click();
+    await page.getByRole("button", { name: "Import Contract" }).click();
+    await expect(page.getByTestId("import-vault-modal")).not.toContainText("Thamd");
+    await page.getByTestId("import-vault-modal").getByRole("button").first().click();
     expect(EMOJI_RE.test(await page.locator("body").innerText())).toBe(false);
     expect(await overflow(page)).toBeLessThanOrEqual(2);
     await page.screenshot({ path: path.join(SHOTS_DIR, "08-upload-linked-findings.png"), fullPage: false });
@@ -104,12 +100,12 @@ test.describe("Upload: files are chosen and confirmed, then analysed and connect
     await openUploadTab(page);
     await stage(page, [THAMD.file]);
     await confirmAndWait(page);
-    await expect(page.getByTestId("analysis-status")).toContainText("1 contract analysed");
+    await expect(page.getByTestId("analysis-status")).toContainText("1 contract added");
     await expect(page.getByTestId("analysis-status")).not.toContainText("Connected");
-    await openDetails(page);
-    await expect(page.getByTestId("import-findings")).toContainText("No other contract to connect to yet");
-    await expect(page.getByTestId("import-findings")).toContainText(/This contract names Arid/);
+    await expect(page.getByTestId("analysis-status")).toContainText(/It names Arid/);
 
+    await page.getByTestId("open-import-vault-btn").click();
+    await page.getByTestId("import-tab-upload").click();
     await stage(page, [ARID.file]);
     await confirmAndWait(page);
     await expect(page.getByTestId("analysis-status")).toContainText("Connected: 4 gaps found");
@@ -124,16 +120,14 @@ test.describe("Upload: files are chosen and confirmed, then analysed and connect
     await stage(page, [ARID.file, THAMD.file]);
     await confirmAndWait(page);
     const card = page.getByTestId("analysis-status");
-    await expect(card).toContainText("تم تحليل 2 عقد");
+    await expect(card).toContainText("تمت إضافة عقدين");
+    await expect(card).toContainText("مورّد");
     await expect(card).toContainText("تم الربط: 4 فجوات");
     expect(await overflow(page)).toBeLessThanOrEqual(2);
 
-    await openDetails(page);
-    const findings = page.getByTestId("import-findings");
-    await expect(findings).toContainText("عقد مورّد");
-    await expect(findings).toContainText("آخر يوم لإرسال الإشعار");
-    await expect(findings).toContainText("النص الآخر يقول 60 يوماً");
-    await expect(findings).toContainText("ارتبط بعقد آخر: 4 فجوات");
+    const vault = await openContracts(page);
+    await expect(vault).toContainText("مرفوع");
+    await expect(vault).toContainText("اختلاف لغوي");
     expect(EMOJI_RE.test(await page.locator("body").innerText())).toBe(false);
     expect(await overflow(page)).toBeLessThanOrEqual(2);
     await page.screenshot({ path: path.join(SHOTS_DIR, "09-upload-linked-findings-ar.png"), fullPage: false });
@@ -153,7 +147,7 @@ test.describe("Upload: files are chosen and confirmed, then analysed and connect
     await confirmAndWait(page);
     await expect(page.getByTestId("analysis-status")).toContainText("Nothing was added");
     await expect(page.getByTestId("upload-note")).toContainText("The file could not be read");
-    await expect(page.getByTestId("view-details-btn")).toHaveCount(0);
+    await expect(page.getByTestId("view-in-contracts-btn")).toHaveCount(0);
   });
 
   test("5. A file of the wrong type, dropped on the box, is refused before anything is sent", async ({ page }) => {
@@ -172,5 +166,38 @@ test.describe("Upload: files are chosen and confirmed, then analysed and connect
     await expect(page.getByTestId("upload-note")).toContainText("Please upload a PDF or a text file.");
     await expect(page.getByTestId("staged-files")).toHaveCount(0);
     expect(sent).toBe(0);
+  });
+
+  test("6. Archive: a contract leaves the totals, can be restored, and can be deleted for good; anchors are protected", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("locale-toggle-landing").click();
+    await page.getByTestId("launch-workspace-cta").click();
+    await page.getByTestId("login-as-noura").click();
+    await page.getByTestId("nav-tab-contracts").click();
+    const vault = page.getByTestId("view-contracts-vault");
+    await expect(vault).toContainText("16 signed contracts");
+    // WadiGrid carries today's decisions, so it cannot be archived
+    await expect(page.getByTestId("archive-CNT-01")).toBeDisabled();
+
+    const id = await page.locator('[data-testid^="archive-CNT-"]:not([disabled])').first().getAttribute("data-testid");
+    const cid = id!.replace("archive-", "");
+    await page.getByTestId(`archive-${cid}`).click();
+    await page.getByTestId(`confirm-archive-${cid}`).click();
+    await expect(vault).toContainText("15 signed contracts");
+    await expect(page.getByTestId("archived-count-btn")).toContainText("1 archived");
+
+    await page.getByTestId("vault-filter-archived").click();
+    await page.getByTestId(`restore-${cid}`).click();
+    await expect(vault).toContainText("16 signed contracts");
+
+    await page.getByTestId("vault-filter-all").click();
+    await page.getByTestId(`archive-${cid}`).click();
+    await page.getByTestId(`confirm-archive-${cid}`).click();
+    await page.getByTestId("vault-filter-archived").click();
+    await page.getByTestId(`delete-${cid}`).click();
+    await page.getByTestId(`confirm-delete-${cid}`).click();
+    await expect(page.getByTestId("archived-list")).toContainText("Nothing is archived.");
+    await expect(vault).toContainText("15 signed contracts");
+    expect(await overflow(page)).toBeLessThanOrEqual(2);
   });
 });

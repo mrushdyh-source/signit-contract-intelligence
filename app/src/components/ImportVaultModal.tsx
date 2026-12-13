@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertTriangle, ArrowRight, CheckCircle2, FileText, FolderOpen, Loader2, Upload, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, FolderOpen, Loader2, Upload, X } from "lucide-react";
 import { Contract, ContractLink, Locale, VaultImportItem } from "@/types/domain";
 import { VAULT_IMPORT_ITEMS } from "@/data/contracts";
 import { ApiEnvelope, ExtractOutput } from "@/ai/types";
 import { extractionToContract } from "@/engines/uploadMapper";
 import { t } from "@/lib/i18n";
+import { arCount } from "@/lib/formatters";
 
 interface Props {
   open: boolean;
@@ -15,8 +16,12 @@ interface Props {
   onImportComplete: (contract: Contract) => { suggestedLinks: ContractLink[] } | void;
   /** Jump to Dependencies & Risk with this vendor selected. */
   onOpenDependencies?: (vendorId: string) => void;
-  /** Reopen this window (used by the progress card's "View details"). */
-  onOpen?: () => void;
+  /** Jump to the Contracts register, where the new contracts are listed. */
+  onOpenContracts?: () => void;
+  /** Jump to the Legal review queue. */
+  onOpenLegalQueue?: () => void;
+  /** The contract an upload most likely repeats, if any. */
+  findDuplicate?: (contract: Contract) => Contract | undefined;
   onClose: () => void;
 }
 
@@ -34,11 +39,11 @@ async function fileToBase64(file: Blob): Promise<string> {
 // Same file name gives the same id, so uploading a file again replaces it instead of adding a duplicate.
 const uploadId = (name: string) => `UPL-${[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36).toUpperCase().slice(-5)}`;
 
-type Outcome = { fileName: string; result: ApiEnvelope<ExtractOutput>; contract?: Contract; links: ContractLink[] };
+type Outcome = { fileName: string; result: ApiEnvelope<ExtractOutput>; contract?: Contract; links: ContractLink[]; duplicate?: Contract };
 type Item = { name: string; id: string; pdf?: Blob; text?: string };
 const MAX_FILES = 6;
 
-export function ImportVaultModal({ open, locale, importedIds, onImportComplete, onOpenDependencies, onOpen, onClose }: Props) {
+export function ImportVaultModal({ open, locale, importedIds, onImportComplete, onOpenDependencies, onOpenContracts, onOpenLegalQueue, findDuplicate, onClose }: Props) {
   const [tab, setTab] = useState<"vault" | "upload">("vault");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>(0);
@@ -59,8 +64,11 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
         body: JSON.stringify({ rawText: item.rawTextExcerpt, ocrConfidence: item.ocrConfidence }),
       });
       const json = (await res.json()) as ApiEnvelope<ExtractOutput>;
-      setOutcomes([{ fileName: item.fileName, result: json, links: [] }]);
-      onImportComplete(item.contractPayload);
+      const out = onImportComplete(item.contractPayload);
+      setOutcomes([{ fileName: item.fileName, result: json, contract: item.contractPayload, links: out?.suggestedLinks ?? [] }]);
+      setUploadNote(null);
+      setStatusOpen(true);
+      onClose();
     } finally {
       setBusyId(null);
     }
@@ -115,8 +123,9 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
           return;
         }
         const contract = extractionToContract(json.data, item.id);
+        const duplicate = findDuplicate?.(contract); // checked before adding, against what is already there
         const out = onImportComplete(contract);
-        done.push({ fileName: item.name, result: json, contract, links: out?.suggestedLinks ?? [] });
+        done.push({ fileName: item.name, result: json, contract, links: out?.suggestedLinks ?? [], duplicate });
       });
       setOutcomes(done);
     } catch {
@@ -169,15 +178,6 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
     await analyze(items);
   }
 
-  const fmtDate = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
-    });
-  const fmtSar = (n?: number | null) => (typeof n === "number" ? `SAR ${n.toLocaleString("en-US")}` : t(locale, "Not stated", "غير مذكور"));
-
   const stages = [
     t(locale, "Reading the files", "قراءة الملفات"),
     t(locale, "AI extracts the terms", "الذكاء الاصطناعي يستخرج الشروط"),
@@ -186,102 +186,11 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
 
   const links = outcomes.flatMap((o) => o.links);
   const gapCount = links.reduce((s, l) => s + l.gaps.length, 0);
-  const readable = outcomes.filter((o) => o.contract && o.result.data?.status !== "excluded_scan");
-
-  const renderOutcome = (o: Outcome) => {
-    const d = o.result.data;
-    const c = o.contract;
-    if (!d) return null;
-    return (
-      <div key={o.fileName} className="mb-4 border-b pb-4 last:mb-0 last:border-b-0 last:pb-0" style={{ borderColor: "var(--hairline)" }}>
-        <div className="flex items-center justify-between gap-3 font-semibold">
-          <span className="flex min-w-0 items-center gap-1.5">
-            {d.status === "excluded_scan" ? (
-              <AlertTriangle size={14} strokeWidth={1.5} style={{ color: "var(--risk)" }} />
-            ) : (
-              <CheckCircle2 size={14} strokeWidth={1.5} style={{ color: "var(--verified)" }} />
-            )}
-            <span dir="ltr" className="truncate">
-              {o.fileName}
-            </span>
-          </span>
-          <span dir="ltr" className="font-mono-num shrink-0 text-[12px] font-normal" style={{ color: "var(--ink-muted)" }}>
-            {o.result.meta.model.replace("openai/", "")} · {(o.result.meta.latencyMs / 1000).toFixed(1)}s
-          </span>
-        </div>
-
-        {d.status === "excluded_scan" ? (
-          <p className="mt-2" style={{ color: "var(--ink)" }}>
-            {t(
-              locale,
-              "Too blurry to read. The AI was never called; the file is excluded from totals and its value is disclosed.",
-              "الملف غير واضح للقراءة. لم يُستدعَ الذكاء الاصطناعي، واستُبعد من الإجماليات مع الإفصاح عن قيمته."
-            )}
-          </p>
-        ) : c ? (
-          <>
-            <div className="mt-2.5 text-sm font-semibold">
-              {t(locale, c.counterparty.en, c.counterparty.ar)}{" "}
-              <span className="text-xs font-normal" style={{ color: "var(--ink-muted)" }}>
-                · {c.direction === "revenue" ? t(locale, "customer contract", "عقد عميل") : t(locale, "vendor contract", "عقد مورّد")}
-              </span>
-            </div>
-            <dl className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-              {[
-                [t(locale, "Annual value", "القيمة السنوية"), fmtSar(c.annualSar || null)],
-                [t(locale, "Uptime promised", "التوافر المتعهّد به"), typeof c.slaUptimePct === "number" ? `${c.slaUptimePct}%` : t(locale, "Not stated", "غير مذكور")],
-                [t(locale, "Data location", "موقع البيانات"), t(locale, c.residencyDetail.en, c.residencyDetail.ar)],
-                [t(locale, "Incident notice", "الإبلاغ عن الحوادث"), typeof c.breachNoticeHours === "number" ? `${c.breachNoticeHours}h` : t(locale, "Not stated", "غير مذكور")],
-                [t(locale, "Liability cap", "سقف المسؤولية"), fmtSar(c.liabilityCapSar)],
-                [t(locale, "Ends", "تاريخ الانتهاء"), c.endDate ? fmtDate(c.endDate) : t(locale, "Not stated", "غير مذكور")],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-[12px]" style={{ color: "var(--ink-subtle)" }}>
-                    {k}
-                  </dt>
-                  <dd className="font-mono-num font-semibold">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            {c.noticeCutoffDate && (
-              <p className="mt-2.5" style={{ color: "var(--ink)" }}>
-                {t(locale, "Last day to send notice: ", "آخر يوم لإرسال الإشعار: ")}
-                <b className="font-mono-num">{fmtDate(c.noticeCutoffDate)}</b>
-                {t(locale, ` (${c.noticeDaysGoverning} days before the end, from the ${c.governingLang === "ar" ? "Arabic" : "English"} text).`, ` (${c.noticeDaysGoverning} يوماً قبل الانتهاء، حسب النص ${c.governingLang === "ar" ? "العربي" : "الإنجليزي"}).`)}
-                {typeof c.noticeDaysAlternate === "number" && c.noticeDaysAlternate !== c.noticeDaysGoverning && (
-                  <span style={{ color: "var(--risk)" }}>
-                    {" "}
-                    {t(
-                      locale,
-                      `The other language says ${c.noticeDaysAlternate} days. Counting from it would be ${Math.abs((c.noticeDaysGoverning ?? 0) - c.noticeDaysAlternate)} days late.`,
-                      `النص الآخر يقول ${c.noticeDaysAlternate} يوماً، والحساب منه يتأخر ${Math.abs((c.noticeDaysGoverning ?? 0) - c.noticeDaysAlternate)} يوماً.`
-                    )}
-                  </span>
-                )}
-              </p>
-            )}
-            {(d.flaggedReasons ?? []).length > 0 && (
-              <p className="mt-1.5" style={{ color: "var(--caution)" }}>
-                {t(locale, "For Legal to check: ", "لمراجعة القانونية: ")}
-                {d.flaggedReasons[0]}
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="mt-2" style={{ color: "var(--ink)" }}>
-            {t(
-              locale,
-              `Added under "${d.categoryLabelEn ?? "Contract"}". ${d.flaggedForLegalCount} item(s) for Legal review.`,
-              `أُضيف تحت تصنيف «${d.categoryLabelAr ?? "عقد"}». ${d.flaggedForLegalCount} بند للمراجعة القانونية.`
-            )}{" "}
-            <button type="button" onClick={onClose} className="font-semibold underline" style={{ color: "var(--accent)" }}>
-              {t(locale, "View in Workspace →", "عرض في النظام ←")}
-            </button>
-          </p>
-        )}
-      </div>
-    );
-  };
+  const added = outcomes.filter((o) => o.contract && o.result.data?.status !== "excluded_scan");
+  const forLegal = added.filter((o) => o.contract?.verificationState === "needs_review").length;
+  const duplicates = added.filter((o) => o.duplicate);
+  const unreadable = outcomes.filter((o) => o.result.data?.status === "excluded_scan").length;
+  const namesOther = added.length === 1 && links.length === 0 ? added[0].contract?.relatedParties?.[0] : undefined;
 
   const n = outcomes.length;
   const statusCard =
@@ -295,7 +204,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
           <>
             <div className="flex items-center gap-2 font-semibold">
               <Loader2 size={14} className="animate-spin" style={{ color: "var(--accent)" }} />
-              {t(locale, `Analysing ${batchSize} ${batchSize === 1 ? "contract" : "contracts"}...`, `جارٍ تحليل ${batchSize} عقد...`)}
+              {t(locale, `Analysing ${batchSize} ${batchSize === 1 ? "contract" : "contracts"}...`, `جارٍ تحليل ${arCount(batchSize, "عقد واحد", "عقدين", "عقود", "عقداً")}...`)}
             </div>
             <p className="mt-1" style={{ color: "var(--ink-muted)" }}>
               {stages[Math.max(stage, 1) - 1]} · {t(locale, "you can keep working", "يمكنك متابعة العمل")}
@@ -307,54 +216,96 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} strokeWidth={1.6} style={{ color: n > 0 ? "var(--verified)" : "var(--caution)" }} />
                 {n > 0
-                  ? t(locale, `${n} ${n === 1 ? "contract" : "contracts"} analysed`, `تم تحليل ${n} عقد`)
+                  ? t(locale, `${n} ${n === 1 ? "contract" : "contracts"} added`, `تمت إضافة ${arCount(n, "عقد واحد", "عقدين", "عقود", "عقداً")}`)
                   : t(locale, "Nothing was added", "لم يُضف شيء")}
               </span>
               <button type="button" aria-label={t(locale, "Dismiss", "إغلاق")} onClick={() => setStatusOpen(false)}>
                 <X size={14} strokeWidth={1.6} />
               </button>
             </div>
-            {links.length > 0 && (
-              <p className="mt-1.5 font-semibold" style={{ color: "var(--risk)" }}>
-                {t(locale, `Connected: ${gapCount} gaps found`, `تم الربط: ${gapCount} فجوات`)}
-              </p>
+            {added.length > 0 && (
+              <ul className="mt-1.5 space-y-0.5" style={{ color: "var(--ink-muted)" }}>
+                {added.map((o) => (
+                  <li key={o.fileName} className="truncate">
+                    {t(locale, o.contract!.counterparty.en, o.contract!.counterparty.ar)}
+                    {" · "}
+                    {o.contract!.direction === "revenue" ? t(locale, "customer", "عميل") : t(locale, "vendor", "مورّد")}
+                  </li>
+                ))}
+              </ul>
             )}
-            {uploadNote && (
-              <p data-testid="upload-note" className="mt-1.5 whitespace-pre-line" style={{ color: "var(--caution)" }}>
-                {uploadNote}
-              </p>
-            )}
-            <div className="mt-2.5 flex flex-wrap gap-2">
+
+            {/* Each finding is a link to the screen where it is handled */}
+            <div className="mt-2.5 space-y-1.5">
               {links.length > 0 && (
                 <button
                   type="button"
                   data-testid="open-dependencies-btn"
-                  onClick={() => {
-                    onOpenDependencies?.(links[0].upstreamContractId);
-                    setStatusOpen(false);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-white"
-                  style={{ backgroundColor: "var(--teal)" }}
+                  onClick={() => onOpenDependencies?.(links[0].upstreamContractId)}
+                  className="flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-start font-semibold hover:bg-[var(--ground)]"
+                  style={{ borderColor: "var(--risk-border)", color: "var(--risk)" }}
                 >
-                  {t(locale, "See it in Dependencies & Risk", "شاهدها في ترابط العقود والمخاطر")}
-                  <ArrowRight size={13} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
+                  <span>{t(locale, `Connected: ${gapCount} gaps found`, `تم الربط: ${gapCount} فجوات`)}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px]">
+                    {t(locale, "Dependencies", "الترابط")}
+                    <ArrowRight size={12} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
+                  </span>
                 </button>
               )}
-              {n > 0 && (
+              {forLegal > 0 && (
                 <button
                   type="button"
-                  data-testid="view-details-btn"
-                  onClick={() => {
-                    setStatusOpen(false);
-                    onOpen?.();
-                  }}
-                  className="rounded-md border px-3 py-1.5 text-xs font-semibold"
-                  style={{ borderColor: "var(--hairline-strong)" }}
+                  data-testid="open-legal-queue-btn"
+                  onClick={() => onOpenLegalQueue?.()}
+                  className="flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-start font-semibold hover:bg-[var(--ground)]"
+                  style={{ borderColor: "var(--caution-border)", color: "var(--caution)" }}
                 >
-                  {t(locale, "View details", "عرض التفاصيل")}
+                  <span>{t(locale, `${forLegal} for Legal to confirm`, `${forLegal} بانتظار تأكيد القانونية`)}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px]">
+                    {t(locale, "Legal queue", "قائمة المراجعة")}
+                    <ArrowRight size={12} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
+                  </span>
                 </button>
               )}
+              {duplicates.length > 0 && (
+                <p data-testid="duplicate-note" className="whitespace-pre-line" style={{ color: "var(--caution)" }}>
+                  {duplicates.map((o) =>
+                    t(
+                      locale,
+                      `${o.contract!.counterparty.en} looks like ${o.duplicate!.id}, already in the register. Archive one in Contracts.`,
+                      `${o.contract!.counterparty.ar} يبدو مكرراً للعقد ${o.duplicate!.id} الموجود. أرشف أحدهما من سجل العقود.`
+                    )
+                  ).join("\n")}
+                </p>
+              )}
+              {unreadable > 0 && (
+                <p style={{ color: "var(--risk)" }}>
+                  {t(locale, `${unreadable} too blurry to read: kept out of totals.`, `${unreadable} غير واضح للقراءة: خارج المجاميع.`)}
+                </p>
+              )}
+              {namesOther && (
+                <p style={{ color: "var(--ink-muted)" }}>
+                  {t(locale, `It names ${namesOther}. Upload that contract and the system will compare the two.`, `يذكر ${namesOther}. ارفع ذلك العقد وسيقارن النظام بينهما.`)}
+                </p>
+              )}
+              {uploadNote && (
+                <p data-testid="upload-note" className="whitespace-pre-line" style={{ color: "var(--caution)" }}>
+                  {uploadNote}
+                </p>
+              )}
             </div>
+            {n > 0 && (
+              <button
+                type="button"
+                data-testid="view-in-contracts-btn"
+                onClick={() => onOpenContracts?.()}
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-white"
+                style={{ backgroundColor: "var(--teal)" }}
+              >
+                {t(locale, "View in Contracts", "عرضها في سجل العقود")}
+                <ArrowRight size={13} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -484,7 +435,7 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
                   className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-6 text-center text-xs transition-colors hover:border-[var(--accent)] hover:bg-[var(--ground)] disabled:opacity-60"
                   style={{ borderColor: "var(--hairline-strong)", backgroundColor: "var(--ground)" }}
                 >
-                  {outcomes.length > 0 ? <FileText size={16} strokeWidth={1.7} /> : <Upload size={16} strokeWidth={1.7} />}
+                  <Upload size={16} strokeWidth={1.7} />
                   <span className="font-semibold">
                     {t(locale, "Upload your contracts: click or drop one or more PDFs here (up to 3 MB each)", "ارفع عقودك: اضغط أو أسقط ملف PDF واحداً أو أكثر هنا (حتى 3 ميجابايت للملف)")}
                   </span>
@@ -595,61 +546,6 @@ export function ImportVaultModal({ open, locale, importedIds, onImportComplete, 
             </div>
           )}
 
-          {/* Findings: every file that was read, then what the system connected */}
-          {outcomes.length > 0 && (
-            <div className="mt-4 border-t pt-4 text-xs" style={{ borderColor: "var(--hairline-strong)" }} data-testid="import-findings">
-              {outcomes.map((o) => renderOutcome(o))}
-
-              {readable.length > 0 && (
-                <div className="mt-4 rounded-md border p-3" style={{ borderColor: links.length ? "var(--risk-border)" : "var(--hairline-strong)", backgroundColor: links.length ? "var(--risk-tint)" : "var(--ground)" }}>
-                  {links.length > 0 ? (
-                    <>
-                      <div className="font-semibold" style={{ color: "var(--risk)" }}>
-                        {links.length === 1
-                          ? t(locale, `Connected to another contract: ${gapCount} gaps found`, `ارتبط بعقد آخر: ${gapCount} فجوات`)
-                          : t(locale, `${links.length} contract pairs connected: ${gapCount} gaps found`, `ارتبطت ${links.length} أزواج من العقود: ${gapCount} فجوات`)}
-                      </div>
-                      <ul className="mt-1.5 space-y-1">
-                        {links.flatMap((l) =>
-                          l.gaps.map((g) => (
-                            <li key={`${l.id}-${g.type}`} style={{ color: "var(--ink)" }}>
-                              · {t(locale, g.summary.en, g.summary.ar)}
-                            </li>
-                          ))
-                        )}
-                      </ul>
-                      <button
-                        type="button"
-                        data-testid="open-dependencies-btn"
-                        onClick={() => {
-                          onOpenDependencies?.(links[0].upstreamContractId);
-                          onClose();
-                        }}
-                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold text-white"
-                        style={{ backgroundColor: "var(--teal)" }}
-                      >
-                        {t(locale, "See it in Dependencies & Risk", "شاهدها في ترابط العقود والمخاطر")}
-                        <ArrowRight size={13} strokeWidth={1.8} className="rtl:scale-x-[-1]" />
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <div className="font-semibold">
-                        {readable.length > 1
-                          ? t(locale, "No linked pair with a gap was found", "لم يُعثر على زوج مرتبط به فجوة")
-                          : t(locale, "No other contract to connect to yet", "لا يوجد عقد آخر للربط حتى الآن")}
-                      </div>
-                      <p className="mt-0.5" style={{ color: "var(--ink-muted)" }}>
-                        {(readable[0].contract?.relatedParties ?? []).length > 0
-                          ? t(locale, `This contract names ${readable[0].contract!.relatedParties![0]}. Upload that contract and the system will compare the two.`, `يذكر هذا العقد ${readable[0].contract!.relatedParties![0]}. ارفع ذلك العقد وسيقارن النظام بينهما.`)
-                          : t(locale, "Saved in the portfolio and searchable.", "حُفظ في المحفظة ويمكن البحث فيه.")}
-                      </p>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </div>

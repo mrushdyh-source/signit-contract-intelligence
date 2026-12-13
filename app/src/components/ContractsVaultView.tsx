@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Clock, FileText, FolderPlus, Search, ShieldAlert } from "lucide-react";
-import { useAppStore } from "@/store/useAppStore";
+import { Archive, ArchiveRestore, CheckCircle2, Clock, Copy, FileText, FolderPlus, Search, ShieldAlert, Trash2 } from "lucide-react";
+import { archiveBlock, duplicateOf, useAppStore } from "@/store/useAppStore";
 import { Contract, TODAY_ISO } from "@/types/domain";
 import { computeScrubberSnapshot } from "@/engines/timeScrubber";
 import { t } from "@/lib/i18n";
@@ -16,9 +16,12 @@ interface Props {
 }
 
 export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRescan }: Props) {
-  const { locale, contracts, verifyContract } = useAppStore();
-  const [filterTab, setFilterTab] = useState<"all" | "revenue" | "expense" | "needs_review" | "excluded_scan">("all");
+  const { locale, contracts, verifyContract, archived, majedTasks, archiveContract, restoreContract, deleteArchivedContract } = useAppStore();
+  const [filterTab, setFilterTab] = useState<"all" | "revenue" | "expense" | "needs_review" | "excluded_scan" | "archived">("all");
   const [searchTerm, setSearchTerm] = useState("");
+  // One row at a time asks "are you sure?" before archiving or deleting
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const isUploaded = (c: Contract) => /^(UPL|IMP)-/.test(c.id);
 
   const filtered = contracts.filter((c) => {
     if (filterTab === "revenue" && c.direction !== "revenue") return false;
@@ -43,6 +46,9 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
     { id: "expense", en: "Vendors", ar: "الموردون", count: contracts.filter((c) => c.direction === "expense").length },
     { id: "needs_review", en: "Needs Review", ar: "بانتظار المراجعة", count: contracts.filter((c) => c.verificationState === "needs_review").length },
     { id: "excluded_scan", en: "Excluded", ar: "غير واضح", count: contracts.filter((c) => c.verificationState === "excluded_scan").length },
+    ...(archived.length > 0 || filterTab === "archived"
+      ? [{ id: "archived" as const, en: "Archived", ar: "المؤرشفة", count: archived.length }]
+      : []),
   ];
 
   return (
@@ -67,6 +73,11 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
               {t(locale, `${excludedCount} scan cannot be read, so it is left out of totals`, `${excludedCount} ملف غير مقروء، لذلك هو خارج المجاميع`)}
             </button>
           )}
+          {archived.length > 0 && (
+            <button type="button" data-testid="archived-count-btn" onClick={() => setFilterTab("archived")} className="hover:underline">
+              {t(locale, `${archived.length} archived, not counted`, `${archived.length} مؤرشف، خارج المجاميع`)}
+            </button>
+          )}
           {reviewCount === 0 && excludedCount === 0 && <span>{t(locale, "Every contract is confirmed.", "كل العقود مؤكدة.")}</span>}
         </p>
       </section>
@@ -83,6 +94,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
               <button
                 key={tb.id}
                 type="button"
+                data-testid={`vault-filter-${tb.id}`}
                 onClick={() => setFilterTab(tb.id)}
                 className="flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium"
                 style={{
@@ -125,8 +137,91 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
         </div>
       </div>
 
+      {/* Archived contracts: out of every total, can be restored or deleted for good */}
+      {filterTab === "archived" && (
+        <div className="surface-card overflow-hidden" data-testid="archived-list">
+          {archived.length === 0 ? (
+            <p className="px-6 py-10 text-center text-xs" style={{ color: "var(--ink-muted)" }}>
+              {t(locale, "Nothing is archived.", "لا توجد عقود مؤرشفة.")}
+            </p>
+          ) : (
+            <ul className="divide-y text-xs">
+              {archived.map(({ contract: c, links, archivedAt }) => (
+                <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+                  <div className="min-w-0">
+                    <div className="font-semibold" style={{ color: "var(--ink)" }}>
+                      {t(locale, c.counterparty.en, c.counterparty.ar)}
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px]" style={{ color: "var(--ink-muted)" }}>
+                      <span>{t(locale, c.title.en, c.title.ar)}</span>
+                      <span>·</span>
+                      <SarAmount amount={c.annualSar} locale={locale} perYear />
+                      <span>·</span>
+                      <span>
+                        {t(locale, "Archived", "أُرشف في")}{" "}
+                        <span dir="ltr" className="font-mono-num">{archivedAt.slice(0, 10)}</span>
+                      </span>
+                      {links.length > 0 && (
+                        <span>· {t(locale, `${links.length} link(s) come back on restore`, `يعود ${links.length} ارتباط عند الاستعادة`)}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {confirming === `delete:${c.id}` ? (
+                      <>
+                        <span className="text-[12px] font-medium" style={{ color: "var(--risk)" }}>
+                          {t(locale, "Delete for good?", "حذف نهائي؟")}
+                        </span>
+                        <button
+                          type="button"
+                          data-testid={`confirm-delete-${c.id}`}
+                          onClick={() => {
+                            deleteArchivedContract(c.id);
+                            setConfirming(null);
+                          }}
+                          className="rounded-md px-2.5 py-1 text-[12px] font-semibold text-white"
+                          style={{ backgroundColor: "var(--risk)" }}
+                        >
+                          {t(locale, "Delete", "حذف")}
+                        </button>
+                        <button type="button" onClick={() => setConfirming(null)} className="rounded-md border px-2.5 py-1 text-[12px] font-medium" style={{ borderColor: "var(--hairline-strong)" }}>
+                          {t(locale, "Cancel", "إلغاء")}
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          data-testid={`restore-${c.id}`}
+                          onClick={() => restoreContract(c.id)}
+                          className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[12px] font-semibold hover:bg-[var(--ground)]"
+                          style={{ borderColor: "var(--hairline-strong)", color: "var(--teal)" }}
+                        >
+                          <ArchiveRestore size={12} strokeWidth={1.7} />
+                          {t(locale, "Restore", "استعادة")}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid={`delete-${c.id}`}
+                          onClick={() => setConfirming(`delete:${c.id}`)}
+                          className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[12px] font-medium hover:bg-[var(--risk-tint)]"
+                          style={{ borderColor: "var(--hairline-strong)", color: "var(--risk)" }}
+                        >
+                          <Trash2 size={12} strokeWidth={1.7} />
+                          {t(locale, "Delete", "حذف")}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {/* Clean Contracts Repository Table */}
-      <div className="surface-card overflow-hidden">
+      <div className={`surface-card overflow-hidden ${filterTab === "archived" ? "hidden" : ""}`}>
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
             <thead style={{ backgroundColor: "var(--ground)", color: "var(--ink-muted)" }}>
@@ -142,6 +237,8 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
             <tbody className="divide-y">
               {filtered.map((c) => {
                 const hasMismatch = c.clauses.some((cl) => cl.hasArEnMismatch);
+                const dup = duplicateOf(c, contracts);
+                const blocked = archiveBlock(c, majedTasks);
                 const residencyText =
                   c.dataResidency === "outside_ksa"
                     ? t(locale, "Outside KSA (Flag DPO)", "خارج المملكة (يلزم مراجعة)")
@@ -174,6 +271,21 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                         {c.amendsContractId && (
                           <span className="whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
                             {t(locale, `Amends ${c.amendsContractId}`, "ملحق تعديل")}
+                          </span>
+                        )}
+                        {isUploaded(c) && (
+                          <span className="whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: "var(--surface)", color: "var(--teal)" }}>
+                            {t(locale, "Uploaded", "مرفوع")}
+                          </span>
+                        )}
+                        {dup && (
+                          <span
+                            data-testid={`duplicate-${c.id}`}
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-semibold"
+                            style={{ backgroundColor: "var(--caution-tint)", color: "var(--caution)" }}
+                          >
+                            <Copy size={11} strokeWidth={1.8} />
+                            {t(locale, `Possible duplicate of ${dup.id}`, `قد يكون مكرراً لـ ${dup.id}`)}
                           </span>
                         )}
                       </div>
@@ -308,6 +420,7 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                         )}
                         <button
                           type="button"
+                          hidden={confirming === `archive:${c.id}`}
                           onClick={() => onOpenClauseViewer(c, c.clauses[0]?.clauseNumber)}
                           className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-medium hover:bg-[var(--ground)]"
                           style={{ borderColor: "var(--hairline-strong)" }}
@@ -315,6 +428,43 @@ export function ContractsVaultView({ onOpenClauseViewer, onOpenImport, onOpenRes
                           <FileText size={12} strokeWidth={1.6} />
                           {t(locale, "Clauses", "البنود")}
                         </button>
+                        {confirming === `archive:${c.id}` ? (
+                          <>
+                            <button
+                              type="button"
+                              data-testid={`confirm-archive-${c.id}`}
+                              onClick={() => {
+                                archiveContract(c.id);
+                                setConfirming(null);
+                              }}
+                              className="whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-semibold text-white"
+                              style={{ backgroundColor: "var(--teal)" }}
+                            >
+                              {t(locale, "Archive", "أرشفة")}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirming(null)}
+                              className="whitespace-nowrap rounded-md border px-2.5 py-1 text-[12px] font-medium"
+                              style={{ borderColor: "var(--hairline-strong)" }}
+                            >
+                              {t(locale, "Cancel", "إلغاء")}
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid={`archive-${c.id}`}
+                            disabled={!!blocked}
+                            onClick={() => setConfirming(`archive:${c.id}`)}
+                            title={blocked ? t(locale, `Can't archive: ${blocked.en}`, `لا يمكن الأرشفة: ${blocked.ar}`) : t(locale, "Archive: leaves every total, can be restored", "أرشفة: يخرج من كل المجاميع ويمكن استعادته")}
+                            aria-label={blocked ? t(locale, `Can't archive: ${blocked.en}`, `لا يمكن الأرشفة: ${blocked.ar}`) : t(locale, "Archive", "أرشفة")}
+                            className="rounded-md border p-1.5 hover:bg-[var(--ground)] disabled:cursor-not-allowed disabled:opacity-35"
+                            style={{ borderColor: "var(--hairline-strong)", color: "var(--ink-muted)" }}
+                          >
+                            <Archive size={13} strokeWidth={1.6} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

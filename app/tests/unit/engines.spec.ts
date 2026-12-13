@@ -185,3 +185,16 @@ describe("filter-only search hits still highlight words", () => {
     expect(res.hits.flatMap((h) => h.matchedTerms)).toEqual(expect.arrayContaining(["رمضان", "ramadan", "90", "60"]));
   });
 });
+
+describe("duplicates and archiving", () => {
+  it("the same contract uploaded under another file name is a duplicate; an amendment or another vendor is not", async () => {
+    const { duplicateOf, archiveBlock } = await import("@/store/useAppStore");
+    const base = INITIAL_CONTRACTS.find((c) => c.id === "CNT-09")!;
+    const copy = { ...base, id: "UPL-X1" };
+    expect(duplicateOf(copy, INITIAL_CONTRACTS)?.id).toBe("CNT-09");
+    expect(duplicateOf({ ...copy, counterparty: { en: "Another Vendor", ar: "مورد آخر" } }, INITIAL_CONTRACTS)).toBeUndefined();
+    expect(duplicateOf(base, INITIAL_CONTRACTS)).toBeUndefined();
+    expect(archiveBlock(INITIAL_CONTRACTS.find((c) => c.id === "CNT-01")!, [])).not.toBeNull();
+    expect(archiveBlock(base, [])).toBeNull();
+  });
+});
