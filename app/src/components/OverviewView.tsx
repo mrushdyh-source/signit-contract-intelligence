@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, CornerDownLeft, Download, FileText } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { computeScrubberSnapshot } from "@/engines/timeScrubber";
@@ -106,6 +106,16 @@ export function OverviewView({ onNavigate, onOpenClauseViewer, onOpenRescan, onC
 
   const [noticeContractId, setNoticeContractId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // The headline stays pinned under the header while scrolling (same as Renewals), compact once pinned.
+  const markerRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = markerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting), { rootMargin: "-70px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const ar = locale === "ar";
   const persona = PERSONAS[activePersona ?? "noura"];
@@ -558,20 +568,31 @@ export function OverviewView({ onNavigate, onOpenClauseViewer, onOpenRescan, onC
     <div className="space-y-8" data-testid="view-overview">
       <div data-testid={`dashboard-${persona.id}`} className="space-y-8">
         {/* The one sentence that answers "what needs me today?" */}
-        <section className="lp-rise">
-          <p className="text-sm" style={{ color: "var(--ink-muted)" }}>
+        <div ref={markerRef} className="h-0" aria-hidden />
+        <section
+          data-testid="today-headline"
+          className="sticky top-[68px] z-20 -mx-6 px-6 pb-4 pt-2 transition-shadow duration-200 lg:-mx-8 lg:px-8"
+          style={{
+            backgroundColor: "var(--ground)",
+            boxShadow: stuck ? "0 1px 0 var(--hairline-strong), 0 10px 24px -12px rgba(15,23,42,0.18)" : "none",
+          }}
+        >
+          <p className={`text-sm ${stuck ? "hidden" : ""}`} style={{ color: "var(--ink-muted)" }}>
             {t(locale, `Good morning, ${persona.nameEn.split(" ")[0]}`, `صباح الخير، ${persona.nameAr.split(" ")[0]}`)}
             <span className="mx-2" aria-hidden>·</span>
             <span className="font-mono-num" dir={ar ? "rtl" : "ltr"}>
               {ar ? `10 ديسمبر 2026 · ${TODAY_HIJRI_AR}` : `10 Dec 2026 · ${TODAY_HIJRI}`}
             </span>
           </p>
-          <h2 className="today-h mt-2 text-[clamp(1.9rem,3.4vw,2.9rem)]" style={{ color: "var(--ink)" }}>
+          <h2
+            className={`today-h ${stuck ? "mt-1" : "mt-2"}`}
+            style={{ color: "var(--ink)", fontSize: stuck ? "clamp(1.05rem,2.2vw,1.35rem)" : "clamp(1.9rem,3.4vw,2.9rem)" }}
+          >
             {headline}
           </h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className={`flex flex-wrap items-center gap-x-6 ${stuck ? "mt-1.5 gap-y-1" : "mt-4 gap-y-3"}`}>
             {biggest?.money !== undefined && persona.id !== "faisal" && (
-              <p className="inline-flex flex-wrap items-center gap-1.5 text-base" style={{ color: "var(--ink-muted)" }}>
+              <p className={`inline-flex flex-wrap items-center gap-1.5 ${stuck ? "text-sm" : "text-base"}`} style={{ color: "var(--ink-muted)" }}>
                 <span>{t(locale, "The largest protects", "أكبرها يحمي")}</span>
                 <span className="font-semibold" style={{ color: "var(--teal)" }}>
                   <SarAmount amount={biggest.money} locale={locale} />
@@ -579,7 +600,7 @@ export function OverviewView({ onNavigate, onOpenClauseViewer, onOpenRescan, onC
                 <span>{t(locale, biggest.moneyLabel?.en ?? "", biggest.moneyLabel?.ar ?? "")}</span>
               </p>
             )}
-            {open.length === 0 && (
+            {open.length === 0 && !stuck && (
               <p className="text-base" style={{ color: "var(--ink-muted)" }}>
                 {t(locale, "New decisions appear here when a contract changes.", "تظهر القرارات الجديدة هنا عندما يتغيّر أي عقد.")}
               </p>
@@ -762,7 +783,7 @@ export function OverviewView({ onNavigate, onOpenClauseViewer, onOpenRescan, onC
           ) : selected && (
             <section
               key={selected.id}
-              className="lp-rise surface-card overflow-hidden lg:sticky lg:top-24 lg:col-span-7"
+              className="lp-rise surface-card overflow-hidden lg:sticky lg:top-40 lg:col-span-7"
               data-testid="today-evidence"
               aria-label={t(locale, "Evidence", "الدليل")}
             >
