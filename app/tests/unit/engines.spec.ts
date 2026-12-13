@@ -163,3 +163,16 @@ describe("Phase 1 — 6 Deterministic Engines Unit Suite", () => {
     expect(quoteInText("The Supplier guarantees 100% uptime forever", "The Supplier guarantees monthly availability of 99.5%")).toBe(false);
   });
 });
+
+describe("filter-only search hits still highlight words", () => {
+  it("the data-outside-KSA filter highlights each contract's foreign location in the shown clause", () => {
+    const res = runClauseSearch(INITIAL_CONTRACTS, [
+      { id: "r", field: "dataResidency", operator: "eq", value: "outside_ksa", source: "ai" },
+    ]);
+    expect(res.hits.length).toBe(3);
+    for (const h of res.hits) expect(h.matchedTerms.length).toBeGreaterThan(0);
+    const terms = res.hits.flatMap((h) => h.matchedTerms);
+    expect(terms).toEqual(expect.arrayContaining(["bahrain", "البحرين", "frankfurt", "dubai"]));
+    expect(terms).not.toContain("riyadh");
+  });
+});

@@ -185,6 +185,23 @@ function pickBestClause(
   return contract.clauses[0];
 }
 
+// ponytail: words that describe KSA itself or are filler; extend if new contracts surface noise.
+const RESIDENCY_NOISE = new Set(["riyadh", "الرياض", "ksa", "المملكه", "داخل", "فقط", "only", "primary", "اساسي", "بيانات", "data"]);
+
+/** Words to highlight for a hit found by filters alone: the contract's own residency place names or notice day counts, kept only if they occur in the shown clause. */
+export function chipHighlightTerms(contract: Contract, chips: FilterChip[], clause: BilingualClause): string[] {
+  const terms: string[] = [];
+  if (chips.some((c) => c.field === "dataResidency")) {
+    const words = normalizeText(`${contract.residencyDetail.en} ${contract.residencyDetail.ar}`).split(/[^\p{L}\p{N}-]+/u);
+    terms.push(...words.filter((w) => w.length >= 3 && !RESIDENCY_NOISE.has(w)));
+  }
+  if (chips.some((c) => c.field === "hasArEnMismatch" || c.field === "noticeDaysGoverning" || c.field === "daysToNoticeCutoff")) {
+    for (const d of [contract.noticeDaysGoverning, contract.noticeDaysAlternate]) if (d) terms.push(String(d));
+  }
+  const hay = normalizeText(`${clause.textAr} ${clause.textEn}`);
+  return [...new Set(terms)].filter((w) => hay.includes(w));
+}
+
 /**
  * Deterministic Filter Chip + Arabic/English Legal Keyword Search Engine.
  * Executes editable 3-cell FilterChips (Field + Operator + Value) across all contracts,
@@ -264,6 +281,11 @@ export function runClauseSearch(
       if (inClause.length > 0) {
         matchedTerms = inClause;
       }
+    }
+
+    // A filter-only hit has no typed words, so highlight what the filter is about, taken from the contract itself
+    if (bestClause && matchedTerms.length === 0) {
+      matchedTerms = chipHighlightTerms(contract, chips, bestClause);
     }
 
     hits.push({
